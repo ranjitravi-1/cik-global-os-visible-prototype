@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.75in" hint-size="100%,1100px">
+
+<h1>CIK Global OS — Fable Hardening Report</h1>
+<p><em>Enterprise hardening review of the visible product layer · July 2026 · Companion to Handoff-Report.dc.html</em></p>
+
+<h2>Scope reviewed</h2>
+<p>All six surfaces (Public Website ×2 files, Consumer App, Founder/Operator Command Center, Restaurant/Partner Command Center, Driver App), the nine shared <code>data/*.js</code> registries/stores, and the theme architecture — reviewed as a production-intent prototype headed for the real CIK repo and Supabase backend.</p>
+
+<h2>1 · Issues found</h2>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">#</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Issue</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Severity</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Disposition</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">1</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Founder CC module/city status overrides did not propagate to the Public Website, Consumer App, or Driver App (Restaurant CC already honored them) — surfaces could disagree about a module's status.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Medium</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Patched</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">2</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Consumer App "Plans &amp; programs" cards hardcoded their own status strings instead of reading the shared module registry — a duplicated constant that could drift.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Medium</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Patched</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">3</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Sidebar active-nav pills in the Founder and Restaurant command centers hardcoded the orange accent tint (<code>rgba(240,141,34,0.12)</code>) instead of <code>var(--accent-soft)</code>, undermining Light/Shield themes on that one element.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Low</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Patched</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">4</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">The Public Website's Fort St. John page pinned its status pill as literal "Launching" text rather than reading the city registry.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Low</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Patched</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">5</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">The 8 public audience pages' feature pills ("Meal subscriptions — Launching", etc.) are static copy, not registry-driven.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Low</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Left open (documented)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">6</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Identical STATUS_TONE constant duplicated per surface file (values match <code>data/statuses.js</code> tones exactly — consistent, not conflicting).</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Low</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Left open (documented)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">7</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Restaurant CC topbar names "Fort St. John, BC · Partner Onboarding" as literal copy rather than deriving from the partner profile's cityId.</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Low</td><td style="border:1px solid #d8d8d8; padding:8px 12px; vertical-align:top;">Left open (documented)</td></tr>
+</tbody>
+</table>
+
+<h2>2 · Patches applied in this pass</h2>
+<ul>
+<li><strong>Status-override propagation (issue 1):</strong> Public-Website.dc.html, Consumer-App.dc.html, and Driver-App.dc.html now read <code>data/ops-store.js</code> overrides and merge them into every data-driven status display. Comment left at each merge noting the production replacement: one published modules/cities API server-side, not a client-side merge.</li>
+<li><strong>Registry-derived program statuses (issue 2):</strong> Consumer App program cards now map to registry module ids (meal-subscriptions, family-meal-management, senior-meals, sip-pass, corporate-meals) and inherit registry + override status; only Family Budget Analyzer and Family Vault (feature previews, intentionally not registry modules) keep a local Coming Soon.</li>
+<li><strong>Theme-token fix (issue 3):</strong> both command centers' active-nav pills now use <code>var(--accent-soft)</code>.</li>
+<li><strong>Registry-driven FSJ pill (issue 4):</strong> the public Fort St. John page status pill now renders the city's effective status and dot color from the registry.</li>
+<li>Handoff-Report.dc.html updated to reflect the above (known-gap section rewritten; active-flows list extended).</li>
+</ul>
+
+<h2>3 · Verified clean (no patch needed)</h2>
+<ul>
+<li><strong>Submission contract:</strong> all 14 type strings byte-identical across producer surfaces (Public Website, Consumer App, Driver App) and consumer surfaces (Founder CC, Restaurant CC); grep-audited.</li>
+<li><strong>Source tagging:</strong> <code>consumer_app</code>, <code>driver_app</code>, <code>restaurant_partner_command_center</code> applied consistently; absent source = Public Website.</li>
+<li><strong>Access separation:</strong> Restaurant CC has read-only module statuses (no override editor), no founder queues, no customer contact detail beyond what production needs; Driver App has no founder/operator tools and its tasks contain no real customer data at all (synthetic samples).</li>
+<li><strong>Senior Meals privacy:</strong> caregiver contact and dietary notes are collected once (Consumer App) with an explicit no-medical-data caution, surfaced to the operator, and deliberately excluded from the Restaurant CC row display and the Driver App (which shows only generic delivery-caution guidance). Grep-verified: zero references to caregiverContact/dietaryNotes in the Restaurant CC.</li>
+<li><strong>Truthfulness:</strong> no fake payments, POS, print routing, payouts, dispatch, proof-of-delivery persistence, restaurant acceptance, or live-city claims anywhere; every simulated state is labeled (Sample/Demo, Connected (Demo), Requires Integration, placeholder banners).</li>
+<li><strong>Multi-city/-country readiness:</strong> no code branches on a city name; Fort St. John exists only as seed data in <code>data/cities.js</code> plus narrative copy. Currency/timezone/region are per-city fields, not assumptions.</li>
+<li><strong>Theme tracks:</strong> ops-neutral (Founder, Restaurant, Driver) vs. warm-brand (Consumer) split is intentional and now documented; public site fixed-brand by design.</li>
+</ul>
+
+<h2>4 · Issues intentionally left open</h2>
+<ul>
+<li>Audience-page feature pills are static copy (issue 5) — converting 8 marketing pages to registry-driven pills is repo-migration work, not a safe quick patch; risk is copy drift only.</li>
+<li>Per-surface STATUS_TONE constants (issue 6) — replace with the <code>tone</code> field already present in <code>data/statuses.js</code> during migration; identical values today, zero user-facing risk.</li>
+<li>Restaurant CC topbar literal city/status copy (issue 7) — derive from profile + registry during migration.</li>
+<li>The design-system bundle's own NavItem component hardcodes the orange active tint internally — a design-system-level fix, out of scope for product files.</li>
+<li>No "reset demo data" operator control — worth adding when engineering wants reproducible demo states.</li>
+</ul>
+
+<h2>5 · Migration risks</h2>
+<ul>
+<li><strong>localStorage → Supabase:</strong> every store function is synchronous today; real RPCs are async. The call sites are thin (setState with the function's return value), so the refactor is mechanical, but every mutation path needs loading/error states it currently doesn't show.</li>
+<li><strong>Single-account assumption:</strong> partner and driver stores assume exactly one local account. All keys must gain an account/tenant dimension; UI already avoids cross-account leakage only because no second account can exist.</li>
+<li><strong>Dual-stage records:</strong> <code>status</code> (operator) and <code>productionStage</code> (kitchen) live on one submission record. In Supabase these should likely become separate scoped tables or column-level RLS so a partner can never write the operator's field.</li>
+<li><strong>Client-side override merge:</strong> the propagation patch is correct for a same-browser prototype but must be replaced by a published API before any real visitor traffic — otherwise visitors see base statuses while operators see overridden ones.</li>
+<li><strong>Sample data separation:</strong> driver sample tasks and revenue assumptions must be excluded from any data migration script — they are demo fixtures, not records.</li>
+</ul>
+
+<h2>6 · Backend integration priorities (ordered)</h2>
+<ol>
+<li>Auth + roles (operator / partner / driver / family) — everything else depends on it.</li>
+<li>Submissions API replacing <code>data/store.js</code> — the revenue-capture backbone; keep the same type strings.</li>
+<li>Published modules/cities/status API replacing the registry files + override merge.</li>
+<li>Issues API (shared queue with source attribution) replacing <code>ops-store</code> issues.</li>
+<li>Partner-scoped menu/hours/profile tables; driver-scoped profile/vehicle/schedule tables.</li>
+<li>Dispatch, proof-of-delivery storage, POS/print vendor connections, payments/settlement — last, behind feature flags, city by city, each gated on human approval workflows already modeled in the UI.</li>
+</ol>
+
+<h2>7 · Security review checklist for Codex</h2>
+<ul>
+<li>Confirm zero secrets in the repo (none exist today; verify none arrive with backend wiring).</li>
+<li>RLS design review for the dual-stage submission record (operator vs. partner write scopes).</li>
+<li>Confirm auth tokens/session identifiers can never be written into submission payloads or issue records.</li>
+<li>Review the Human Approval gate before wiring refunds/payouts — no automated money movement.</li>
+<li>Senior Meals schema review — assert no medical/health fields can be added without compliance sign-off; validate the dietary-notes free-text field is treated as operational, never clinical, data.</li>
+<li>Cross-tenant isolation tests once partner/driver auth exists (partner A vs. partner B, driver A vs. driver B).</li>
+<li>Client-storage audit — nothing sensitive (payment detail, government ID, health data) may persist in localStorage once real integrations land.</li>
+<li>Abuse controls on public submission endpoints: rate limiting, dedupe, input sanitization server-side.</li>
+</ul>
+
+<h2>8 · Final recommendation</h2>
+<p><strong>Ready for Codex security review.</strong> The visible product layer is architecturally consistent (one status vocabulary, one module/city registry, one submission contract, verified end-to-end), truthful about every unfinished integration, role-separated within the limits of a no-auth prototype, and documented for migration. The items left open are copy-level or migration-time refactors, none of which block a security review — the review should focus on the backend-integration priorities above rather than the prototype files themselves.</p>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>

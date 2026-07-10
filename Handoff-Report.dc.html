@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style id="__om-bundler-thumb-holder"></style>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.75in" hint-size="100%,1100px">
+
+<h1>Cooked in Kitchen — Global Operating System</h1>
+<p><em>Founder handoff report — Fort St. John launch build · July 2026</em></p>
+
+<h2>What this is</h2>
+<p>This is a working interactive prototype of the CIK Global Food Industry Operating System: six connected product surfaces built on one shared, non-hardcoded data architecture, with Fort St. John configured as the first activated launch city and every other market represented honestly as Waitlist or Coming Soon. It is a browser-based, local-storage-backed prototype — not a deployed production codebase — built so the structure, contracts, and states hand off cleanly to engineering.</p>
+
+<h2>Surfaces completed</h2>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Surface</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">File(s)</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Scope</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Public Website</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Public-Website.dc.html<br>Public-Website-Audiences.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">16 pages repositioning CIK as a global Food Industry OS, Fort St. John first</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Consumer App</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Consumer-App.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">17 screens, mobile-first, city-aware, Senior Meals included</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Founder / Operator Command Center</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Founder-Operator-Command-Center.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">16 sections — the global command layer, including City Operations Console</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant / Partner Command Center</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant-Partner-Command-Center.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">20 sections — multi-location partner operations layer</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver App</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver-App.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">21 screens, mobile-first, field operations</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">This report</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Handoff-Report.dc.html</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Engineering handoff documentation</td></tr>
+</tbody>
+</table>
+
+<h2>Shared architecture (<code>data/*.js</code>)</h2>
+<p>Every surface above loads the same plain ES-module data files — this is the "operating system" part of the build: change one file, every surface reflects it.</p>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">File</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Owns</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/statuses.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">The 9 allowed statuses (label, tone, icon, description) — the single enforced vocabulary</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/modules.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">24-module / 7-category registry, incl. Senior Meals</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/cities.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">City activation model — Fort St. John + 6 future markets</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/audiences.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">The 8 public-site audience definitions (icon, status, routing id)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Shared public submissions store — the lead/request backbone</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/ops-store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Operator-side local state: issues, module/city status overrides, checklists</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/partner-store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant partner local state: menu, profile, hours, staff, POS/print connection state</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/driver-store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver local state: profile, vehicle, schedule, sample tasks</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/theme.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Light / Dark / Shield token architecture — ops track + consumer-brand track</td></tr>
+</tbody>
+</table>
+
+<h2>Module registry snapshot</h2>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Category</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Modules</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Status today</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Ordering &amp; Meals</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">On-Demand Ordering, Meal Subscriptions, Family Meal Management</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Ordering &amp; Meals</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Senior Meals, Sip Pass</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Ordering &amp; Meals</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Loyalty / Memberships</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Coming Soon</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant Operations</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant Operations, Kitchen Production</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Partner Onboarding</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Restaurant Operations</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">POS Integration, Print Routing</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Requires Integration</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Dispatch &amp; Driver</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Dispatch &amp; Fleet</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Dispatch &amp; Driver</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver Operations</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Partner Onboarding</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Institutional &amp; Corporate</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Corporate Meals, Hospital / Institution Meals, Hotel Meals</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Finance &amp; Fulfillment</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Warehouse / Fulfillment, Supplier / Procurement</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Coming Soon</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Finance &amp; Fulfillment</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Finance &amp; Settlement</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Internal Only</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Finance &amp; Fulfillment</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Refunds</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Requires Approval</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Trust, Support &amp; Security</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Customer Support</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Trust, Support &amp; Security</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Security Operations, Human Approval</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Internal Only</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">AI &amp; Intelligence</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">AI Operations</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Internal Only</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">AI &amp; Intelligence</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">External Intelligence</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Requires Integration</td></tr>
+</tbody>
+</table>
+<p>Every status shown anywhere in the prototype is one of exactly nine values: Active, Launching, Waitlist, Partner Onboarding, Internal Only, Requires Approval, Requires Integration, Coming Soon, Disabled — enforced from <code>data/statuses.js</code>, never invented per-surface.</p>
+
+<h2>City registry snapshot</h2>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">City</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Region</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Status</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Fort St. John</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">British Columbia, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Launching (first activated market)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Dawson Creek</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">British Columbia, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Grande Prairie</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Alberta, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Fort McMurray</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Alberta, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Vancouver</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">British Columbia, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Coming Soon</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Calgary</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Alberta, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Coming Soon</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Edmonton</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Alberta, Canada</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Coming Soon</td></tr>
+</tbody>
+</table>
+<p>No city other than Fort St. John is ever presented as live, orderable, or staffed anywhere in the build.</p>
+
+<h2>Submission store contract</h2>
+<p>Every lead/request across every surface is one record: <code>{ id, type, payload, status, productionStage, createdAt }</code>.</p>
+<ul>
+<li><strong>type</strong> — one of: contact_general, family_early_access, restaurant_partner_application, workplace_inquiry, institution_inquiry, hotel_inquiry, driver_application, city_operator_inquiry, supplier_inquiry, city_expansion_request, senior_meal_request, on_demand_interest, meal_subscription_request, manual_entry.</li>
+<li><strong>status</strong> — the <em>operator</em> pipeline stage (Founder/Operator Command Center): new, in_review, contacted, needs_approval, approved, escalated, rejected, archived.</li>
+<li><strong>productionStage</strong> — the <em>kitchen</em> production stage (Restaurant/Partner Command Center), tracked independently on the same record: new, reviewing, needs_follow_up, ready_for_production, blocked, completed, escalated.</li>
+<li><strong>payload.source</strong> — which surface created the record: <code>consumer_app</code>, <code>driver_app</code>, or absent (Public Website). Restaurant-originated issue reports are tagged separately (see below).</li>
+</ul>
+<p>Operator-side working state (issues, module/city overrides, checklist progress) lives in a separate file, <code>data/ops-store.js</code>, shared by the Founder/Operator, Restaurant/Partner, and Driver surfaces — an issue logged from the Restaurant or Driver app is tagged <code>source: "restaurant_partner_command_center"</code> or <code>"driver_app"</code> and appears immediately in the Founder Command Center's Issue / Escalation Queue.</p>
+
+<h2>Theme architecture</h2>
+<p><code>data/theme.js</code> defines three themes — Light, Dark, and Shield (a warm, low-blue-light mode) — as two token tracks sharing one semantic property set (<code>--surface-*</code>, <code>--text-*</code>, <code>--accent*</code>, status colors, <code>--line*</code>):</p>
+<ul>
+<li><strong>Ops track</strong> (<code>THEMES</code>) — neutral, high-contrast, orange-accented. Used by the Founder/Operator Command Center, Restaurant/Partner Command Center, and Driver App.</li>
+<li><strong>Consumer track</strong> (<code>CONSUMER_THEMES</code>) — warm cream/clay/olive, matching the public site's brand. Used by the Consumer App.</li>
+</ul>
+<p>All four app surfaces persist the chosen theme under one shared localStorage key, so a preference set in one app carries to the others. The Public Website intentionally keeps its fixed brand palette with no switcher — a marketing site isn't typically theme-switched — but its colors are still isolated to one wrapper scope, not hardcoded through the page, so a future dark variant is a contained change.</p>
+
+<h2>Active flows (verified working end‑to‑end)</h2>
+<ul>
+<li>Any request submitted on the Public Website or Consumer App (family/customer, restaurant, driver, workplace, institution, hotel, senior meals, on-demand, subscription, city/supplier/general) lands immediately in the Founder/Operator Command Center's Public Submission Inbox and the correct dedicated pipeline.</li>
+<li>Demand relevant to kitchen fulfillment (on-demand, subscriptions, senior meals, family, workplace/institution/hotel) is also visible to the Restaurant/Partner Command Center, with its own independent production-stage tracking.</li>
+<li>A Driver App install auto-creates its own <code>driver_application</code> record; its Onboarding Status screen reflects the exact stage the operator sets in the Founder Command Center's Driver Applicant Pipeline.</li>
+<li>Issues logged from the Restaurant or Driver app appear in the Founder Command Center's Issue / Escalation Queue in real time (same local store).</li>
+<li>Theme choice is shared across all four app surfaces via one localStorage key.</li>
+<li>Module/city status overrides set in the Founder Command Center propagate to the Public Website's data-driven displays, the Consumer App, the Driver App, and the Restaurant/Partner Command Center (client-side merge in the prototype; a single published modules/cities API server-side in production).</li>
+</ul>
+
+<h2>Local-only / demo flows (explicitly not real)</h2>
+<ul>
+<li>Everything is stored in the browser's localStorage — there is no backend, database, or network call anywhere in this build.</li>
+<li>The Restaurant/Partner Command Center represents exactly one sample demo partner account; there is no real multi-tenant partner authentication yet.</li>
+<li>The Driver App represents exactly one sample demo driver account; there is no real multi-driver authentication yet.</li>
+<li>Driver "available tasks" are locally generated sample data, never derived from a real dispatch engine.</li>
+<li>POS and print-routing connection states are set manually by the partner for preview purposes — no real vendor is ever contacted.</li>
+<li>Proof of delivery records a chosen method and timestamp only — no photo or signature is captured or stored.</li>
+<li>Revenue Pipeline (Founder CC) and Settlement / Payout (Restaurant CC, Driver App) combine real submission counts with editable <em>sample</em> dollar assumptions — no real money is ever represented.</li>
+</ul>
+
+<h2>Disabled / Requires-Integration flows</h2>
+<ul>
+<li>Payments — Requires Integration everywhere; no payment is ever processed.</li>
+<li>POS Integration, Print Routing — Requires Integration; manual demo states only.</li>
+<li>External Intelligence (weather/demand signals) — Requires Integration; no live feed.</li>
+<li>Refunds and driver payouts — Requires Approval by design; always routed to a human, never automated.</li>
+</ul>
+
+<h2>Known risks / gaps</h2>
+<ul>
+<li>No authentication or authorization anywhere — every surface and every record is reachable by anyone who opens the file.</li>
+<li>Single global demo account per role (one restaurant, one driver) — no real multi-tenant data partitioning yet.</li>
+<li>Module and city status overrides now propagate from the Founder Command Center to every surface's data-driven status displays (patched in the hardening pass). Note: the 8 audience pages' feature pills and a few narrative copy lines ("Fort St. John is Launching first") are static text, not registry-driven — a copy pass is needed if base statuses materially change before the repo migration makes them fully data-driven.</li>
+<li>Client-side validation only (required fields, email format) — not hardened against malicious or malformed input.</li>
+<li>No rate limiting, dedupe, or abuse protection on submission capture.</li>
+<li>LocalStorage is per browser/device — data does not sync across devices and there is no operator-facing "reset demo data" control yet.</li>
+</ul>
+
+<h2>Backend integration targets</h2>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 22px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Local mechanism</th><th style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; background:#f2f2f2; font-weight:700;">Real backend target</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/store.js submissions</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">POST /api/leads + authenticated, paginated admin listing endpoint</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/ops-store.js (issues, overrides, checklists)</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">/api/issues, /api/modules/:id, /api/cities/:id, /api/checklists/:id/items</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/partner-store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Partner-scoped tables behind real partner authentication</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/driver-store.js</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver-scoped tables behind real driver authentication</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">data/theme.js preference</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">A preference field on the account record</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Driver task list</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Real dispatch engine + geolocation / routing service</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">POS / print connection state</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Real vendor OAuth or webhook integration</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Proof of delivery</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Authenticated file storage (photo) + signature capture</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Settlement / payout</td><td style="border:1px solid #d8d8d8; padding:8px 12px; text-align:left; vertical-align:top;">Real payments and payouts processor</td></tr>
+</tbody>
+</table>
+
+<h2>What Fable 5 should harden next</h2>
+<ul>
+<li>Multi-tenant data isolation for restaurant partner and driver accounts.</li>
+<li>Real authentication and session management across all five surfaces.</li>
+<li>Server-side validation mirroring (and exceeding) the client-side checks already in place.</li>
+<li>Idempotency and dedupe on submission capture.</li>
+<li>A full accessibility pass — keyboard navigation and screen-reader labeling across all surfaces.</li>
+<li>Performance under real data volume — current list/table views assume small sample sizes.</li>
+</ul>
+
+<h2>What Codex should security-review next</h2>
+<ul>
+<li>Confirm no secrets exist anywhere in this build, and that none are introduced while wiring the backend targets above.</li>
+<li>Confirm future auth tokens or session identifiers are never written into shared submission payloads.</li>
+<li>Review the human-approval gate (refunds, high-risk actions) before any real payment or payout execution is wired in.</li>
+<li>Review Senior Meals data handling specifically — confirm no medical or health-record field is ever added to the schema without a compliance review; today only general delivery/caregiver-contact notes are collected.</li>
+<li>Review cross-surface data exposure once real multi-tenancy exists — confirm one partner or driver can never read another's records.</li>
+<li>Review localStorage usage — confirm no payment detail, government ID, or health data is ever persisted client-side once real integrations replace today's local stores.</li>
+</ul>
+
+<h2>File manifest</h2>
+<p><strong>Design Components:</strong> Public-Website.dc.html, Public-Website-Audiences.dc.html, Consumer-App.dc.html, Founder-Operator-Command-Center.dc.html, Restaurant-Partner-Command-Center.dc.html, Driver-App.dc.html, Handoff-Report.dc.html.</p>
+<p><strong>Shared data layer:</strong> data/statuses.js, data/modules.js, data/cities.js, data/audiences.js, data/store.js, data/ops-store.js, data/partner-store.js, data/driver-store.js, data/theme.js.</p>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>

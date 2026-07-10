@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/base.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/styles.css">
+  <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
+</helmet>
+<div style="{{ themeVarsStyle }}">
+<div style="display:flex; height:100vh; min-height:0; min-width:1280px; background:var(--surface-page); font-family:var(--font-sans); color:var(--text-body); font-variant-numeric:tabular-nums;">
+
+  <aside style="width:252px; flex:0 0 auto; background:var(--surface-shell); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:0 10px 14px; overflow-y:auto;">
+    <div style="padding:16px 14px 12px;">
+      <x-import component-from-global-scope="CIKDesignSystem_2cf231.Wordmark" variant="ops" hint-size="90px,32px"></x-import>
+      <div style="font-size:9.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-top:9px;">Restaurant / Partner</div>
+    </div>
+    <nav style="display:flex; flex-direction:column; gap:1px;">
+      <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="20">
+        <sc-if value="{{ n.showGroup }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-muted); padding:14px 11px 6px;">{{ n.group }}</div>
+        </sc-if>
+        <sc-if value="{{ n.isActive }}" hint-placeholder-val="{{ true }}">
+          <a onClick="{{ n.onNav }}" style="display:flex; align-items:center; gap:10px; padding:7px 11px; border-radius:9px; font-size:13px; font-weight:600; color:var(--accent); background:var(--accent-soft); cursor:pointer; text-decoration:none;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ n.icon }}" size="16" hint-size="16px,16px"></x-import>
+            <span style="flex:1;">{{ n.label }}</span>
+            <sc-if value="{{ n.count }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:700; padding:3px 6px; border-radius:999px; background:var(--accent); color:#1A1005;">{{ n.count }}</span></sc-if>
+          </a>
+        </sc-if>
+        <sc-if value="{{ n.isInactive }}" hint-placeholder-val="{{ false }}">
+          <a onClick="{{ n.onNav }}" style="display:flex; align-items:center; gap:10px; padding:7px 11px; border-radius:9px; font-size:13px; font-weight:500; color:var(--text-body); cursor:pointer; text-decoration:none;" style-hover="background:var(--surface-raised); color:var(--text-heading);">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ n.icon }}" size="16" hint-size="16px,16px"></x-import>
+            <span style="flex:1;">{{ n.label }}</span>
+            <sc-if value="{{ n.count }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px; font-weight:700; padding:3px 6px; border-radius:999px; background:var(--surface-raised); color:var(--text-body);">{{ n.count }}</span></sc-if>
+          </a>
+        </sc-if>
+      </sc-for>
+    </nav>
+  </aside>
+
+  <div style="flex:1; min-width:0; display:flex; flex-direction:column; min-height:0;">
+    <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:14px; padding:0 20px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+      <div>
+        <div style="font-size:14.5px; font-weight:700; color:var(--text-heading); white-space:nowrap;">{{ profile.businessName }}</div>
+        <div style="font-size:10.5px; color:var(--text-muted);">Fort St. John, BC · Partner Onboarding</div>
+      </div>
+      <span style="display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px; background:var(--warn-soft); color:var(--warn); flex:0 0 auto;">
+        <span style="width:6px; height:6px; border-radius:50%; background:currentColor;"></span>Sample / demo partner account
+      </span>
+      <span style="margin-left:auto; display:flex; align-items:center; gap:14px;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ themeOptions }}" active="{{ theme }}" onChange="{{ setThemeTab }}" hint-size="170px,32px"></x-import>
+        <span style="width:32px; height:32px; border-radius:50%; background:var(--accent); color:#1A1005; display:grid; place-items:center; font-size:12px; font-weight:700;">PT</span>
+      </span>
+    </header>
+
+    <main style="flex:1; min-height:0; overflow:auto; padding:22px 26px; display:flex; flex-direction:column; gap:16px;">
+
+      <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Restaurant CC — Partner Dashboard" style="display:flex; flex-direction:column; gap:16px;">
+        <div>
+          <h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Partner Dashboard</h1>
+          <p style="margin:0; font-size:13px; color:var(--text-muted);">Fort St. John is your active launch market. Everything here is sample/demo until backend integrations are connected.</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Incoming Requests" value="{{ kpiTotalRequests }}" sub="Relevant to your city" icon="bell" tone="accent" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Needs Follow-up" value="{{ kpiNeedsFollowUp }}" sub="Across all requests" icon="alert" tone="warn" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Ready for Production" value="{{ kpiReady }}" sub="Confirmed and queued" icon="check" tone="ok" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Onboarding" value="{{ onboardingChecklist.pct }}%" sub="{{ onboardingChecklist.doneCount }} of {{ onboardingChecklist.total }} steps" icon="flame" tone="accent" hint-size="100%,90px"></x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Open Issues" value="{{ kpiOpenIssues }}" sub="Escalation center" icon="alert" tone="danger" hint-size="100%,90px"></x-import>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Recent incoming requests" action="View inbox" onAction="{{ goInbox }}" hint-size="100%,300px">
+            <sc-for list="{{ recentRequests }}" as="r" hint-placeholder-count="6">
+              <div style="display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--line);">
+                <span style="flex:1; min-width:0;">
+                  <span style="display:block; font-size:12.5px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span>
+                  <span style="display:block; font-size:11px; color:var(--text-muted);">{{ r.createdAtLabel }}</span>
+                </span>
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="110px,22px">{{ r.stageLabel }}</x-import>
+              </div>
+            </sc-for>
+            <sc-if value="{{ recentEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:12.5px; color:var(--text-muted); padding:14px 0 0;">No demand submitted yet for Fort St. John.</p></sc-if>
+          </x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Integration status" hint-size="100%,300px">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);">
+              <span style="font-size:13px; color:var(--text-heading); font-weight:600;">POS Connection</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ posTone }}" hint-size="120px,22px">{{ posLabel }}</x-import>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);">
+              <span style="font-size:13px; color:var(--text-heading); font-weight:600;">Print Routing</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ printTone }}" hint-size="120px,22px">{{ printLabel }}</x-import>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);">
+              <span style="font-size:13px; color:var(--text-heading); font-weight:600;">Safety checklist</span>
+              <span style="font-size:12.5px; color:var(--text-muted);">{{ safetyChecklist.doneCount }} of {{ safetyChecklist.total }}</span>
+            </div>
+            <a onClick="{{ goIntegration }}" style="display:inline-block; margin-top:10px; font-size:12px; font-weight:600; color:var(--accent); cursor:pointer;">View integration readiness →</a>
+          </x-import>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Partner Onboarding Checklist" style="display:flex; flex-direction:column; gap:16px; max-width:640px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Partner Onboarding Checklist</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Complete these steps to move from Partner Onboarding to Active in Fort St. John.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Onboarding" hint-size="100%,320px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:12px; color:var(--text-muted);">{{ onboardingChecklist.doneCount }} of {{ onboardingChecklist.total }} complete</span>
+            <span style="font-size:13px; font-weight:700; color:var(--accent);">{{ onboardingChecklist.pct }}%</span>
+          </div>
+          <sc-for list="{{ onboardingChecklist.items }}" as="it" hint-placeholder-count="6">
+            <label style="display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; font-size:13px; color:var(--text-body);">
+              <input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">
+              {{ it.label }}
+            </label>
+          </sc-for>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Business and Location Profile" style="display:flex; flex-direction:column; gap:16px; max-width:640px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Business / Location Profile</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Saved locally to this demo account. Multi-location partners will manage every location from here.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Business details" hint-size="100%,220px">
+          <div style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+            <input type="text" placeholder="Business name" value="{{ profile.businessName }}" onChange="{{ setProfileBusinessName }}" style="width:100%; font-family:var(--font-sans); font-size:13.5px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ profile.contactName }}" onChange="{{ setProfileContactName }}" style="width:100%; font-family:var(--font-sans); font-size:13.5px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+            <input type="email" placeholder="Contact email" value="{{ profile.contactEmail }}" onChange="{{ setProfileContactEmail }}" style="width:100%; font-family:var(--font-sans); font-size:13.5px; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          </div>
+        </x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Locations" hint-size="100%,160px">
+          <sc-for list="{{ locationsDisplay }}" as="loc" hint-placeholder-count="1">
+            <div style="padding:10px 0; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:6px;">
+              <input type="text" placeholder="Location name" value="{{ loc.label }}" onChange="{{ loc.setLabel }}" style="width:100%; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+              <input type="text" placeholder="Address" value="{{ loc.address }}" onChange="{{ loc.setAddress }}" style="width:100%; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+            </div>
+          </sc-for>
+          <a onClick="{{ addLocation }}" style="display:inline-block; margin-top:8px; font-size:12px; font-weight:600; color:var(--accent); cursor:pointer;">+ Add another location</a>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isCityStatus }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — City and Market Activation Status" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">City / Market Activation Status</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Where CIK operates today, and where it's headed — city configuration is managed by the CIK operator team.</p></div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <sc-for list="{{ citiesDisplay }}" as="c" hint-placeholder-count="7">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 18px; flex-wrap:wrap;">
+              <div>
+                <span style="font-size:14.5px; font-weight:700; color:var(--text-heading);">{{ c.name }}</span>
+                <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">{{ c.region }}, {{ c.country }}</span>
+              </div>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ c.tone }}" hint-size="120px,24px">{{ c.statusLabel }}</x-import>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isInbox }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Incoming CIK Requests" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Incoming CIK Requests</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Early-access demand relevant to Fort St. John — not confirmed orders until a kitchen accepts and CIK connects live ordering.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ inboxTabs }}" active="{{ inboxTab }}" onChange="{{ setInboxTab }}" hint-size="560px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ inboxRows }}" as="r" hint-placeholder-count="6">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;">
+                <span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span>
+                <span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span>
+              </span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ inboxEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No requests match this filter yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isOnDemand }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — On-Demand Request View" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">On-Demand Request View</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Customer on-demand interest for Fort St. John.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ onDemandTabs }}" active="{{ onDemandTab }}" onChange="{{ setOnDemandTab }}" style="max-width:520px;" hint-size="520px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ onDemandRows }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span></span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ onDemandEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No on-demand interest yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isSubscriptions }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Meal Subscription Production View" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Meal Subscription Production View</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Recurring plan requests to plan production around.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ subsTabs }}" active="{{ subsTab }}" onChange="{{ setSubsTab }}" style="max-width:520px;" hint-size="520px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ subsRows }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span></span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ subsEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No subscription requests yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isSenior }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Senior Meals Production View" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Senior Meals Production / Support View</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Caregiver-supported requests. Only general prep notes are shown here — never medical or health-record detail.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ seniorTabs }}" active="{{ seniorTab }}" onChange="{{ setSeniorTab }}" style="max-width:520px;" hint-size="520px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ seniorRows }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span></span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ seniorEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No Senior Meals requests yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isFamily }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Family Meal Production View" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Family Meal Production View</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Household early-access demand.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ familyTabs }}" active="{{ familyTab }}" onChange="{{ setFamilyTab }}" style="max-width:520px;" hint-size="520px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ familyRows }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span></span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ familyEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No family meal requests yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isInstitutional }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Workplace, Hospital and Hotel Program View" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Workplace / Hospital / Hotel Meal Program View</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Institutional program inquiries relevant to your kitchen.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ instTabs }}" active="{{ instTab }}" onChange="{{ setInstTab }}" style="max-width:520px;" hint-size="520px,38px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ instRows }}" as="r" hint-placeholder-count="5">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:200px; flex:1;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ r.typeLabel }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.detailLine }}</span></span>
+              <span style="font-size:11px; color:var(--text-muted); width:70px; flex:0 0 auto;">{{ r.createdAtLabel }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="130px,24px">{{ r.stageLabel }}</x-import>
+              <select value="{{ r.productionStage }}" onChange="{{ r.setStage }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading); flex:0 0 auto;">
+                <sc-for list="{{ stageOptions }}" as="opt" hint-placeholder-count="7"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ instEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); text-align:center; padding:24px;">No workplace, hospital, or hotel inquiries yet.</p></sc-if>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Menu and Item Management" style="display:flex; flex-direction:column; gap:16px; max-width:720px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Menu / Item Management</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Local menu draft — not yet connected to live ordering or POS.</p></div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ menuDisplay }}" as="m" hint-placeholder-count="3">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span style="min-width:180px; flex:1;"><span style="display:block; font-size:13.5px; font-weight:600; color:var(--text-heading);">{{ m.name }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ m.category }} · ${{ m.price }}</span></span>
+              <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text-body);"><input type="checkbox" checked="{{ m.available }}" onChange="{{ m.toggleAvailable }}">Available</label>
+              <a onClick="{{ m.remove }}" style="color:var(--text-muted); cursor:pointer; display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="x" size="15" hint-size="15px,15px"></x-import></a>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ menuEmpty }}" hint-placeholder-val="{{ false }}"><p style="font-size:13px; color:var(--text-muted); padding:8px 0;">No menu items yet.</p></sc-if>
+        <form onSubmit="{{ submitAddMenuItem }}" style="display:flex; gap:10px; align-items:end; flex-wrap:wrap;">
+          <input type="text" placeholder="Item name" value="{{ newMenuItem.name }}" onChange="{{ setNewMenuName }}" style="flex:1; min-width:160px; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <select value="{{ newMenuItem.category }}" onChange="{{ setNewMenuCategory }}" style="font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading);">
+            <option value="">Category</option>
+            <option value="Breakfast">Breakfast</option>
+            <option value="Lunch & Dinner">Lunch &amp; Dinner</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Family Packs">Family Packs</option>
+          </select>
+          <input type="text" placeholder="Price" value="{{ newMenuItem.price }}" onChange="{{ setNewMenuPrice }}" style="width:90px; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Button" variant="primary" size="sm" hint-size="80px,38px">Add item</x-import>
+        </form>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isHours }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Availability and Operating Hours" style="display:flex; flex-direction:column; gap:16px; max-width:560px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Availability &amp; Operating Hours</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Local draft hours — live availability activates once on-demand ordering is connected.</p></div>
+        <label style="display:flex; align-items:center; gap:10px; font-size:13.5px; color:var(--text-heading); background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:12px 14px;">
+          <input type="checkbox" checked="{{ hoursPaused }}" onChange="{{ togglePaused }}">Temporarily pause all availability
+        </label>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ hoursDisplay }}" as="d" hint-placeholder-count="7">
+            <div style="background:var(--surface-card); padding:10px 14px; display:flex; align-items:center; gap:12px;">
+              <span style="width:36px; font-size:12.5px; font-weight:700; color:var(--text-heading);">{{ d.day }}</span>
+              <label style="display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--text-muted);"><input type="checkbox" checked="{{ d.closed }}" onChange="{{ d.setClosed }}">Closed</label>
+              <input type="text" value="{{ d.open }}" onChange="{{ d.setOpen }}" style="width:70px; font-family:var(--font-sans); font-size:12.5px; padding:7px 9px; border-radius:7px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading);">
+              <span style="color:var(--text-muted); font-size:12px;">to</span>
+              <input type="text" value="{{ d.close }}" onChange="{{ d.setClose }}" style="width:70px; font-family:var(--font-sans); font-size:12.5px; padding:7px 9px; border-radius:7px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading);">
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isPos }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — POS Connection Status" style="display:flex; flex-direction:column; gap:16px; max-width:560px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">POS Connection Status</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">No live POS connection exists yet. This reflects setup progress only.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Connection state" hint-size="100%,120px">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:4px;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ posTone }}" hint-size="150px,26px">{{ posLabel }}</x-import>
+            <select value="{{ posState }}" onChange="{{ setPosState }}" style="font-family:var(--font-sans); font-size:12.5px; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading);">
+              <sc-for list="{{ posOptions }}" as="opt" hint-placeholder-count="4"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+            </select>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin:10px 0 0;">"Connected (Demo)" simulates a successful setup for preview purposes — no real POS vendor is contacted.</p>
+        </x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Readiness checklist" hint-size="100%,180px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;"><span style="font-size:12px; color:var(--text-muted);">{{ posChecklist.doneCount }} of {{ posChecklist.total }}</span><span style="font-size:12px; font-weight:700; color:var(--accent);">{{ posChecklist.pct }}%</span></div>
+          <sc-for list="{{ posChecklist.items }}" as="it" hint-placeholder-count="3">
+            <label style="display:flex; align-items:center; gap:9px; padding:7px 0; border-top:1px solid var(--line); cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">{{ it.label }}</label>
+          </sc-for>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isPrint }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Print Routing Status" style="display:flex; flex-direction:column; gap:16px; max-width:560px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Print Routing Status</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Ticket routing to kitchen printers — not yet live.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Connection state" hint-size="100%,120px">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:4px;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ printTone }}" hint-size="150px,26px">{{ printLabel }}</x-import>
+            <select value="{{ printState }}" onChange="{{ setPrintState }}" style="font-family:var(--font-sans); font-size:12.5px; padding:8px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading);">
+              <sc-for list="{{ printOptions }}" as="opt" hint-placeholder-count="4"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+            </select>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin:10px 0 0;">"Connected (Demo)" simulates a successful setup for preview purposes only.</p>
+        </x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Readiness checklist" hint-size="100%,160px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;"><span style="font-size:12px; color:var(--text-muted);">{{ printChecklist.doneCount }} of {{ printChecklist.total }}</span><span style="font-size:12px; font-weight:700; color:var(--accent);">{{ printChecklist.pct }}%</span></div>
+          <sc-for list="{{ printChecklist.items }}" as="it" hint-placeholder-count="3">
+            <label style="display:flex; align-items:center; gap:9px; padding:7px 0; border-top:1px solid var(--line); cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">{{ it.label }}</label>
+          </sc-for>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isIntegration }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Integration Readiness Checklist" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Integration Readiness Checklist</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">One view of every module that needs a real integration before it can go live for you.</p></div>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <sc-for list="{{ categorizedModules }}" as="cat" hint-placeholder-count="7">
+            <div>
+              <h2 style="font-size:14.5px; color:var(--text-heading); margin:0 0 10px; font-weight:700;">{{ cat.label }}</h2>
+              <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+                <sc-for list="{{ cat.modules }}" as="m" hint-placeholder-count="3">
+                  <div style="background:var(--surface-card); padding:11px 16px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+                    <span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">{{ m.name }}</span>
+                    <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ m.tone }}" hint-size="140px,24px">{{ m.statusLabel }}</x-import>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isIssues }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Issue and Escalation Center" style="display:flex; flex-direction:column; gap:16px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Issue / Escalation Center</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Flag anything that needs the CIK operator team's attention — visible in the Founder/Operator Command Center too.</p></div>
+        <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:14px; align-items:start;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Log an issue" hint-size="100%,300px">
+            <form onSubmit="{{ submitIssue }}" style="display:flex; flex-direction:column; gap:10px; padding-top:4px;">
+              <input type="text" placeholder="Issue title" value="{{ issueForm.title }}" onChange="{{ setIssueTitle }}" style="font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+              <textarea placeholder="Description" value="{{ issueForm.description }}" onChange="{{ setIssueDescription }}" rows="3" style="font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); resize:vertical; box-sizing:border-box;"></textarea>
+              <select value="{{ issueForm.severity }}" onChange="{{ setIssueSeverity }}" style="font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading);">
+                <option value="low">Low severity</option>
+                <option value="medium">Medium severity</option>
+                <option value="high">High severity</option>
+              </select>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Button" variant="primary" hint-size="100%,40px">Log issue</x-import>
+            </form>
+          </x-import>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Open &amp; recent issues" hint-size="100%,300px">
+            <sc-for list="{{ issuesDisplay }}" as="iss" hint-placeholder-count="4">
+              <div style="display:flex; align-items:flex-start; gap:12px; padding:10px 0; border-top:1px solid var(--line);">
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ iss.severityTone }}" hint-size="60px,22px">{{ iss.severity }}</x-import>
+                <span style="flex:1; min-width:0;"><span style="display:block; font-size:13px; font-weight:600; color:var(--text-heading);">{{ iss.title }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted); margin-top:2px;">{{ iss.description }}</span></span>
+                <sc-if value="{{ iss.isOpen }}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Button" variant="outline" size="sm" onClick="{{ iss.resolve }}" hint-size="80px,30px">Resolve</x-import></sc-if>
+                <sc-if value="{{ iss.isResolved }}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="ok" hint-size="70px,22px">Resolved</x-import></sc-if>
+              </div>
+            </sc-for>
+          </x-import>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isSettlement }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Settlement Overview" style="display:flex; flex-direction:column; gap:16px; max-width:560px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Settlement Overview</h1></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.AlertBanner" tone="info" title="Placeholder — no real settlement yet" message="This connects to CIK's Finance &amp; Settlement module once payments and payouts are live in your city." hint-size="100%,60px"></x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Sample summary" hint-size="100%,160px">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);"><span style="font-size:13px; color:var(--text-body);">Pending settlement</span><span style="font-size:14px; font-weight:700; color:var(--text-heading);">$0.00</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);"><span style="font-size:13px; color:var(--text-body);">Last payout</span><span style="font-size:13px; color:var(--text-muted);">Not yet available</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line);"><span style="font-size:13px; color:var(--text-body);">Payout method</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="neutral" hint-size="150px,22px">Requires Integration</x-import></div>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Staff Access and Roles" style="display:flex; flex-direction:column; gap:16px; max-width:560px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Staff Access / Roles</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">Structure placeholder — no real login or permission enforcement yet.</p></div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ staffDisplay }}" as="m" hint-placeholder-count="2">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+              <span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">{{ m.name }} <span style="font-weight:400; color:var(--text-muted); font-size:12px;">· {{ m.role }}</span></span>
+              <a onClick="{{ m.remove }}" style="color:var(--text-muted); cursor:pointer; display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="x" size="15" hint-size="15px,15px"></x-import></a>
+            </div>
+          </sc-for>
+        </div>
+        <form onSubmit="{{ submitAddStaff }}" style="display:flex; gap:10px;">
+          <input type="text" placeholder="Name" value="{{ newStaff.name }}" onChange="{{ setNewStaffName }}" style="flex:1; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <input type="text" placeholder="Role (placeholder)" value="{{ newStaff.role }}" onChange="{{ setNewStaffRole }}" style="flex:1; font-family:var(--font-sans); font-size:13px; padding:9px 11px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Button" variant="primary" size="sm" hint-size="70px,38px">Add</x-import>
+        </form>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isSafety }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Safety and Food Quality Checklist" style="display:flex; flex-direction:column; gap:16px; max-width:600px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Safety / Food-Quality Checklist</h1><p style="margin:0; font-size:13px; color:var(--text-muted);">The same standard every CIK kitchen holds to, starting in Fort St. John.</p></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Safety &amp; food quality" hint-size="100%,260px">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;"><span style="font-size:12px; color:var(--text-muted);">{{ safetyChecklist.doneCount }} of {{ safetyChecklist.total }} complete</span><span style="font-size:13px; font-weight:700; color:var(--accent);">{{ safetyChecklist.pct }}%</span></div>
+          <sc-for list="{{ safetyChecklist.items }}" as="it" hint-placeholder-count="5">
+            <label style="display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid var(--line); cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">{{ it.label }}</label>
+          </sc-for>
+        </x-import>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ isHandoff }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="Restaurant CC — Handoff and Backend Readiness" style="display:flex; flex-direction:column; gap:16px; max-width:880px;">
+        <div><h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Handoff &amp; Backend Integration Readiness</h1></div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="What's real today" hint-size="100%,150px">
+          <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text-body);">
+            <li>Menu, hours, profile, and staff structure — saved locally to this demo partner account.</li>
+            <li>Incoming demand reads the same shared submissions store as the public site and Founder/Operator Command Center.</li>
+            <li>Production-stage tracking is independent of the operator's own pipeline stage — both live on the same request.</li>
+          </ul>
+        </x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="What's simulated — not live" hint-size="100%,150px">
+          <ul style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text-body);">
+            <li>No real multi-tenant login — this is one local demo partner account.</li>
+            <li>POS and print routing states are manually set for preview; no vendor is ever contacted.</li>
+            <li>Settlement shows placeholder values only — no real payout has occurred.</li>
+          </ul>
+        </x-import>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Recommended next steps" hint-size="100%,180px">
+          <ol style="margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; font-size:13px; color:var(--text-body);">
+            <li>Add real partner authentication and per-location permissions.</li>
+            <li>Replace local menu/hours/staff storage with backend tables scoped to the partner account.</li>
+            <li>Wire POS and print routing to real vendor APIs behind the existing connection-state field.</li>
+            <li>Connect Finance &amp; Settlement once payments are live in a city.</li>
+          </ol>
+        </x-import>
+      </div>
+      </sc-if>
+
+    </main>
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const PRODUCTION_STAGE_LABELS = {
+  new: "New", reviewing: "Reviewing", needs_follow_up: "Needs Follow-up",
+  ready_for_production: "Ready for Production", blocked: "Blocked",
+  completed: "Completed", escalated: "Escalated",
+};
+const PRODUCTION_STAGE_TONES = {
+  new: "info", reviewing: "warn", needs_follow_up: "warn",
+  ready_for_production: "ok", blocked: "danger", completed: "neutral", escalated: "danger",
+};
+const STAGE_OPTIONS = Object.keys(PRODUCTION_STAGE_LABELS).map(function (v) { return { value: v, label: PRODUCTION_STAGE_LABELS[v] }; });
+
+const TYPE_LABELS = {
+  on_demand_interest: "On-demand interest",
+  meal_subscription_request: "Meal subscription request",
+  senior_meal_request: "Senior meal request",
+  family_early_access: "Family early access",
+  workplace_inquiry: "Workplace / industrial inquiry",
+  institution_inquiry: "Hospital / institution inquiry",
+  hotel_inquiry: "Hotel inquiry",
+  corporate_office_inquiry: "Corporate office inquiry",
+  truck_driver_os_inquiry: "Truck Driver meal support",
+};
+const RELEVANT_TYPES = Object.keys(TYPE_LABELS);
+
+const INTEGRATION_LABELS = {
+  not_connected: "Not Connected", ready_for_setup: "Ready for Setup",
+  connected_demo: "Connected (Demo)", requires_integration: "Requires Integration",
+};
+const INTEGRATION_TONES = {
+  not_connected: "neutral", ready_for_setup: "warn", connected_demo: "ok", requires_integration: "neutral",
+};
+const INTEGRATION_OPTIONS = Object.keys(INTEGRATION_LABELS).map(function (v) { return { value: v, label: INTEGRATION_LABELS[v] }; });
+
+const STATUS_TONE = {
+  active: "ok", launching: "accent", waitlist: "info", pilot_interest: "info",
+  partner_onboarding: "warn", internal_only: "neutral",
+  requires_approval: "warn", requires_integration: "neutral",
+  coming_soon: "neutral", disabled: "danger",
+};
+
+const CHECKLISTS = {
+  "restaurant-onboarding": {
+    items: [
+      { id: "business-license", label: "Business license submitted" },
+      { id: "food-safety-cert", label: "Food safety certification on file" },
+      { id: "menu-submitted", label: "Initial menu submitted" },
+      { id: "bank-details", label: "Settlement bank details provided (pending backend)" },
+      { id: "kitchen-walkthrough", label: "Kitchen walkthrough scheduled or completed" },
+      { id: "agreement-signed", label: "Partner agreement signed" },
+    ],
+  },
+  "restaurant-safety": {
+    items: [
+      { id: "handler-certs", label: "Food handler certifications current for all staff" },
+      { id: "temp-logs", label: "Temperature logging process in place" },
+      { id: "packaging-standard", label: "Delivery packaging standard followed" },
+      { id: "allergen-labeling", label: "Allergen labeling process in place" },
+      { id: "inspection-current", label: "Health inspection current" },
+    ],
+  },
+  "integration-pos": {
+    items: [
+      { id: "vendor-confirmed", label: "POS vendor confirmed to CIK" },
+      { id: "api-access", label: "API access / credentials available" },
+      { id: "test-order", label: "Test order round-trip completed" },
+    ],
+  },
+  "integration-print": {
+    items: [
+      { id: "printer-model", label: "Printer make/model confirmed" },
+      { id: "network-ready", label: "Kitchen network ready for routing" },
+      { id: "failover-plan", label: "Failover plan if printer is offline" },
+    ],
+  },
+};
+
+function formatRelative(iso) {
+  if (!iso) return "—";
+  const then = new Date(iso).getTime();
+  if (isNaN(then)) return "—";
+  const diffMs = Date.now() - then;
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return mins + "m ago";
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + "h ago";
+  const days = Math.floor(hrs / 24);
+  if (days < 30) return days + "d ago";
+  return new Date(iso).toLocaleDateString();
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+class Component extends DCLogic {
+  state = {
+    page: "dashboard",
+    theme: "dark",
+    submissions: [], modules: [], categories: [], cities: [], statuses: {}, statusOrder: [],
+    moduleOverrides: {}, checklistAll: {}, issues: [],
+    menu: [], profile: {}, hours: {}, staff: [], integrations: {},
+    stageTab: { inbox: "all", ondemand: "all", subscriptions: "all", senior: "all", family: "all", institutional: "all" },
+    newMenuItem: { name: "", category: "", price: "" },
+    newStaff: { name: "", role: "" },
+    issueForm: { title: "", description: "", severity: "medium" },
+  };
+
+  async componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    this.setState({ page: params.get("page") || "dashboard" });
+    this._onPop = () => {
+      const p = new URLSearchParams(window.location.search);
+      this.setState({ page: p.get("page") || "dashboard" });
+    };
+    window.addEventListener("popstate", this._onPop);
+
+    const mods = await Promise.all([
+      import("./data/store.js"),
+      import("./data/ops-store.js"),
+      import("./data/partner-store.js"),
+      import("./data/modules.js"),
+      import("./data/cities.js"),
+      import("./data/statuses.js"),
+      import("./data/theme.js"),
+    ]);
+    this._store = mods[0];
+    this._ops = mods[1];
+    this._partner = mods[2];
+    const modMod = mods[3], cityMod = mods[4], statMod = mods[5];
+    this._theme = mods[6];
+
+    this.setState({
+      theme: this._theme.getTheme("dark"),
+      submissions: this._store.getSubmissions(),
+      modules: modMod.MODULES,
+      categories: modMod.MODULE_CATEGORIES,
+      cities: cityMod.CITIES,
+      statuses: statMod.STATUSES,
+      statusOrder: statMod.STATUS_ORDER,
+      moduleOverrides: this._ops.getModuleOverrides(),
+      checklistAll: this._ops.getAllChecklists(),
+      issues: this._ops.getIssues(),
+      menu: this._partner.getMenu(),
+      profile: this._partner.getProfile(),
+      hours: this._partner.getHours(),
+      staff: this._partner.getStaff(),
+      integrations: this._partner.getIntegrations(),
+    });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("popstate", this._onPop);
+  }
+
+  navigate(page) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", page);
+    window.history.pushState({}, "", url);
+    this.setState({ page: page });
+    window.scrollTo(0, 0);
+  }
+
+  setThemeTab(id) {
+    if (this._theme) this._theme.setTheme(id);
+    this.setState({ theme: id });
+  }
+
+  setStageTab(section, tab) {
+    this.setState((s) => ({ stageTab: Object.assign({}, s.stageTab, { [section]: tab }) }));
+  }
+
+  changeProductionStage(id, stage) {
+    this.setState({ submissions: this._store.updateProductionStage(id, stage) });
+  }
+
+  toggleChecklistItem(checklistId, itemId) {
+    this.setState({ checklistAll: this._ops.toggleChecklistItem(checklistId, itemId) });
+  }
+
+  setProfileField(field, value) {
+    this.setState({ profile: this._partner.saveProfile({ [field]: value }) });
+  }
+  setLocationField(id, field, value) {
+    const locs = (this.state.profile.locations || []).map((l) => (l.id === id ? Object.assign({}, l, { [field]: value }) : l));
+    this.setState({ profile: this._partner.saveProfile({ locations: locs }) });
+  }
+  addLocation() {
+    const locs = (this.state.profile.locations || []).concat([{ id: "loc_" + Date.now().toString(36), label: "", address: "" }]);
+    this.setState({ profile: this._partner.saveProfile({ locations: locs }) });
+  }
+
+  setIntegration(key, value) {
+    this.setState({ integrations: this._partner.setIntegration(key, value) });
+  }
+
+  addMenuItem() {
+    const item = this.state.newMenuItem;
+    if (!item.name) return;
+    this.setState({ menu: this._partner.addMenuItem(item), newMenuItem: { name: "", category: "", price: "" } });
+  }
+  toggleMenuAvailable(id, available) {
+    this.setState({ menu: this._partner.updateMenuItem(id, { available: available }) });
+  }
+  removeMenuItem(id) {
+    this.setState({ menu: this._partner.removeMenuItem(id) });
+  }
+
+  setHoursDay(day, field, value) {
+    const days = (this.state.hours.days || []).map((d) => (d.day === day ? Object.assign({}, d, { [field]: value }) : d));
+    this.setState({ hours: this._partner.saveHours(Object.assign({}, this.state.hours, { days: days })) });
+  }
+  togglePaused() {
+    this.setState({ hours: this._partner.saveHours(Object.assign({}, this.state.hours, { paused: !this.state.hours.paused })) });
+  }
+
+  addStaffMember() {
+    const s2 = this.state.newStaff;
+    if (!s2.name) return;
+    this.setState({ staff: this._partner.addStaffMember(s2), newStaff: { name: "", role: "" } });
+  }
+  removeStaffMember(id) {
+    this.setState({ staff: this._partner.removeStaffMember(id) });
+  }
+
+  setIssueField(field, value) {
+    this.setState((s) => ({ issueForm: Object.assign({}, s.issueForm, { [field]: value }) }));
+  }
+  submitIssue(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.issueForm;
+    if (!f.title) return;
+    this.setState({
+      issues: this._ops.addIssue({ title: f.title, description: f.description, severity: f.severity, source: "restaurant_partner_command_center" }),
+      issueForm: { title: "", description: "", severity: "medium" },
+    });
+  }
+  setIssueStatus(id, status) {
+    this.setState({ issues: this._ops.setIssueStatus(id, status) });
+  }
+
+  normalize(sub) {
+    const p = sub.payload || {};
+    const stage = sub.productionStage || "new";
+    const detailParts = [];
+    if (p.category) detailParts.push(p.category);
+    if (p.plan) detailParts.push(p.plan);
+    if (p.recipientName) detailParts.push("for " + p.recipientName);
+    if (p.orgName) detailParts.push(p.orgName);
+    if (p.city) detailParts.push(p.city);
+    return Object.assign({}, sub, {
+      typeLabel: TYPE_LABELS[sub.type] || sub.type,
+      detailLine: detailParts.join(" · ") || "No additional detail provided",
+      productionStage: stage,
+      stageLabel: PRODUCTION_STAGE_LABELS[stage] || "New",
+      stageTone: PRODUCTION_STAGE_TONES[stage] || "info",
+      createdAtLabel: formatRelative(sub.createdAt),
+      setStage: (e) => this.changeProductionStage(sub.id, e.target.value),
+    });
+  }
+
+  decorateModule(m) {
+    if (!m) return m;
+    const effective = this.state.moduleOverrides[m.id] || m.status;
+    const st = this.state.statuses[effective] || {};
+    return Object.assign({}, m, { effectiveStatus: effective, statusLabel: st.label || effective, tone: STATUS_TONE[effective] || "neutral" });
+  }
+
+  buildChecklist(checklistId) {
+    const def = CHECKLISTS[checklistId];
+    const stateMap = this.state.checklistAll[checklistId] || {};
+    const items = def.items.map((it) => ({ id: it.id, label: it.label, done: !!stateMap[it.id], toggle: () => this.toggleChecklistItem(checklistId, it.id) }));
+    const doneCount = items.filter((i) => i.done).length;
+    return { items: items, doneCount: doneCount, total: items.length, pct: items.length ? Math.round((doneCount / items.length) * 100) : 0 };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const page = s.page;
+    const allNormalized = (s.submissions || []).filter((r) => RELEVANT_TYPES.indexOf(r.type) !== -1).map((sub) => this.normalize(sub));
+
+    const byGroup = (types, section) => {
+      const rows = allNormalized.filter((r) => types.indexOf(r.type) !== -1);
+      const tab = s.stageTab[section] || "all";
+      const filtered = tab === "all" ? rows : rows.filter((r) => r.productionStage === tab);
+      return { rows: rows, filtered: filtered, tab: tab };
+    };
+    const stageCount = (rows, stage) => rows.filter((r) => r.productionStage === stage).length;
+    const tabsFor = (rows) => [
+      { id: "all", label: "All (" + rows.length + ")" },
+      { id: "new", label: "New (" + stageCount(rows, "new") + ")" },
+      { id: "reviewing", label: "Reviewing (" + stageCount(rows, "reviewing") + ")" },
+      { id: "ready_for_production", label: "Ready (" + stageCount(rows, "ready_for_production") + ")" },
+      { id: "blocked", label: "Blocked (" + stageCount(rows, "blocked") + ")" },
+    ];
+
+    const inboxG = byGroup(RELEVANT_TYPES, "inbox");
+    const onDemandG = byGroup(["on_demand_interest"], "ondemand");
+    const subsG = byGroup(["meal_subscription_request"], "subscriptions");
+    const seniorG = byGroup(["senior_meal_request"], "senior");
+    const familyG = byGroup(["family_early_access"], "family");
+    const instG = byGroup(["workplace_inquiry", "institution_inquiry", "hotel_inquiry", "corporate_office_inquiry"], "institutional");
+
+    const kpiTotalRequests = allNormalized.length;
+    const kpiNeedsFollowUp = allNormalized.filter((r) => r.productionStage === "needs_follow_up").length;
+    const kpiReady = allNormalized.filter((r) => r.productionStage === "ready_for_production").length;
+    const openIssues = (s.issues || []).filter((i) => i.status === "open").length;
+
+    const recentRequests = allNormalized.slice(0, 6);
+
+    const categorizedModules = (s.categories || []).map((cat) => Object.assign({}, cat, {
+      modules: (s.modules || []).filter((m) => m.category === cat.id).map((m) => this.decorateModule(m)),
+    }));
+
+    const citiesDisplay = (s.cities || []).map((c) => {
+      const st = s.statuses[c.status] || {};
+      return Object.assign({}, c, { tone: STATUS_TONE[c.status] || "neutral", statusLabel: st.label || c.status });
+    });
+
+    const integrations = s.integrations || {};
+    const posState = integrations.pos || "not_connected";
+    const printState = integrations.print || "not_connected";
+
+    const onboardingChecklist = this.buildChecklist("restaurant-onboarding");
+    const safetyChecklist = this.buildChecklist("restaurant-safety");
+    const posChecklist = this.buildChecklist("integration-pos");
+    const printChecklist = this.buildChecklist("integration-print");
+
+    const locationsDisplay = (s.profile.locations || []).map((l) => Object.assign({}, l, {
+      setLabel: (e) => this.setLocationField(l.id, "label", e.target.value),
+      setAddress: (e) => this.setLocationField(l.id, "address", e.target.value),
+    }));
+
+    const menuDisplay = (s.menu || []).map((m) => Object.assign({}, m, {
+      toggleAvailable: (e) => this.toggleMenuAvailable(m.id, e.target.checked),
+      remove: () => this.removeMenuItem(m.id),
+    }));
+
+    const staffDisplay = (s.staff || []).map((m) => Object.assign({}, m, { remove: () => this.removeStaffMember(m.id) }));
+
+    const issuesDisplay = (s.issues || []).map((iss) => Object.assign({}, iss, {
+      severityTone: iss.severity === "high" ? "danger" : iss.severity === "low" ? "info" : "warn",
+      isOpen: iss.status !== "resolved",
+      isResolved: iss.status === "resolved",
+      isMine: iss.source === "restaurant_partner_command_center",
+      resolve: () => this.setIssueStatus(iss.id, "resolved"),
+    }));
+
+    const rawNav = [
+      { group: "OVERVIEW", id: "dashboard", icon: "chart", label: "Partner Dashboard" },
+      { group: "OVERVIEW", id: "onboarding", icon: "check", label: "Onboarding Checklist" },
+      { group: "OVERVIEW", id: "profile", icon: "briefcase", label: "Business Profile" },
+      { group: "OVERVIEW", id: "city-status", icon: "grid", label: "City / Market Status" },
+      { group: "DEMAND", id: "inbox", icon: "bell", label: "Incoming Requests", count: kpiTotalRequests },
+      { group: "DEMAND", id: "on-demand", icon: "bowl", label: "On-Demand", count: onDemandG.rows.length },
+      { group: "DEMAND", id: "subscriptions", icon: "calendar", label: "Subscriptions", count: subsG.rows.length },
+      { group: "DEMAND", id: "senior", icon: "leaf", label: "Senior Meals", count: seniorG.rows.length },
+      { group: "DEMAND", id: "family", icon: "users", label: "Family Meals", count: familyG.rows.length },
+      { group: "DEMAND", id: "institutional", icon: "bag", label: "Workplace / Institution", count: instG.rows.length },
+      { group: "OPERATIONS", id: "menu", icon: "box", label: "Menu Management" },
+      { group: "OPERATIONS", id: "hours", icon: "clock", label: "Hours & Availability" },
+      { group: "OPERATIONS", id: "pos", icon: "sync", label: "POS Status" },
+      { group: "OPERATIONS", id: "print", icon: "gear", label: "Print Routing" },
+      { group: "OPERATIONS", id: "integration", icon: "trend", label: "Integration Readiness" },
+      { group: "SUPPORT", id: "issues", icon: "alert", label: "Issue / Escalation Center", count: openIssues },
+      { group: "SUPPORT", id: "settlement", icon: "dollar", label: "Settlement Overview" },
+      { group: "SUPPORT", id: "staff", icon: "users", label: "Staff & Roles" },
+      { group: "SUPPORT", id: "safety", icon: "leaf", label: "Safety Checklist" },
+      { group: "HANDOFF", id: "handoff", icon: "arrowUp", label: "Handoff & Backend Readiness" },
+    ];
+    let prevGroup = null;
+    const navItems = rawNav.map((n) => {
+      const showGroup = n.group !== prevGroup;
+      prevGroup = n.group;
+      return Object.assign({}, n, { showGroup: showGroup, isActive: n.id === page, isInactive: n.id !== page, onNav: () => this.navigate(n.id) });
+    });
+
+    return {
+      themeVarsStyle: this._theme ? this._theme.themeVarsStyle(s.theme) : "",
+      themeOptions: this._theme ? this._theme.THEME_OPTIONS : [],
+      theme: s.theme,
+      setThemeTab: (id) => this.setThemeTab(id),
+
+      page: page,
+      navItems: navItems,
+      profile: s.profile,
+
+      isDashboard: page === "dashboard",
+      isOnboarding: page === "onboarding",
+      isProfile: page === "profile",
+      isCityStatus: page === "city-status",
+      isInbox: page === "inbox",
+      isOnDemand: page === "on-demand",
+      isSubscriptions: page === "subscriptions",
+      isSenior: page === "senior",
+      isFamily: page === "family",
+      isInstitutional: page === "institutional",
+      isMenu: page === "menu",
+      isHours: page === "hours",
+      isPos: page === "pos",
+      isPrint: page === "print",
+      isIntegration: page === "integration",
+      isIssues: page === "issues",
+      isSettlement: page === "settlement",
+      isStaff: page === "staff",
+      isSafety: page === "safety",
+      isHandoff: page === "handoff",
+
+      kpiTotalRequests: kpiTotalRequests,
+      kpiNeedsFollowUp: kpiNeedsFollowUp,
+      kpiReady: kpiReady,
+      kpiOpenIssues: openIssues,
+      recentRequests: recentRequests,
+      recentEmpty: recentRequests.length === 0,
+      goInbox: () => this.navigate("inbox"),
+      goIntegration: () => this.navigate("integration"),
+
+      posTone: INTEGRATION_TONES[posState] || "neutral",
+      posLabel: INTEGRATION_LABELS[posState] || posState,
+      printTone: INTEGRATION_TONES[printState] || "neutral",
+      printLabel: INTEGRATION_LABELS[printState] || printState,
+
+      onboardingChecklist: onboardingChecklist,
+      safetyChecklist: safetyChecklist,
+
+      setProfileBusinessName: (e) => this.setProfileField("businessName", e.target.value),
+      setProfileContactName: (e) => this.setProfileField("contactName", e.target.value),
+      setProfileContactEmail: (e) => this.setProfileField("contactEmail", e.target.value),
+      locationsDisplay: locationsDisplay,
+      addLocation: () => this.addLocation(),
+
+      citiesDisplay: citiesDisplay,
+
+      stageOptions: STAGE_OPTIONS,
+      inboxRows: inboxG.filtered,
+      inboxTab: inboxG.tab,
+      setInboxTab: (id) => this.setStageTab("inbox", id),
+      inboxTabs: tabsFor(inboxG.rows),
+      inboxEmpty: inboxG.filtered.length === 0,
+
+      onDemandRows: onDemandG.filtered, onDemandTab: onDemandG.tab, setOnDemandTab: (id) => this.setStageTab("ondemand", id), onDemandTabs: tabsFor(onDemandG.rows), onDemandEmpty: onDemandG.filtered.length === 0,
+      subsRows: subsG.filtered, subsTab: subsG.tab, setSubsTab: (id) => this.setStageTab("subscriptions", id), subsTabs: tabsFor(subsG.rows), subsEmpty: subsG.filtered.length === 0,
+      seniorRows: seniorG.filtered, seniorTab: seniorG.tab, setSeniorTab: (id) => this.setStageTab("senior", id), seniorTabs: tabsFor(seniorG.rows), seniorEmpty: seniorG.filtered.length === 0,
+      familyRows: familyG.filtered, familyTab: familyG.tab, setFamilyTab: (id) => this.setStageTab("family", id), familyTabs: tabsFor(familyG.rows), familyEmpty: familyG.filtered.length === 0,
+      instRows: instG.filtered, instTab: instG.tab, setInstTab: (id) => this.setStageTab("institutional", id), instTabs: tabsFor(instG.rows), instEmpty: instG.filtered.length === 0,
+
+      categorizedModules: categorizedModules,
+      menuDisplay: menuDisplay,
+      menuEmpty: menuDisplay.length === 0,
+      newMenuItem: s.newMenuItem,
+      setNewMenuName: (e) => this.setState({ newMenuItem: Object.assign({}, s.newMenuItem, { name: e.target.value }) }),
+      setNewMenuCategory: (e) => this.setState({ newMenuItem: Object.assign({}, s.newMenuItem, { category: e.target.value }) }),
+      setNewMenuPrice: (e) => this.setState({ newMenuItem: Object.assign({}, s.newMenuItem, { price: e.target.value }) }),
+      submitAddMenuItem: (e) => { if (e && e.preventDefault) e.preventDefault(); this.addMenuItem(); },
+
+      hoursDisplay: (s.hours.days || []).map((d) => Object.assign({}, d, {
+        setOpen: (e) => this.setHoursDay(d.day, "open", e.target.value),
+        setClose: (e) => this.setHoursDay(d.day, "close", e.target.value),
+        setClosed: (e) => this.setHoursDay(d.day, "closed", e.target.checked),
+      })),
+      hoursPaused: !!s.hours.paused,
+      togglePaused: () => this.togglePaused(),
+
+      posState: posState,
+      posOptions: INTEGRATION_OPTIONS,
+      setPosState: (e) => this.setIntegration("pos", e.target.value),
+      posChecklist: posChecklist,
+
+      printState: printState,
+      printOptions: INTEGRATION_OPTIONS,
+      setPrintState: (e) => this.setIntegration("print", e.target.value),
+      printChecklist: printChecklist,
+
+      staffDisplay: staffDisplay,
+      newStaff: s.newStaff,
+      setNewStaffName: (e) => this.setState({ newStaff: Object.assign({}, s.newStaff, { name: e.target.value }) }),
+      setNewStaffRole: (e) => this.setState({ newStaff: Object.assign({}, s.newStaff, { role: e.target.value }) }),
+      submitAddStaff: (e) => { if (e && e.preventDefault) e.preventDefault(); this.addStaffMember(); },
+
+      issuesDisplay: issuesDisplay,
+      issueForm: s.issueForm,
+      setIssueTitle: (e) => this.setIssueField("title", e.target.value),
+      setIssueDescription: (e) => this.setIssueField("description", e.target.value),
+      setIssueSeverity: (e) => this.setIssueField("severity", e.target.value),
+      submitIssue: (e) => this.submitIssue(e),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

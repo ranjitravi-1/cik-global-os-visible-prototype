@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/base.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/styles.css">
+  <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
+</helmet>
+<div style="{{ themeVarsStyle }}">
+<div style="min-height:100vh; background:var(--surface-raised); display:flex; justify-content:center; font-family:var(--font-sans);">
+  <div style="width:100%; max-width:460px; min-height:100vh; background:var(--surface-page); display:flex; flex-direction:column; box-shadow:0 0 40px rgba(0,0,0,0.25);">
+
+    <sc-if value="{{ isCitySelector }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — City Availability Selector" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToHome }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">City availability</span>
+      </header>
+      <div style="flex:1; padding:16px 18px; display:flex; flex-direction:column; gap:10px;">
+        <p style="font-size:13px; color:var(--text-muted); margin:0 0 6px;">Choose the city you want to drive in. Fort St. John is the only city with active driver operations right now.</p>
+        <sc-for list="{{ citiesDisplay }}" as="c" hint-placeholder-count="7">
+          <a onClick="{{ c.select }}" style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-decoration:none;">
+            <span><span style="display:block; font-size:14.5px; font-weight:700; color:var(--text-heading);">{{ c.name }}</span><span style="display:block; font-size:12px; color:var(--text-muted);">{{ c.region }}, {{ c.country }}</span></span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ c.tone }}" hint-size="90px,22px">{{ c.statusLabel }}</x-import>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Driver App — Home" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <span style="font-weight:700; font-size:16px; color:var(--text-heading);">CIK Driver</span>
+        <a onClick="{{ openCitySelector }}" style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; padding:6px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); cursor:pointer; text-decoration:none;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="grid" size="13" hint-size="13px,13px"></x-import>{{ currentCityName }}</a>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:16px;">
+        <a onClick="{{ goOnboarding }}" style="display:block; background:var(--surface-card); border:1px solid var(--line); border-radius:14px; padding:16px; text-decoration:none;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+            <span style="font-size:12px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Onboarding status</span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="15" style="color:var(--text-muted);" hint-size="15px,15px"></x-import>
+          </div>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ onboardingTone }}" dot="{{ true }}" hint-size="180px,26px">{{ onboardingLabel }}</x-import>
+        </a>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <a onClick="{{ goTasks }}" style="display:flex; flex-direction:column; gap:8px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px; cursor:pointer; text-decoration:none;">
+            <span style="width:34px; height:34px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="truck" size="17" hint-size="17px,17px"></x-import></span>
+            <span style="font-size:13.5px; font-weight:700; color:var(--text-heading);">Available tasks</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">{{ availableTaskCount }} open</span>
+          </a>
+          <a onClick="{{ goFsjReadiness }}" style="display:flex; flex-direction:column; gap:8px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px; cursor:pointer; text-decoration:none;">
+            <span style="width:34px; height:34px; border-radius:9px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="flame" size="17" hint-size="17px,17px"></x-import></span>
+            <span style="font-size:13.5px; font-weight:700; color:var(--text-heading);">FSJ launch readiness</span>
+            <span style="font-size:11.5px; color:var(--text-muted);">First active market</span>
+          </a>
+        </div>
+        <div>
+          <span style="font-size:13.5px; font-weight:700; color:var(--text-heading); display:block; margin-bottom:10px;">Task categories</span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <sc-for list="{{ taskCategoryGrid }}" as="c" hint-placeholder-count="12">
+              <a onClick="{{ c.onNav }}" style="display:flex; align-items:center; gap:9px; background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:11px; cursor:pointer; text-decoration:none;">
+                <span style="width:28px; height:28px; flex:0 0 auto; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ c.icon }}" size="14" hint-size="14px,14px"></x-import></span>
+                <span style="min-width:0;">
+                  <span style="display:block; font-size:12px; font-weight:700; color:var(--text-heading); line-height:1.25;">{{ c.label }}</span>
+                  <sc-if value="{{ c.caption }}" hint-placeholder-val="{{ false }}"><span style="display:block; font-size:10px; color:var(--text-muted);">{{ c.caption }}</span></sc-if>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:13.5px; font-weight:700; color:var(--text-heading);">Today's tasks</span>
+            <a onClick="{{ goTasks }}" style="font-size:12px; font-weight:600; color:var(--accent); cursor:pointer;">See all</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+            <sc-for list="{{ tasksPreview }}" as="t" hint-placeholder-count="3">
+              <a onClick="{{ t.select }}" style="background:var(--surface-card); padding:11px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; cursor:pointer;">
+                <span style="font-size:13px; color:var(--text-heading); font-weight:600;">{{ t.label }}</span>
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ t.tone }}" hint-size="140px,22px">{{ t.statusLabel }}</x-import>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); text-align:center; margin:0;">Sample / demo tasks — no live dispatch or payout is connected yet.</p>
+        <p style="font-size:11px; color:var(--text-muted); text-align:center; margin:0;">This is the CIK courier &amp; local delivery workforce app. Truck drivers looking for meals and essentials use the Truck Drivers section in the CIK consumer app.</p>
+
+        <div>
+          <span style="font-size:11.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:7px;">Today's coverage</span>
+          <div style="display:flex; flex-wrap:wrap; gap:6px;">
+            <sc-for list="{{ coverageChips }}" as="ch" hint-placeholder-count="10">
+              <span style="font-size:11px; font-weight:600; color:var(--text-body); background:var(--surface-card); border:1px solid var(--line); border-radius:999px; padding:5px 10px;">{{ ch.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:11.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:7px;">Before accepting work</span>
+          <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;">
+            <sc-for list="{{ beforeAcceptingRows }}" as="r" hint-placeholder-count="5">
+              <div style="background:var(--surface-card); padding:8px 12px; display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-body);">
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="check" size="13" style="color:var(--text-muted); flex:0 0 auto;" hint-size="13px,13px"></x-import>{{ r.label }}
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:11.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:7px;">Preview boundaries</span>
+          <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden;">
+            <sc-for list="{{ boundaryRows }}" as="r" hint-placeholder-count="4">
+              <div style="background:var(--surface-card); padding:8px 12px; font-size:12px; color:var(--text-body);">{{ r.label }}</div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div>
+          <span style="font-size:11.5px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:7px;">Support shortcuts</span>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <sc-for list="{{ supportShortcuts }}" as="sh" hint-placeholder-count="4">
+              <a onClick="{{ sh.onNav }}" style="display:flex; align-items:center; gap:7px; background:var(--surface-card); border:1px solid var(--line); border-radius:9px; padding:9px 10px; cursor:pointer; text-decoration:none;">
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ sh.icon }}" size="14" style="color:var(--accent); flex:0 0 auto;" hint-size="14px,14px"></x-import>
+                <span style="font-size:11.5px; font-weight:600; color:var(--text-heading); line-height:1.2;">{{ sh.label }}</span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isFsjReadiness }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Fort St. John Launch Readiness" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToHome }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Fort St. John readiness</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="accent" dot="{{ true }}" hint-size="100px,24px">Launching</x-import>
+        <p style="font-size:13px; color:var(--text-muted); margin:0;">Fort St. John, BC is CIK's first activated market. Driver operations are opening here first — every other city is waitlist or coming soon.</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ dispatchModules }}" as="m" hint-placeholder-count="2">
+            <div style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:13px; font-weight:600; color:var(--text-heading);">{{ m.name }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ m.tone }}" hint-size="120px,22px">{{ m.statusLabel }}</x-import>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Onboarding Status" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToHome }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Onboarding status</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:14px; padding:18px;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ onboardingTone }}" dot="{{ true }}" hint-size="200px,28px">{{ onboardingLabel }}</x-import>
+          <p style="margin:12px 0 0; font-size:13px; color:var(--text-muted);">This reflects your driver application as reviewed by the CIK operator team. It updates as they move you through the pipeline.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <a onClick="{{ goVehicle }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Vehicle &amp; equipment readiness</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goTraining }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Training / SOP checklist</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goSafetyWeather }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Safety &amp; weather readiness</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isTasks }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Available Tasks and Routes" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <span style="font-size:17px; font-weight:700; color:var(--text-heading);">Tasks</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:10px;">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0 0 6px;">Sample / demo tasks for Fort St. John. Assignment and dispatch are not live yet.</p>
+        <sc-for list="{{ tasksDisplay }}" as="t" hint-placeholder-count="4">
+          <a onClick="{{ t.select }}" style="display:flex; flex-direction:column; gap:8px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-decoration:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+              <span style="font-size:14px; font-weight:700; color:var(--text-heading);">{{ t.label }}</span>
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ t.tone }}" hint-size="150px,22px">{{ t.statusLabel }}</x-import>
+            </div>
+            <span style="font-size:12px; color:var(--text-muted);">{{ t.area }} · {{ t.window }}</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isRouteDetail }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Route Detail" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToTasks }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Route detail</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:14px; padding:16px;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ selectedTask.tone }}" hint-size="150px,24px">{{ selectedTask.statusLabel }}</x-import>
+          <h2 style="margin:10px 0 4px; font-size:16px; font-weight:700; color:var(--text-heading);">{{ selectedTask.label }}</h2>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Pickup: {{ selectedTask.pickup }}</p>
+          <p style="margin:2px 0 0; font-size:12.5px; color:var(--text-muted);">Drop-off area: {{ selectedTask.area }}</p>
+          <p style="margin:2px 0 0; font-size:12.5px; color:var(--text-muted);">Window: {{ selectedTask.window }}</p>
+        </div>
+        <sc-if value="{{ selectedTask.isSenior }}" hint-placeholder-val="{{ false }}">
+          <a onClick="{{ goSeniorDelivery }}" style="display:flex; align-items:center; gap:10px; background:var(--warn-soft); border:1px solid var(--accent-line); border-radius:12px; padding:12px 14px; text-decoration:none;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="leaf" size="17" style="color:var(--warn);" hint-size="17px,17px"></x-import>
+            <span style="font-size:12.5px; font-weight:600; color:var(--text-heading); flex:1;">Senior Meals delivery — read the caution guidance</span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="15" style="color:var(--text-muted);" hint-size="15px,15px"></x-import>
+          </a>
+        </sc-if>
+        <sc-if value="{{ selectedTask.isInstitutional }}" hint-placeholder-val="{{ false }}">
+          <a onClick="{{ goInstitutionalDelivery }}" style="display:flex; align-items:center; gap:10px; background:var(--info-soft); border:1px solid var(--line-strong); border-radius:12px; padding:12px 14px; text-decoration:none;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="briefcase" size="17" style="color:var(--info);" hint-size="17px,17px"></x-import>
+            <span style="font-size:12.5px; font-weight:600; color:var(--text-heading); flex:1;">Workplace / hospital / hotel — read delivery notes</span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="15" style="color:var(--text-muted);" hint-size="15px,15px"></x-import>
+          </a>
+        </sc-if>
+        <sc-if value="{{ selectedTask.isErrand }}" hint-placeholder-val="{{ false }}">
+          <div style="background:var(--warn-soft); border:1px solid var(--accent-line); border-radius:12px; padding:12px 14px;">
+            <p style="font-size:12.5px; font-weight:600; color:var(--text-heading); margin:0 0 4px;">Errand / local help — Requires Operator Review before assignment</p>
+            <p style="font-size:11.5px; color:var(--text-body); margin:0;">Requests are reviewed before acceptance. CIK does not handle prescriptions, controlled substances, alcohol, nicotine, cannabis, weapons, hazardous materials, or other restricted items. Availability, legality, weather, distance, and safety rules apply.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ selectedTask.isWalkDeliver }}" hint-placeholder-val="{{ false }}">
+          <a onClick="{{ goWalkDeliverNotice }}" style="display:flex; align-items:center; gap:10px; background:var(--warn-soft); border:1px solid var(--accent-line); border-radius:12px; padding:12px 14px; text-decoration:none;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="check" size="17" style="color:var(--warn);" hint-size="17px,17px"></x-import>
+            <span style="font-size:12.5px; font-weight:600; color:var(--text-heading); flex:1;">Walk &amp; Deliver — read the safety notice</span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="15" style="color:var(--text-muted);" hint-size="15px,15px"></x-import>
+          </a>
+        </sc-if>
+        <sc-if value="{{ selectedTask.isTruckSupport }}" hint-placeholder-val="{{ false }}">
+          <a onClick="{{ goTruckSupportNotes }}" style="display:flex; align-items:center; gap:10px; background:var(--info-soft); border:1px solid var(--line-strong); border-radius:12px; padding:12px 14px; text-decoration:none;">
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="truck" size="17" style="color:var(--info);" hint-size="17px,17px"></x-import>
+            <span style="font-size:12.5px; font-weight:600; color:var(--text-heading); flex:1;">Truck Driver / highway worker — read support notes</span>
+            <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="15" style="color:var(--text-muted);" hint-size="15px,15px"></x-import>
+          </a>
+        </sc-if>
+        <sc-if value="{{ selectedTask.needsReview }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size:11px; color:var(--text-muted); margin:0; text-align:center;">Assignment required before action — this is a local-only prototype task, not live dispatch.</p>
+        </sc-if>
+        </sc-if>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ goPickup }}" hint-size="100%,46px">Start pickup checklist</x-import>
+        <p style="font-size:11.5px; color:var(--text-muted); text-align:center; margin:0;">Demo route — actual assignment requires operator dispatch.</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isPickup }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Pickup Checklist" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToRouteDetail }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Pickup checklist</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <p style="font-size:13px; color:var(--text-muted); margin:0;">{{ selectedTask.pickup }}</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ pickupItems }}" as="it" hint-placeholder-count="3">
+            <label style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13.5px; color:var(--text-heading);">
+              <input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">
+              <span style="flex:1;">{{ it.label }}</span>
+              <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px; font-weight:700; color:var(--ok);">Completed</span></sc-if>
+              <sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px; font-weight:700; color:var(--danger);">Needs attention</span></sc-if>
+            </label>
+          </sc-for>
+        </div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ completePickup }}" hint-size="100%,46px">Confirm pickup complete</x-import>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isDelivery }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Delivery Checklist" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToPickup }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Delivery checklist</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <p style="font-size:13px; color:var(--text-muted); margin:0;">{{ selectedTask.area }} · {{ selectedTask.window }}</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ deliveryItems }}" as="it" hint-placeholder-count="3">
+            <label style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13.5px; color:var(--text-heading);">
+              <input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}">
+              <span style="flex:1;">{{ it.label }}</span>
+              <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span style="font-size:11px; font-weight:700; color:var(--ok);">Completed</span></sc-if>
+              <sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}"><span style="font-size:11px; font-weight:700; color:var(--danger);">Needs attention</span></sc-if>
+            </label>
+          </sc-for>
+        </div>
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ completeDelivery }}" hint-size="100%,46px">Continue to proof of delivery</x-import>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isProof }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Proof of Delivery Placeholder" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Proof of delivery</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.AlertBanner" tone="info" title="Placeholder flow" message="No photo or signature is actually captured or stored yet — this records your choice locally only." hint-size="100%,60px"></x-import>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <a onClick="{{ setProofPhoto }}" style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-decoration:none;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Photo at door</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="check" size="16" style="color:var(--accent);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ setProofSignature }}" style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-decoration:none;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Signature</span></a>
+          <a onClick="{{ setProofLeftAtDoor }}" style="display:flex; align-items:center; justify-content:space-between; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; text-decoration:none;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Left at door (no contact)</span></a>
+        </div>
+        <sc-if value="{{ proofMethodChosen }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size:13px; color:var(--ok); font-weight:600; margin:0;">Selected: {{ proofMethod }}</p>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ completeProof }}" hint-size="100%,46px">Mark delivery completed (demo)</x-import>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSeniorDelivery }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Senior Meals Delivery Caution" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToRouteDetail }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Senior Meals delivery</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <p style="font-size:13px; color:var(--text-muted); margin:0;">General guidance only — no medical information is ever shown here.</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Confirm the caregiver contact before arrival, if one is on file.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Follow the delivery or pickup preference exactly as listed.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Never ask for or record medical or health details.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">If no one answers, follow the standard no-contact protocol — don't leave perishable food unattended.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">If you have any welfare concern, escalate immediately through Issue Reporting.</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isInstitutionalDelivery }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Institutional Delivery Notes" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToRouteDetail }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Workplace / hospital / hotel notes</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Workplaces: check in at reception and confirm the drop-off department.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Hospitals: follow posted visitor/delivery protocols. Do not enter patient care areas.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Hotels: coordinate guest-room delivery through the front desk.</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isWalkDeliverNotice }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Walk and Deliver Safety Notice" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToRouteDetail }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Walk &amp; Deliver</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">Short-distance local pickup/drop-off and nearby help — Requires Operator Review before assignment. Not live dispatch.</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Requests are reviewed before acceptance. CIK does not handle prescriptions, controlled substances, alcohol, nicotine, cannabis, weapons, hazardous materials, or other restricted items.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Availability, legality, weather, distance, and safety rules apply — confirm the task is safe and reasonable before accepting it.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Walking or bike-friendly only where conditions allow — use a vehicle or decline if weather or distance make it unsafe.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">If a request seems off or unsafe, decline and report it through Issue / Escalation.</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isTruckSupportNotes }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Truck Driver Highway Worker Support Notes" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToRouteDetail }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Truck Driver support notes</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">Supporting a Truck Driver / highway worker meal request — not a guaranteed live drop until confirmed.</p>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Confirm the service-road or highway pickup point by phone or text before arriving.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">No guaranteed drop time — highway schedules shift. Coordinate directly with the requester.</div>
+          <div style="background:var(--surface-card); padding:13px 16px; font-size:13px; color:var(--text-body);">Weather and road conditions may change or cancel a support run — check official advisories first.</div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Account" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <span style="font-size:17px; font-weight:700; color:var(--text-heading);">Account</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <a onClick="{{ goProfile }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Driver profile</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goVehicle }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Vehicle &amp; equipment</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goSchedule }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Schedule &amp; availability</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goTraining }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Training / SOP checklist</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goSafetyWeather }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Safety &amp; weather readiness</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goPayout }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Payout summary</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goIssues }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Issue / escalation reporting</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+          <a onClick="{{ goSupport }}" style="background:var(--surface-card); padding:13px 16px; display:flex; align-items:center; justify-content:space-between; text-decoration:none; cursor:pointer;"><span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">Support / emergency contact</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="16" style="color:var(--text-muted);" hint-size="16px,16px"></x-import></a>
+        </div>
+        <div style="margin-top:6px;">
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:8px;">Appearance</span>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.Tabs" items="{{ themeOptions }}" active="{{ theme }}" onChange="{{ setThemeTab }}" hint-size="100%,38px"></x-import>
+        </div>
+        <a onClick="{{ goHandoff }}" style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:8px; cursor:pointer;">Handoff &amp; backend readiness (internal reference)</a>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Driver Profile" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Driver profile</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:10px;">
+        <input type="text" placeholder="Full name" value="{{ profile.name }}" onChange="{{ setProfileName }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+        <input type="email" placeholder="Email" value="{{ profile.email }}" onChange="{{ setProfileEmail }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+        <input type="tel" placeholder="Phone" value="{{ profile.phone }}" onChange="{{ setProfilePhone }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+        <p style="font-size:11.5px; color:var(--text-muted); margin:6px 0 0;">Saved locally to this demo device — no real account system yet.</p>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isVehicle }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Vehicle and Equipment Readiness" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Vehicle &amp; equipment</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <select value="{{ vehicle.type }}" onChange="{{ setVehicleType }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <option value="Car">Car</option>
+          <option value="Truck or SUV">Truck or SUV</option>
+          <option value="Bike">Bike</option>
+        </select>
+        <input type="text" placeholder="License plate" value="{{ vehicle.plate }}" onChange="{{ setVehiclePlate }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;"><span style="font-size:12px; color:var(--text-muted);">{{ vehicleChecklist.doneCount }} of {{ vehicleChecklist.total }} complete</span><span style="font-size:13px; font-weight:700; color:var(--accent);">{{ vehicleChecklist.pct }}%</span></div>
+          <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+            <sc-for list="{{ vehicleChecklist.items }}" as="it" hint-placeholder-count="5">
+              <label style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}"><span style="flex:1;">{{ it.label }}</span><sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px; font-weight:700; color:var(--ok);">Completed</span></sc-if><sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px; font-weight:700; color:var(--danger);">Needs attention</span></sc-if></label>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSafetyWeather }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Safety and Weather Readiness" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Safety &amp; weather</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">Fort St. John winters bring highway closures and extreme cold. This checklist does not pull live weather data — check official sources before driving.</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:-4px;"><span style="font-size:12px; color:var(--text-muted);">{{ safetyWeatherChecklist.doneCount }} of {{ safetyWeatherChecklist.total }}</span><span style="font-size:13px; font-weight:700; color:var(--accent);">{{ safetyWeatherChecklist.pct }}%</span></div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ safetyWeatherChecklist.items }}" as="it" hint-placeholder-count="4">
+            <label style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}"><span style="flex:1;">{{ it.label }}</span><sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px; font-weight:700; color:var(--ok);">Completed</span></sc-if><sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px; font-weight:700; color:var(--danger);">Needs attention</span></sc-if></label>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSchedule }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Schedule and Availability" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Schedule &amp; availability</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden; align-self:flex-start; width:100%; box-sizing:border-box;">
+        <sc-for list="{{ scheduleDays }}" as="d" hint-placeholder-count="7">
+          <label style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+            <span style="font-size:13.5px; font-weight:600; color:var(--text-heading);">{{ d.day }}</span>
+            <input type="checkbox" checked="{{ d.available }}" onChange="{{ d.toggle }}">
+          </label>
+        </sc-for>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isTraining }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Training and SOP Checklist" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Training / SOP checklist</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:12px; color:var(--text-muted);">{{ trainingChecklist.doneCount }} of {{ trainingChecklist.total }} complete</span><span style="font-size:13px; font-weight:700; color:var(--accent);">{{ trainingChecklist.pct }}%</span></div>
+        <div style="display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:12px; overflow:hidden;">
+          <sc-for list="{{ trainingChecklist.items }}" as="it" hint-placeholder-count="5">
+            <label style="background:var(--surface-card); padding:12px 16px; display:flex; align-items:center; gap:10px; cursor:pointer; font-size:13px; color:var(--text-body);"><input type="checkbox" checked="{{ it.done }}" onChange="{{ it.toggle }}"><span style="flex:1;">{{ it.label }}</span><sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}"><span style="font-size:10.5px; font-weight:700; color:var(--ok);">Completed</span></sc-if><sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}"><span style="font-size:10.5px; font-weight:700; color:var(--danger);">Needs attention</span></sc-if></label>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isPayout }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Payout Summary Placeholder" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Payout summary</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.AlertBanner" tone="info" title="Placeholder — no real payout yet" message="This connects to CIK's driver payout system once it's live in your city." hint-size="100%,60px"></x-import>
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:16px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; color:var(--text-body);">Pending payout</span><span style="font-size:15px; font-weight:700; color:var(--text-heading);">$0.00</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; color:var(--text-body);">Last payout</span><span style="font-size:12.5px; color:var(--text-muted);">Not yet available</span></div>
+          <div style="display:flex; align-items:center; justify-content:space-between;"><span style="font-size:13px; color:var(--text-body);">Payout method</span><x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="neutral" hint-size="150px,22px">Requires Integration</x-import></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Support and Emergency Contact" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Support &amp; emergency</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.AlertBanner" tone="warn" title="In a real emergency, call local emergency services first" message="This support channel is for non-emergency operational help only." hint-size="100%,60px"></x-import>
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:16px;">
+          <p style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--text-heading);">CIK operator support</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Available during Fort St. John operating hours. Use the form below for non-urgent help.</p>
+        </div>
+        <sc-if value="{{ supportForm.error }}" hint-placeholder-val="{{ false }}"><p style="color:var(--danger); font-size:13px; font-weight:600; margin:0;">{{ supportForm.error }}</p></sc-if>
+        <sc-if value="{{ supportForm.submitted }}" hint-placeholder-val="{{ false }}"><p style="color:var(--ok); font-size:13px; font-weight:600; margin:0;">Message sent — our support team will follow up.</p></sc-if>
+        <form onSubmit="{{ submitSupport }}" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" placeholder="Your name" value="{{ supportForm.name }}" onChange="{{ setSupportName }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <input type="email" placeholder="Email" value="{{ supportForm.email }}" onChange="{{ setSupportEmail }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <textarea placeholder="How can we help?" value="{{ supportForm.message }}" onChange="{{ setSupportMessage }}" rows="3" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box; resize:vertical;"></textarea>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" hint-size="100%,44px">Send message</x-import>
+        </form>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isIssues }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Issue and Escalation Reporting" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Issue / escalation reporting</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:14px;">
+        <p style="font-size:12.5px; color:var(--text-muted); margin:0;">Reports go straight to the CIK operator team's Issue / Escalation Queue.</p>
+        <form onSubmit="{{ submitIssue }}" style="display:flex; flex-direction:column; gap:10px;">
+          <input type="text" placeholder="What happened?" value="{{ issueForm.title }}" onChange="{{ setIssueTitle }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+          <textarea placeholder="Details" value="{{ issueForm.description }}" onChange="{{ setIssueDescription }}" rows="3" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box; resize:vertical;"></textarea>
+          <select value="{{ issueForm.severity }}" onChange="{{ setIssueSeverity }}" style="width:100%; font-family:var(--font-sans); font-size:14px; padding:11px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+            <option value="low">Low severity</option>
+            <option value="medium">Medium severity</option>
+            <option value="high">High severity</option>
+            <option value="requires_review">Requires Operator Review</option>
+          </select>
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" hint-size="100%,44px">Submit report</x-import>
+        </form>
+        <div>
+          <span style="font-size:12.5px; font-weight:700; color:var(--text-muted); display:block; margin:6px 0 8px;">Your recent reports</span>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ issuesDisplay }}" as="iss" hint-placeholder-count="2">
+              <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:11px 14px; display:flex; align-items:flex-start; gap:10px;">
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ iss.severityTone }}" hint-size="130px,22px">{{ iss.severityLabel }}</x-import>
+                <span style="flex:1; min-width:0;"><span style="display:block; font-size:12.5px; font-weight:600; color:var(--text-heading);">{{ iss.title }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ isHandoff }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Driver App — Handoff and Backend Readiness" style="display:flex; flex-direction:column; min-height:100vh;">
+      <header style="height:56px; flex:0 0 auto; display:flex; align-items:center; gap:12px; padding:0 18px; background:var(--surface-shell); border-bottom:1px solid var(--line);">
+        <a onClick="{{ backToAccount }}" style="display:grid; place-items:center; color:var(--text-heading); cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="chevronRight" size="20" style="transform:scaleX(-1);" hint-size="20px,20px"></x-import></a>
+        <span style="font-size:15.5px; font-weight:700; color:var(--text-heading);">Handoff &amp; backend readiness</span>
+      </header>
+      <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px;">
+          <p style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--text-heading);">What's real</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Your onboarding status reads the same driver-application record the Founder/Operator Command Center manages. Issues you log land in the same shared queue.</p>
+        </div>
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px;">
+          <p style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--text-heading);">What's simulated</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Tasks are local sample data, not real dispatch. Proof of delivery and payout are placeholders — nothing is stored or paid for real.</p>
+        </div>
+        <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:14px;">
+          <p style="margin:0 0 6px; font-size:13px; font-weight:700; color:var(--text-heading);">Next steps</p>
+          <p style="margin:0; font-size:12.5px; color:var(--text-muted);">Replace local task/profile storage with real backend + auth; wire real-time dispatch, proof-of-delivery storage, and payout processing behind the same UI.</p>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <sc-if value="{{ showTabBar }}" hint-placeholder-val="{{ true }}">
+    <nav style="flex:0 0 auto; display:flex; align-items:center; background:var(--surface-shell); border-top:1px solid var(--line); padding:8px 6px; padding-bottom:calc(8px + env(safe-area-inset-bottom));">
+      <a onClick="{{ goHome }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabHomeColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="sunrise" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Home</span></a>
+      <a onClick="{{ goTasks }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabTasksColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="truck" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Tasks</span></a>
+      <a onClick="{{ goAccount }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabAccountColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="users" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Account</span></a>
+    </nav>
+    </sc-if>
+
+  </div>
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const ONBOARDING_STAGE_COPY = {
+  new: { label: "Application received", tone: "info" },
+  in_review: { label: "Under review", tone: "warn" },
+  contacted: { label: "We've been in touch", tone: "accent" },
+  needs_approval: { label: "Pending approval", tone: "warn" },
+  approved: { label: "Approved — ready to drive", tone: "ok" },
+  escalated: { label: "Escalated for review", tone: "danger" },
+  rejected: { label: "Not approved at this time", tone: "danger" },
+  archived: { label: "Application archived", tone: "neutral" },
+};
+const TASK_STATUS_LABELS = {
+  available: "Available", assigned_demo: "Assigned (Demo)", requires_operator_dispatch: "Requires Operator Dispatch",
+  requires_operator_review: "Requires Operator Review",
+  pickup_pending: "Pickup Pending", delivery_pending: "Delivery Pending", blocked: "Blocked",
+  escalated: "Escalated", completed_demo: "Completed (Demo)",
+};
+const TASK_STATUS_TONES = {
+  available: "info", assigned_demo: "accent", requires_operator_dispatch: "neutral",
+  requires_operator_review: "warn",
+  pickup_pending: "warn", delivery_pending: "warn", blocked: "danger", escalated: "danger", completed_demo: "ok",
+};
+const STATUS_TONE = {
+  active: "ok", launching: "accent", waitlist: "info", pilot_interest: "info", partner_onboarding: "warn", internal_only: "neutral",
+  requires_approval: "warn", requires_integration: "neutral", coming_soon: "neutral", disabled: "danger",
+};
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Always-visible task-category grid for the Home screen — a static taxonomy
+// (not derived from whichever sample tasks happen to exist), so every
+// required category is visible from the main driver experience with zero
+// taps, independent of demo task data. "go" refers to a renderVals method
+// name resolved at render time.
+const COVERAGE_CHIPS = [
+  { label: "Meals" }, { label: "Subscriptions" }, { label: "Grocery" }, { label: "Essentials" },
+  { label: "Errands" }, { label: "Walk & Deliver" }, { label: "Senior Meals" }, { label: "Office / Workplace" },
+  { label: "Hotel / Hospital" }, { label: "Truck Driver meal support" },
+];
+const BEFORE_ACCEPTING_ROWS = [
+  { label: "Wait for operator dispatch" },
+  { label: "Check weather and road conditions" },
+  { label: "Confirm vehicle and bag readiness" },
+  { label: "Check pickup notes" },
+  { label: "Report issues before starting" },
+];
+const BOUNDARY_ROWS = [
+  { label: "No live dispatch connected" },
+  { label: "No live payout connected" },
+  { label: "Demo tasks only" },
+  { label: "Operator review required for errands, Walk & Deliver, and Senior Meals support" },
+];
+const SUPPORT_SHORTCUTS = [
+  { icon: "alert", label: "Report issue", page: "issues" },
+  { icon: "briefcase", label: "Contact operator", page: "support" },
+  { icon: "flame", label: "Safety checklist", page: "safety-weather" },
+  { icon: "dollar", label: "Payout placeholder", page: "payout" },
+];
+const DRIVER_CATEGORY_GRID = [
+  { id: "meal", icon: "bowl", label: "Meal delivery", page: "tasks" },
+  { id: "grocery", icon: "bag", label: "Grocery delivery", page: "tasks" },
+  { id: "essentials", icon: "box", label: "Essentials pickup", page: "tasks" },
+  { id: "errands", icon: "check", label: "Errands / Local Help", page: "tasks" },
+  { id: "walk-deliver", icon: "check", label: "Walk & Deliver", page: "tasks" },
+  { id: "senior", icon: "leaf", label: "Senior Meals support", page: "tasks", caption: "Operator-reviewed only" },
+  { id: "institutional", icon: "briefcase", label: "Workplace / Hospital / Hotel", page: "tasks" },
+  { id: "truck", icon: "truck", label: "Truck Driver support", page: "tasks" },
+  { id: "safety", icon: "flame", label: "Safety & Weather readiness", page: "safety-weather" },
+  { id: "issues", icon: "alert", label: "Issue escalation", page: "issues" },
+  { id: "payout", icon: "dollar", label: "Payout", page: "payout", caption: "Placeholder" },
+  { id: "training", icon: "check", label: "Training / SOP checklist", page: "training" },
+];
+const PICKUP_ITEMS = [
+  { id: "match-ticket", label: "Confirm order matches ticket" },
+  { id: "packaging-sealed", label: "Verify packaging is sealed" },
+  { id: "temp-bag", label: "Confirm temperature-appropriate bag used" },
+];
+const DELIVERY_ITEMS = [
+  { id: "confirm-address", label: "Confirm delivery address / area" },
+  { id: "follow-notes", label: "Follow any caregiver or drop-off notes" },
+  { id: "proof-ready", label: "Ready to complete proof of delivery" },
+];
+const VEHICLE_ITEMS = [
+  { id: "license", label: "Valid driver's license on file" },
+  { id: "insurance", label: "Vehicle insurance current" },
+  { id: "winter-tires", label: "Winter tires / all-season readiness confirmed (BC requirement)" },
+  { id: "inspection", label: "Vehicle inspection current" },
+  { id: "bags", label: "Insulated delivery bags available" },
+];
+const TRAINING_ITEMS = [
+  { id: "food-safety", label: "Food handling & delivery safety training" },
+  { id: "winter-driving", label: "Winter driving safety module (Fort St. John)" },
+  { id: "deescalation", label: "Customer interaction & de-escalation basics" },
+  { id: "pod-walkthrough", label: "Proof-of-delivery process walkthrough" },
+  { id: "emergency-procedure", label: "Emergency contact procedure reviewed" },
+];
+const SAFETY_WEATHER_ITEMS = [
+  { id: "winter-conditions", label: "Winter driving conditions reviewed" },
+  { id: "emergency-kit", label: "Vehicle emergency kit packed" },
+  { id: "road-advisory", label: "Aware of official road-advisory channels (checked outside this app)" },
+  { id: "closure-contact", label: "Know the highway-closure contingency contact" },
+];
+
+class Component extends DCLogic {
+  state = {
+    page: "home",
+    theme: "dark",
+    cities: [], modules: [], statuses: {}, moduleOverrides: {},
+    profile: { name: "", email: "", phone: "" },
+    vehicle: {}, schedule: { days: [] }, tasks: [],
+    cityId: "fort-st-john",
+    checklistAll: {}, issues: [],
+    onboardingStage: "new",
+    selectedTaskId: null,
+    pickupChecks: {}, deliveryChecks: {}, proofMethod: "",
+    issueForm: { title: "", description: "", severity: "medium" },
+    supportForm: { name: "", email: "", message: "" },
+  };
+
+  async componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    this.setState({ page: params.get("page") || "home" });
+    this._onPop = () => {
+      const p = new URLSearchParams(window.location.search);
+      this.setState({ page: p.get("page") || "home" });
+    };
+    window.addEventListener("popstate", this._onPop);
+
+    const mods = await Promise.all([
+      import("./data/store.js"),
+      import("./data/ops-store.js"),
+      import("./data/driver-store.js"),
+      import("./data/cities.js"),
+      import("./data/modules.js"),
+      import("./data/statuses.js"),
+      import("./data/theme.js"),
+    ]);
+    this._store = mods[0];
+    this._ops = mods[1];
+    this._driver = mods[2];
+    const cityMod = mods[3], modMod = mods[4], statMod = mods[5];
+    this._theme = mods[6];
+
+    let subId = this._driver.getAppSubmissionId();
+    let submissions = this._store.getSubmissions();
+    let mySub = subId ? submissions.find((r) => r.id === subId) : null;
+    if (!mySub) {
+      const profile = this._driver.getProfile();
+      mySub = this._store.addSubmission("driver_application", { name: profile.name, email: profile.email, phone: profile.phone, city: "Fort St. John", vehicleType: "Car", source: "driver_app" });
+      this._driver.setAppSubmissionId(mySub.id);
+    }
+
+    this.setState({
+      theme: this._theme.getTheme("dark"),
+      cities: cityMod.CITIES,
+      modules: modMod.MODULES,
+      statuses: statMod.STATUSES,
+      moduleOverrides: this._ops.getModuleOverrides(),
+      profile: this._driver.getProfile(),
+      vehicle: this._driver.getVehicle(),
+      schedule: this._driver.getSchedule(),
+      tasks: this._driver.getTasks(),
+      cityId: this._driver.getCityId(),
+      checklistAll: this._ops.getAllChecklists(),
+      issues: this._ops.getIssues(),
+      onboardingStage: mySub.status || "new",
+    });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("popstate", this._onPop);
+  }
+
+  navigate(page) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", page);
+    window.history.pushState({}, "", url);
+    this.setState({ page: page });
+    window.scrollTo(0, 0);
+  }
+
+  setThemeTab(id) {
+    if (this._theme) this._theme.setTheme(id);
+    this.setState({ theme: id });
+  }
+
+  selectCity(id) {
+    this._driver.setCityId(id);
+    this.setState({ cityId: id });
+    this.navigate("home");
+  }
+
+  selectTask(id) {
+    this.setState({ selectedTaskId: id, pickupChecks: {}, deliveryChecks: {}, proofMethod: "" });
+    this.navigate("route-detail");
+  }
+
+  setTaskStatus(id, status) {
+    this.setState({ tasks: this._driver.updateTaskStatus(id, status) });
+  }
+
+  togglePickupCheck(key) {
+    this.setState((s) => ({ pickupChecks: Object.assign({}, s.pickupChecks, { [key]: !s.pickupChecks[key] }) }));
+  }
+  toggleDeliveryCheck(key) {
+    this.setState((s) => ({ deliveryChecks: Object.assign({}, s.deliveryChecks, { [key]: !s.deliveryChecks[key] }) }));
+  }
+  setProofMethod(method) {
+    this.setState({ proofMethod: method });
+  }
+
+  setProfileField(field, value) {
+    this.setState({ profile: this._driver.saveProfile({ [field]: value }) });
+  }
+  setVehicleField(field, value) {
+    this.setState({ vehicle: this._driver.saveVehicle({ [field]: value }) });
+  }
+  setScheduleDay(day, available) {
+    const days = (this.state.schedule.days || []).map((d) => (d.day === day ? Object.assign({}, d, { available: available }) : d));
+    this.setState({ schedule: this._driver.saveSchedule(Object.assign({}, this.state.schedule, { days: days })) });
+  }
+
+  toggleChecklistItem(checklistId, itemId) {
+    this.setState({ checklistAll: this._ops.toggleChecklistItem(checklistId, itemId) });
+  }
+
+  setIssueField(field, value) {
+    this.setState((s) => ({ issueForm: Object.assign({}, s.issueForm, { [field]: value }) }));
+  }
+  submitIssue(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.issueForm;
+    if (!f.title) return;
+    this.setState({
+      issues: this._ops.addIssue({ title: f.title, description: f.description, severity: f.severity, source: "driver_app" }),
+      issueForm: { title: "", description: "", severity: "medium" },
+    });
+  }
+
+  setSupportField(field, value) {
+    this.setState((s) => ({ supportForm: Object.assign({}, s.supportForm, { [field]: value, error: "" }) }));
+  }
+  submitSupport(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.supportForm;
+    if (!f.name || !f.email || !EMAIL_RE.test(f.email || "")) {
+      this.setState((s) => ({ supportForm: Object.assign({}, s.supportForm, { error: "Please provide your name and a valid email." }) }));
+      return;
+    }
+    this._store.addSubmission("contact_general", { name: f.name, email: f.email, message: f.message, persona: "Driver support", source: "driver_app" });
+    this.setState({ supportForm: { name: "", email: "", message: "", submitted: true } });
+  }
+
+  buildChecklist(checklistId, items) {
+    const stateMap = this.state.checklistAll[checklistId] || {};
+    const decorated = items.map((it) => ({ id: it.id, label: it.label, done: !!stateMap[it.id], notDone: !stateMap[it.id], toggle: () => this.toggleChecklistItem(checklistId, it.id) }));
+    const doneCount = decorated.filter((i) => i.done).length;
+    return { items: decorated, doneCount: doneCount, total: decorated.length, pct: decorated.length ? Math.round((doneCount / decorated.length) * 100) : 0 };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const page = s.page;
+
+    const citiesDisplay = (s.cities || []).map((c) => {
+      const st = s.statuses[c.status] || {};
+      return Object.assign({}, c, { tone: STATUS_TONE[c.status] || "neutral", statusLabel: st.label || c.status, select: () => this.selectCity(c.id) });
+    });
+    const currentCity = (s.cities || []).find((c) => c.id === s.cityId) || {};
+
+    const decorateTask = (t) => Object.assign({}, t, {
+      statusLabel: TASK_STATUS_LABELS[t.status] || t.status,
+      tone: TASK_STATUS_TONES[t.status] || "neutral",
+      needsReview: t.status === "requires_operator_review",
+      select: () => this.selectTask(t.id),
+      setStatus: (e) => this.setTaskStatus(t.id, e.target.value),
+    });
+    const tasksDisplay = (s.tasks || []).map(decorateTask);
+    const tasksPreview = tasksDisplay.slice(0, 3);
+    const availableTaskCount = (s.tasks || []).filter((t) => t.status === "available" || t.status === "assigned_demo").length;
+    const selectedTaskRaw = (s.tasks || []).find((t) => t.id === s.selectedTaskId) || {};
+    const selectedTask = decorateTask(selectedTaskRaw);
+
+    const moduleMap = {};
+    (s.modules || []).forEach((m) => { moduleMap[m.id] = m; });
+    const dispatchModules = ["dispatch-fleet", "driver-operations"].map((id) => moduleMap[id]).filter(Boolean).map((m) => {
+      const effective = (s.moduleOverrides || {})[m.id] || m.status;
+      const st = s.statuses[effective] || {};
+      return Object.assign({}, m, { tone: STATUS_TONE[effective] || "neutral", statusLabel: st.label || effective });
+    });
+
+    const stageInfo = ONBOARDING_STAGE_COPY[s.onboardingStage] || ONBOARDING_STAGE_COPY.new;
+
+    const activeColor = "var(--accent)";
+    const inactiveColor = "var(--text-muted)";
+    const TAB_OF_PAGE = {
+      home: "home", "fsj-readiness": "home", onboarding: "home",
+      tasks: "tasks", "route-detail": "tasks", pickup: "tasks", delivery: "tasks", proof: "tasks", "senior-delivery": "tasks", "institutional-delivery": "tasks",
+      account: "account", profile: "account", vehicle: "account", "safety-weather": "account", schedule: "account", training: "account", payout: "account", support: "account", issues: "account", handoff: "account",
+    };
+    const currentTab = TAB_OF_PAGE[page] || "";
+
+    return {
+      themeVarsStyle: this._theme ? this._theme.themeVarsStyle(s.theme) : "",
+      themeOptions: this._theme ? this._theme.THEME_OPTIONS : [],
+      theme: s.theme,
+      setThemeTab: (id) => this.setThemeTab(id),
+
+      page: page,
+      isCitySelector: page === "city-selector",
+      isHome: page === "home",
+      isFsjReadiness: page === "fsj-readiness",
+      isOnboarding: page === "onboarding",
+      isTasks: page === "tasks",
+      isRouteDetail: page === "route-detail",
+      isPickup: page === "pickup",
+      isDelivery: page === "delivery",
+      isProof: page === "proof",
+      isSeniorDelivery: page === "senior-delivery",
+      isInstitutionalDelivery: page === "institutional-delivery",
+      isWalkDeliverNotice: page === "walk-deliver-notice",
+      isTruckSupportNotes: page === "truck-support-notes",
+      isAccount: page === "account",
+      isProfile: page === "profile",
+      isVehicle: page === "vehicle",
+      isSafetyWeather: page === "safety-weather",
+      isSchedule: page === "schedule",
+      isTraining: page === "training",
+      isPayout: page === "payout",
+      isSupport: page === "support",
+      isIssues: page === "issues",
+      isHandoff: page === "handoff",
+
+      showTabBar: ["city-selector"].indexOf(page) === -1,
+      tabHomeColor: currentTab === "home" ? activeColor : inactiveColor,
+      tabTasksColor: currentTab === "tasks" ? activeColor : inactiveColor,
+      tabAccountColor: currentTab === "account" ? activeColor : inactiveColor,
+      goHome: () => this.navigate("home"),
+      goTasks: () => this.navigate("tasks"),
+      goAccount: () => this.navigate("account"),
+      backToHome: () => this.navigate("home"),
+      backToTasks: () => this.navigate("tasks"),
+      backToAccount: () => this.navigate("account"),
+      backToRouteDetail: () => this.navigate("route-detail"),
+      backToPickup: () => this.navigate("pickup"),
+      openCitySelector: () => this.navigate("city-selector"),
+      goOnboarding: () => this.navigate("onboarding"),
+      goFsjReadiness: () => this.navigate("fsj-readiness"),
+      goVehicle: () => this.navigate("vehicle"),
+      goTraining: () => this.navigate("training"),
+      goSafetyWeather: () => this.navigate("safety-weather"),
+      goSeniorDelivery: () => this.navigate("senior-delivery"),
+      goInstitutionalDelivery: () => this.navigate("institutional-delivery"),
+      goWalkDeliverNotice: () => this.navigate("walk-deliver-notice"),
+      goTruckSupportNotes: () => this.navigate("truck-support-notes"),
+      goPickup: () => this.navigate("pickup"),
+      goDelivery: () => this.navigate("delivery"),
+      goProof: () => this.navigate("proof"),
+      goProfile: () => this.navigate("profile"),
+      goSchedule: () => this.navigate("schedule"),
+      goPayout: () => this.navigate("payout"),
+      goSupport: () => this.navigate("support"),
+      goIssues: () => this.navigate("issues"),
+      goHandoff: () => this.navigate("handoff"),
+
+      currentCityName: currentCity.name || "Fort St. John",
+      citiesDisplay: citiesDisplay,
+
+      onboardingLabel: stageInfo.label,
+      onboardingTone: stageInfo.tone,
+
+      tasksDisplay: tasksDisplay,
+      tasksPreview: tasksPreview,
+      availableTaskCount: availableTaskCount,
+      selectedTask: selectedTask,
+
+      dispatchModules: dispatchModules,
+      taskCategoryGrid: DRIVER_CATEGORY_GRID.map((c) => Object.assign({}, c, { onNav: () => this.navigate(c.page) })),
+      coverageChips: COVERAGE_CHIPS,
+      beforeAcceptingRows: BEFORE_ACCEPTING_ROWS,
+      boundaryRows: BOUNDARY_ROWS,
+      supportShortcuts: SUPPORT_SHORTCUTS.map((sh) => Object.assign({}, sh, { onNav: () => this.navigate(sh.page) })),
+
+      profile: s.profile,
+      vehicle: s.vehicle,
+      scheduleDays: (s.schedule.days || []).map((d) => Object.assign({}, d, { toggle: (e) => this.setScheduleDay(d.day, e.target.checked) })),
+
+      issuesCountOpen: (s.issues || []).filter((i) => i.status === "open").length,
+
+      pickupItems: PICKUP_ITEMS.map((it) => ({ id: it.id, label: it.label, done: !!s.pickupChecks[it.id], notDone: !s.pickupChecks[it.id], toggle: () => this.togglePickupCheck(it.id) })),
+      pickupAllDone: PICKUP_ITEMS.every((it) => !!s.pickupChecks[it.id]),
+      deliveryItems: DELIVERY_ITEMS.map((it) => ({ id: it.id, label: it.label, done: !!s.deliveryChecks[it.id], notDone: !s.deliveryChecks[it.id], toggle: () => this.toggleDeliveryCheck(it.id) })),
+      deliveryAllDone: DELIVERY_ITEMS.every((it) => !!s.deliveryChecks[it.id]),
+      completePickup: () => { this.setTaskStatus(s.selectedTaskId, "delivery_pending"); this.navigate("delivery"); },
+      completeDelivery: () => { this.navigate("proof"); },
+      proofMethod: s.proofMethod,
+      proofMethodChosen: !!s.proofMethod,
+      setProofPhoto: () => this.setProofMethod("Photo"),
+      setProofSignature: () => this.setProofMethod("Signature"),
+      setProofLeftAtDoor: () => this.setProofMethod("Left at door"),
+      completeProof: () => { this.setTaskStatus(s.selectedTaskId, "completed_demo"); this.navigate("tasks"); },
+
+      vehicleChecklist: this.buildChecklist("driver-vehicle-readiness", VEHICLE_ITEMS),
+      trainingChecklist: this.buildChecklist("driver-training", TRAINING_ITEMS),
+      safetyWeatherChecklist: this.buildChecklist("driver-safety-weather", SAFETY_WEATHER_ITEMS),
+
+      setVehicleType: (e) => this.setVehicleField("type", e.target.value),
+      setVehiclePlate: (e) => this.setVehicleField("plate", e.target.value),
+
+      setProfileName: (e) => this.setProfileField("name", e.target.value),
+      setProfileEmail: (e) => this.setProfileField("email", e.target.value),
+      setProfilePhone: (e) => this.setProfileField("phone", e.target.value),
+
+      issuesDisplay: (s.issues || []).filter((i) => i.source === "driver_app").map((iss) => Object.assign({}, iss, {
+        severityTone: iss.severity === "requires_review" ? "danger" : iss.severity === "high" ? "danger" : iss.severity === "low" ? "info" : "warn",
+        severityLabel: iss.severity === "requires_review" ? "Requires Operator Review" : cap(iss.severity),
+        isOpen: iss.status !== "resolved",
+      })),
+      issueForm: s.issueForm,
+      setIssueTitle: (e) => this.setIssueField("title", e.target.value),
+      setIssueDescription: (e) => this.setIssueField("description", e.target.value),
+      setIssueSeverity: (e) => this.setIssueField("severity", e.target.value),
+      submitIssue: (e) => this.submitIssue(e),
+
+      supportForm: s.supportForm,
+      setSupportName: (e) => this.setSupportField("name", e.target.value),
+      setSupportEmail: (e) => this.setSupportField("email", e.target.value),
+      setSupportMessage: (e) => this.setSupportField("message", e.target.value),
+      submitSupport: (e) => this.submitSupport(e),
+    };
+  }
+}
+function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+</script>
+</body>
+</html>

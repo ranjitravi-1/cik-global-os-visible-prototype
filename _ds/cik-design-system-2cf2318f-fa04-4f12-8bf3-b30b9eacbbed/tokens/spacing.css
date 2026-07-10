@@ -1,0 +1,39 @@
+/* CIK — spacing, radii, shadows, motion */
+
+:root {
+  /* Spacing (4px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+
+  /* Radii — ops UI */
+  --r-sm: 8px;    /* inputs, tabs, small tiles */
+  --r-md: 10px;   /* buttons, badges-lg, nav pills */
+  --r-lg: 12px;   /* cards, panels */
+  --r-pill: 999px;
+
+  /* Radii — marketing (repo: --radius 14 / --radius-sm 10) */
+  --r-mk: 14px;
+  --r-mk-sm: 10px;
+
+  /* Shadows — dark UI leans on borders, not shadows */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+  --shadow-pop: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  /* marketing shadow (repo hero card) */
+  --shadow-mk: 0 18px 40px -28px rgba(59, 44, 36, 0.55);
+
+  /* Motion — quick, functional; no bounces */
+  --ease: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --dur-fast: 0.12s; /* @kind other */
+  --dur: 0.18s; /* @kind other */
+
+  /* Layout */
+  --sidebar-w: 238px;
+  --topbar-h: 64px;
+  --maxw-marketing: 1120px;
+}

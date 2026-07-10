@@ -1,0 +1,31 @@
+/* CIK — typography tokens.
+   Ops UI + marketing site both run on DM Sans (repo declares
+   "DM Sans", "Inter", system-ui). No font binaries were provided —
+   loaded from Google Fonts; see fonts.css. */
+
+:root {
+  --font-sans: "DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Ops scale (dense dashboard) */
+  --text-2xs: 11px;   /* micro badges, uppercase kickers */
+  --text-xs: 12px;    /* labels, timestamps, pills */
+  --text-sm: 13px;    /* secondary rows, sublabels */
+  --text-md: 14px;    /* body, nav items, table rows */
+  --text-lg: 16px;    /* panel titles, row primaries */
+  --text-xl: 20px;    /* section subheads */
+  --text-2xl: 26px;   /* page titles ("Command Center") */
+  --text-kpi: 30px;   /* KPI values */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.55;   /* marketing body (repo: 1.55) */
+
+  --tracking-kicker: 0.1em;  /* uppercase micro-labels */
+  --tracking-tight: -0.02em; /* large headings */
+}

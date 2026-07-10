@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/base.css">
+  <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/styles.css">
+  <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
+</helmet>
+<div class="cik-marketing" style="background:#F7F1E8; min-height:100vh; font-family:var(--font-sans); color:rgba(37,35,33,0.72); line-height:1.55;">
+
+  <div style="background:#6F7352; color:#F7F1E8; text-align:center; padding:9px 16px; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
+    <span style="width:7px; height:7px; border-radius:50%; background:#FFB25C; display:inline-block;"></span>
+    <span>Fort St. John, BC is Launching first — every other city is Waitlist or Coming Soon.</span>
+    <a href="Public-Website.dc.html?page=fsj" style="color:#F7F1E8; text-decoration:underline;">See what's active →</a>
+  </div>
+
+  <header style="position:sticky; top:0; z-index:40; background:rgba(247,241,232,0.9); backdrop-filter:blur(8px); border-bottom:1px solid rgba(59,44,36,0.14);">
+    <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:68px;">
+      <a href="Public-Website.dc.html" style="cursor:pointer; display:inline-flex;">
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Wordmark" variant="marketing" hint-size="150px,24px"></x-import>
+      </a>
+      <nav style="display:flex; align-items:center; gap:28px;">
+        <div style="display:flex; align-items:center; gap:24px;">
+          <a href="Public-Website.dc.html?page=platform" style="font-size:14.5px; font-weight:500; color:rgba(37,35,33,0.78); text-decoration:none;">Platform</a>
+          <a href="Public-Website.dc.html?page=modules" style="font-size:14.5px; font-weight:500; color:rgba(37,35,33,0.78); text-decoration:none;">Modules</a>
+          <div style="position:relative;" onMouseEnter="{{ openSolutions }}" onMouseLeave="{{ closeSolutions }}">
+            <span style="font-size:14.5px; font-weight:500; cursor:default; color:#3B2C24;">Solutions</span>
+            <div style="position:absolute; top:22px; left:-18px; padding-top:16px; width:320px; display:{{ solutionsDisplay }}; z-index:50;">
+              <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; box-shadow:0 18px 40px -28px rgba(59,44,36,0.55); padding:10px;">
+                <sc-for list="{{ audiencesDisplay }}" as="aud" hint-placeholder-count="8">
+                  <a onClick="{{ aud.onNav }}" style="display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:10px; font-size:13.5px; font-weight:600; color:#3B2C24; text-decoration:none; cursor:pointer;">
+                    <span style="width:28px; height:28px; border-radius:8px; background:rgba(169,99,67,0.1); color:#A96343; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;">
+                      <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ aud.icon }}" size="15" hint-size="15px,15px"></x-import>
+                    </span>
+                    {{ aud.label }}
+                  </a>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <a href="Public-Website.dc.html?page=fsj" style="font-size:14.5px; font-weight:500; color:rgba(37,35,33,0.78); text-decoration:none;">Fort St. John</a>
+          <a href="Public-Website.dc.html?page=contact" style="font-size:14.5px; font-weight:500; color:rgba(37,35,33,0.78); text-decoration:none;">Contact</a>
+        </div>
+        <a href="Public-Website.dc.html?page=contact" style="text-decoration:none;">
+          <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" hint-size="160px,44px">Join early access</x-import>
+        </a>
+      </nav>
+    </div>
+  </header>
+  <div onClick="{{ closeSolutions }}" style="position:fixed; inset:0; z-index:35; display:{{ overlayDisplay }};"></div>
+
+  <sc-if value="{{ isIndex }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — Solutions index">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:900px; margin:0 auto; padding:0 24px;">
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Solutions</p>
+        <h1 style="font-size:clamp(30px,4vw,44px); color:#3B2C24; margin:0 0 18px; font-weight:700; line-height:1.15;">Built for every side of the food business.</h1>
+        <p style="font-size:17px; color:rgba(37,35,33,0.72); margin:0;">Pick where you fit in — each surface is tailored to how that side of the business actually works.</p>
+      </div>
+    </section>
+    <section style="padding:24px 0 76px;">
+      <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
+        <sc-for list="{{ audiencesDisplay }}" as="aud" hint-placeholder-count="8">
+          <a onClick="{{ aud.onNav }}" style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:12px; text-decoration:none; cursor:pointer;">
+            <span style="width:42px; height:42px; display:grid; place-items:center; border-radius:11px; background:rgba(169,99,67,0.1); color:#A96343;">
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ aud.icon }}" size="20" hint-size="20px,20px"></x-import>
+            </span>
+            <div>
+              <h3 style="font-size:16.5px; color:#3B2C24; margin:0 0 5px; font-weight:700;">{{ aud.label }}</h3>
+              <p style="font-size:13px; color:rgba(37,35,33,0.68); margin:0;">{{ aud.blurb }}</p>
+            </div>
+            <span style="display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700; color:#3B2C24; margin-top:auto;">
+              <span style="width:6px; height:6px; border-radius:50%; background:{{ aud.dotColor }};"></span>{{ aud.statusLabel }}
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isRestaurants }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Restaurants">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Restaurants</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Run your restaurant on the CIK operating system.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Orders, subscriptions, delivery, and settlement — from one dashboard built for your kitchen, not just your menu.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(184,121,46,0.35); background:rgba(184,121,46,0.12); color:#8A5A1E;"><span style="width:7px; height:7px; border-radius:50%; background:#B8792E;"></span>Partner Onboarding</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Incoming orders &amp; subscription queue</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Partner Onboarding</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Menu &amp; item management</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Partner Onboarding</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Kitchen production planning</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Partner Onboarding</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">POS &amp; print routing</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#6F7352;"></span>Requires Integration</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Settlement overview</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#6F7352;"></span>Internal Only</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Issue &amp; escalation center</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#A96343;"></span>Launching</span></div>
+        </div>
+        <p style="font-size:12.5px; color:rgba(37,35,33,0.55); margin:14px 0 0;">You set your own menu and pricing — no forced discounts, ever.</p>
+
+        <sc-if value="{{ restaurantApply.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Apply to partner</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">Limited onboarding spots in Fort St. John right now.</p>
+          <sc-if value="{{ restaurantApply.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ restaurantApply.error }}</p></sc-if>
+          <form onSubmit="{{ restaurantApply.submit }}">
+            <input type="text" placeholder="Restaurant name" value="{{ restaurantApply.values.restaurantName }}" onChange="{{ restaurantApply.setRestaurantName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ restaurantApply.values.contactName }}" onChange="{{ restaurantApply.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ restaurantApply.values.email }}" onChange="{{ restaurantApply.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ restaurantApply.values.city }}" onChange="{{ restaurantApply.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City / market</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <input type="text" placeholder="Number of locations" value="{{ restaurantApply.values.locations }}" onChange="{{ restaurantApply.setLocations }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Request pilot info</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — this joins our partner pipeline for review. No contract or fees yet.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ restaurantApply.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Thanks — you're in our partner pipeline.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">Our team reviews new restaurant applications within a couple of business days.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isFamilies }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Families">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Families</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Plans built around how your week actually runs.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Household accounts, budget-aware meal planning, and on-demand ordering — starting in Fort St. John.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(169,99,67,0.3); background:rgba(169,99,67,0.1); color:#A96343;"><span style="width:7px; height:7px; border-radius:50%; background:#A96343;"></span>Launching</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Meal subscriptions</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#A96343;"></span>Launching</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">On-demand ordering</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#A96343;"></span>Launching</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Family budget analyzer</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Sip Pass</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Waitlist</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Senior Meals</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Waitlist</span></div>
+        </div>
+
+        <sc-if value="{{ familyAccess.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Join early access</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">No payment, no account yet — just first in line.</p>
+          <sc-if value="{{ familyAccess.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ familyAccess.error }}</p></sc-if>
+          <form onSubmit="{{ familyAccess.submit }}">
+            <input type="text" placeholder="First name" value="{{ familyAccess.values.name }}" onChange="{{ familyAccess.setName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ familyAccess.values.email }}" onChange="{{ familyAccess.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ familyAccess.values.city }}" onChange="{{ familyAccess.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:14px; box-sizing:border-box;">
+              <option value="">Which city are you closest to?</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <label style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:#3B2C24; margin-bottom:8px;"><input type="checkbox" checked="{{ familyAccess.values.wantsSubscriptions }}" onChange="{{ familyAccess.setWantsSubscriptions }}">Interested in weekly meal subscriptions</label>
+            <label style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:#3B2C24; margin-bottom:8px;"><input type="checkbox" checked="{{ familyAccess.values.wantsOnDemand }}" onChange="{{ familyAccess.setWantsOnDemand }}">Interested in on-demand ordering</label>
+            <label style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:#3B2C24; margin-bottom:8px;"><input type="checkbox" checked="{{ familyAccess.values.wantsGroceries }}" onChange="{{ familyAccess.setWantsGroceries }}">Interested in scheduled or on-demand grocery</label>
+            <label style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:#3B2C24; margin-bottom:8px;"><input type="checkbox" checked="{{ familyAccess.values.wantsErrands }}" onChange="{{ familyAccess.setWantsErrands }}">Interested in errands / local help</label>
+            <label style="display:flex; align-items:center; gap:9px; font-size:13.5px; color:#3B2C24; margin-bottom:16px;"><input type="checkbox" checked="{{ familyAccess.values.wantsSeniorMeals }}" onChange="{{ familyAccess.setWantsSeniorMeals }}">Requesting senior meals on behalf of a family member</label>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#A96343; color:#F7F1E8; cursor:pointer;">Join early access</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — nothing is billed and no account is created yet.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ familyAccess.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">You're on the list.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll email you the moment plans open where you are.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isWorkplaces }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Workplaces">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Workplaces / Industrial Workers</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Shift-friendly meals for industrial and workplace teams.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Crew meals, lunch boxes, and essentials for industrial sites, field teams, and shift work. Office managers looking for team lunches: see Corporate Offices.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(59,125,201,0.3); background:rgba(59,125,201,0.1); color:#3B7DC9;"><span style="width:7px; height:7px; border-radius:50%; background:#3B7DC9;"></span>Pilot Interest</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Corporate meal programs</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Waitlist</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Team billing &amp; reporting</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Dedicated account contact</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ workplaceInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Request a corporate program</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">We'll reach out once workplace programs open in your city.</p>
+          <sc-if value="{{ workplaceInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ workplaceInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ workplaceInquiry.submit }}">
+            <input type="text" placeholder="Company name" value="{{ workplaceInquiry.values.companyName }}" onChange="{{ workplaceInquiry.setCompanyName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ workplaceInquiry.values.contactName }}" onChange="{{ workplaceInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ workplaceInquiry.values.email }}" onChange="{{ workplaceInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Approx. team size" value="{{ workplaceInquiry.values.teamSize }}" onChange="{{ workplaceInquiry.setTeamSize }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ workplaceInquiry.values.city }}" onChange="{{ workplaceInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Request info</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — joins our inquiry list for review, no commitment.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ workplaceInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Received — thank you.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">Our team reviews workplace inquiries as programs open, city by city.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isHospitals }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Hospitals and Institutions">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Hospitals &amp; Institutions</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Meal access programs for hospitals and care facilities.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Reliable, schedule-aware meal delivery for patients, staff, and residents.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(59,125,201,0.3); background:rgba(59,125,201,0.1); color:#3B7DC9;"><span style="width:7px; height:7px; border-radius:50%; background:#3B7DC9;"></span>Waitlist</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Institutional meal access</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Waitlist</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Scheduled &amp; recurring delivery</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Compliance-aware onboarding</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ institutionInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Request institutional access</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">Reviewed individually given compliance requirements.</p>
+          <sc-if value="{{ institutionInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ institutionInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ institutionInquiry.submit }}">
+            <input type="text" placeholder="Institution name" value="{{ institutionInquiry.values.institutionName }}" onChange="{{ institutionInquiry.setInstitutionName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ institutionInquiry.values.contactName }}" onChange="{{ institutionInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ institutionInquiry.values.email }}" onChange="{{ institutionInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ institutionInquiry.values.institutionType }}" onChange="{{ institutionInquiry.setInstitutionType }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">Institution type</option>
+              <option value="Hospital">Hospital</option>
+              <option value="Care facility">Care facility</option>
+              <option value="School">School</option>
+              <option value="Other">Other</option>
+            </select>
+            <select value="{{ institutionInquiry.values.city }}" onChange="{{ institutionInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Request access</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — joins our inquiry list for manual review.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ institutionInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Received — thank you.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">Institutional programs are reviewed individually before anything is approved.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isHotels }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Hotels">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Hotels</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Guest meal programs for hotel partners.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Give guests real local meals without running a kitchen of your own.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(59,125,201,0.3); background:rgba(59,125,201,0.1); color:#3B7DC9;"><span style="width:7px; height:7px; border-radius:50%; background:#3B7DC9;"></span>Waitlist</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Guest meal programs</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Waitlist</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Front-desk ordering tools</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Volume-based partner pricing</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ hotelInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Request a guest program</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">Tell us about your property.</p>
+          <sc-if value="{{ hotelInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ hotelInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ hotelInquiry.submit }}">
+            <input type="text" placeholder="Hotel name" value="{{ hotelInquiry.values.hotelName }}" onChange="{{ hotelInquiry.setHotelName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ hotelInquiry.values.contactName }}" onChange="{{ hotelInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ hotelInquiry.values.email }}" onChange="{{ hotelInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Approx. rooms" value="{{ hotelInquiry.values.rooms }}" onChange="{{ hotelInquiry.setRooms }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ hotelInquiry.values.city }}" onChange="{{ hotelInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Request info</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — joins our inquiry list, no commitment.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ hotelInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Received — thank you.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll follow up as guest meal programs open near you.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isDrivers }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Drivers">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Drivers</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Delivery work, one city at a time.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Apply once — we'll activate you the moment your city goes live.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(184,121,46,0.35); background:rgba(184,121,46,0.12); color:#8A5A1E;"><span style="width:7px; height:7px; border-radius:50%; background:#B8792E;"></span>Partner Onboarding</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Driver applications open</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Partner Onboarding</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Task &amp; route assignment</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#A96343;"></span>Launching</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Payout summaries</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#6F7352;"></span>Internal Only</span></div>
+        </div>
+        <sc-if value="{{ driverApply.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Apply to drive</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">We'll reach out with next steps for your city.</p>
+          <sc-if value="{{ driverApply.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ driverApply.error }}</p></sc-if>
+          <form onSubmit="{{ driverApply.submit }}">
+            <input type="text" placeholder="Full name" value="{{ driverApply.values.name }}" onChange="{{ driverApply.setName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ driverApply.values.email }}" onChange="{{ driverApply.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="tel" placeholder="Phone" value="{{ driverApply.values.phone }}" onChange="{{ driverApply.setPhone }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ driverApply.values.city }}" onChange="{{ driverApply.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <select value="{{ driverApply.values.vehicleType }}" onChange="{{ driverApply.setVehicleType }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">Vehicle type</option>
+              <option value="Car">Car</option>
+              <option value="Truck or SUV">Truck or SUV</option>
+              <option value="Bike">Bike</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#A96343; color:#F7F1E8; cursor:pointer;">Submit application</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — this is the start of driver onboarding, not a job offer.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ driverApply.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Application received.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll follow up with onboarding steps once driver operations open in your city.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isCorporate }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Corporate Offices">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Corporate Offices / Office Teams</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Office lunches, meeting meals, and scheduled team orders.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Staff meal programs for office managers and workplace teams — with receipts and employee meal support built in as the program matures.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(59,125,201,0.3); background:rgba(59,125,201,0.1); color:#3B7DC9;"><span style="width:7px; height:7px; border-radius:50%; background:#3B7DC9;"></span>Pilot Interest</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Office lunches &amp; meeting meals</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Receipts &amp; employee meal support</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Corporate billing &amp; account terms</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ corporateInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Register office interest</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">For office managers and coordinators. No live corporate billing unless approved.</p>
+          <sc-if value="{{ corporateInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ corporateInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ corporateInquiry.submit }}">
+            <input type="text" placeholder="Company name" value="{{ corporateInquiry.values.companyName }}" onChange="{{ corporateInquiry.setCompanyName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name (office manager / coordinator)" value="{{ corporateInquiry.values.contactName }}" onChange="{{ corporateInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ corporateInquiry.values.email }}" onChange="{{ corporateInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Approx. team size" value="{{ corporateInquiry.values.teamSize }}" onChange="{{ corporateInquiry.setTeamSize }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ corporateInquiry.values.city }}" onChange="{{ corporateInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">City</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Register interest</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — pilot interest only. No corporate billing, payroll integration, or account terms unless approved.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ corporateInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Received — thank you.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll follow up as office meal programs open in your city.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isTruckDrivers }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — Truck Drivers">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Truck Drivers</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Meals, essentials, receipts, and route-aware pickup or drop support.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">For drivers passing through or working near Fort St. John — simple ordering by text, voice, or combo number, with receipts and expense support built for the road. This is for truck drivers as customers; local courier work lives under Drivers (Courier).</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(59,125,201,0.3); background:rgba(59,125,201,0.1); color:#3B7DC9;"><span style="width:7px; height:7px; border-radius:50%; background:#3B7DC9;"></span>Pilot Interest</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Simple text / voice / numeric ordering</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Route / service-road &amp; delivery-zone support</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Receipts &amp; expense support</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Essentials on your route</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#3B7DC9;"></span>Pilot Interest</span></div>
+        </div>
+        <sc-if value="{{ truckInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Join the truck driver pilot list</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">No guaranteed live drop until approved — we'll confirm route coverage with you.</p>
+          <sc-if value="{{ truckInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ truckInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ truckInquiry.submit }}">
+            <input type="text" placeholder="Your name" value="{{ truckInquiry.values.name }}" onChange="{{ truckInquiry.setName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ truckInquiry.values.email }}" onChange="{{ truckInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="tel" placeholder="Phone (for text ordering)" value="{{ truckInquiry.values.phone }}" onChange="{{ truckInquiry.setPhone }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Typical route or region (e.g. Alaska Hwy 97)" value="{{ truckInquiry.values.route }}" onChange="{{ truckInquiry.setRoute }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ truckInquiry.values.city }}" onChange="{{ truckInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">Nearest CIK city</option>
+              <sc-for list="{{ cityOptions }}" as="c" hint-placeholder-count="7"><option value="{{ c.name }}">{{ c.name }}</option></sc-for>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#A96343; color:#F7F1E8; cursor:pointer;">Join pilot list</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — pilot interest only, no payment and no guaranteed route drops.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ truckInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">You're on the pilot list.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll reach out as route-aware pickup and drop support opens around Fort St. John.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isCityOperators }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For City Operators">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For City Operators</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Bring the CIK operating system to your city.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Every new market starts as a configuration — region, currency, rules, and modules — not a rebuild.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(132,122,104,0.3); background:rgba(132,122,104,0.12); color:#6B6152;"><span style="width:7px; height:7px; border-radius:50%; background:#847A68;"></span>Coming Soon</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">City activation model</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#6F7352;"></span>Internal Only</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Local launch checklist</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#6F7352;"></span>Internal Only</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Direct line to our expansion team</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ cityOperatorInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Propose your city</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">For municipal, regional, or economic-development contacts.</p>
+          <sc-if value="{{ cityOperatorInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ cityOperatorInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ cityOperatorInquiry.submit }}">
+            <input type="text" placeholder="City or region" value="{{ cityOperatorInquiry.values.city }}" onChange="{{ cityOperatorInquiry.setCity }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ cityOperatorInquiry.values.contactName }}" onChange="{{ cityOperatorInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ cityOperatorInquiry.values.email }}" onChange="{{ cityOperatorInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Organization" value="{{ cityOperatorInquiry.values.organization }}" onChange="{{ cityOperatorInquiry.setOrganization }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Send to expansion team</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — added to our internal expansion list for review.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ cityOperatorInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Thank you — noted.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">Our expansion team reviews this list every time we plan the next launch market.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ isSuppliers }}" hint-placeholder-val="{{ false }}">
+  <main data-screen-label="Public site — For Suppliers and Warehouses">
+    <section style="padding:72px 0 20px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px;">
+        <a onClick="{{ navIndex }}" style="font-size:13px; font-weight:600; color:#A96343; cursor:pointer;">← All solutions</a>
+        <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:14px 0 12px;">For Suppliers &amp; Warehouses</p>
+        <h1 style="font-size:clamp(28px,4vw,42px); color:#3B2C24; margin:0 0 14px; font-weight:700; line-height:1.15;">Ingredient sourcing, storage, and fulfillment.</h1>
+        <p style="font-size:16.5px; color:rgba(37,35,33,0.72); margin:0 0 16px;">Supplier and warehouse/fulfillment programs are next on our roadmap, after the restaurant and driver networks are live.</p>
+        <span style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; padding:6px 12px; border-radius:999px; border:1px solid rgba(132,122,104,0.3); background:rgba(132,122,104,0.12); color:#6B6152;"><span style="width:7px; height:7px; border-radius:50%; background:#847A68;"></span>Coming Soon</span>
+      </div>
+    </section>
+    <section style="padding:16px 0 56px;">
+      <div style="max-width:820px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:1px; background:rgba(59,44,36,0.14); border:1px solid rgba(59,44,36,0.14); border-radius:12px; overflow:hidden;">
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Supplier &amp; procurement program</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Warehouse &amp; fulfillment</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#847A68;"></span>Coming Soon</span></div>
+          <div style="background:#F7F1E8; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;"><span style="font-size:14px; font-weight:700; color:#3B2C24;">Partner intake review</span><span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; color:#3B2C24;"><span style="width:6px;height:6px;border-radius:50%;background:#B8792E;"></span>Requires Approval</span></div>
+        </div>
+        <sc-if value="{{ supplierInquiry.notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 4px; font-size:17px; color:#3B2C24; font-weight:700;">Register interest</h3>
+          <p style="margin:0 0 16px; font-size:13px; color:rgba(37,35,33,0.6);">We'll reach out when this program opens for intake.</p>
+          <sc-if value="{{ supplierInquiry.error }}" hint-placeholder-val="{{ false }}"><p style="color:#B8792E; font-size:13px; font-weight:600; margin:0 0 12px;">{{ supplierInquiry.error }}</p></sc-if>
+          <form onSubmit="{{ supplierInquiry.submit }}">
+            <input type="text" placeholder="Company name" value="{{ supplierInquiry.values.companyName }}" onChange="{{ supplierInquiry.setCompanyName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="text" placeholder="Contact name" value="{{ supplierInquiry.values.contactName }}" onChange="{{ supplierInquiry.setContactName }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <input type="email" placeholder="Email" value="{{ supplierInquiry.values.email }}" onChange="{{ supplierInquiry.setEmail }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+            <select value="{{ supplierInquiry.values.supplyCategory }}" onChange="{{ supplierInquiry.setSupplyCategory }}" style="width:100%; font-family:var(--font-sans); font-size:15px; padding:11px 13px; border-radius:10px; border:1px solid rgba(59,44,36,0.14); background:#F7F1E8; color:#3B2C24; margin-bottom:12px; box-sizing:border-box;">
+              <option value="">Supply category</option>
+              <option value="Ingredients">Ingredients</option>
+              <option value="Packaging">Packaging</option>
+              <option value="Warehousing">Warehousing</option>
+              <option value="Logistics">Logistics</option>
+              <option value="Other">Other</option>
+            </select>
+            <button type="submit" style="width:100%; font-family:var(--font-sans); font-size:15px; font-weight:600; padding:12px 22px; border-radius:10px; border:none; background:#6F7352; color:#F7F1E8; cursor:pointer;">Register interest</button>
+            <p style="font-size:12px; color:rgba(37,35,33,0.55); margin-top:12px; margin-bottom:0;">Preview form — added to our internal supplier list for review.</p>
+          </form>
+        </div>
+        </sc-if>
+        <sc-if value="{{ supplierInquiry.submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:26px;">
+          <h3 style="margin:0 0 8px; font-size:17px; color:#3B2C24; font-weight:700;">Thank you — registered.</h3>
+          <p style="margin:0; font-size:13.5px; color:rgba(37,35,33,0.68);">We'll be in touch once this program opens for intake.</p>
+        </div>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <footer style="background:#3B2C24; color:rgba(247,241,232,0.86); padding:52px 0 32px;">
+    <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
+      <div style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:32px; margin-bottom:36px;">
+        <div>
+          <span style="display:inline-flex; align-items:baseline; gap:2px; font-weight:700; font-size:19px; letter-spacing:-0.01em;">
+            <span style="color:#C98B5E;">Cooked</span><span style="color:#F7F1E8;">&nbsp;in&nbsp;Kitchen</span>
+          </span>
+          <p style="color:rgba(247,241,232,0.68); margin-top:12px; margin-bottom:0; font-size:13.5px; max-width:32ch;">A Food Industry Operating System. Fort St. John, BC is our first activated market.</p>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(247,241,232,0.5); margin-bottom:14px;">Platform</div>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+            <a href="Public-Website.dc.html?page=platform" style="color:rgba(247,241,232,0.86); text-decoration:none;">Platform</a>
+            <a href="Public-Website.dc.html?page=modules" style="color:rgba(247,241,232,0.86); text-decoration:none;">Operating System Modules</a>
+            <a href="Public-Website.dc.html?page=fsj" style="color:rgba(247,241,232,0.86); text-decoration:none;">Fort St. John Launch</a>
+            <a href="Public-Website.dc.html?page=global-expansion" style="color:rgba(247,241,232,0.86); text-decoration:none;">Global Expansion</a>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(247,241,232,0.5); margin-bottom:14px;">Solutions</div>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+            <sc-for list="{{ audiencesDisplay }}" as="aud" hint-placeholder-count="8">
+              <a onClick="{{ aud.onNav }}" style="color:rgba(247,241,232,0.86); text-decoration:none; cursor:pointer;">{{ aud.label }}</a>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(247,241,232,0.5); margin-bottom:14px;">Company</div>
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+            <a href="Public-Website.dc.html?page=safety" style="color:rgba(247,241,232,0.86); text-decoration:none;">Safety &amp; Food Quality</a>
+            <a href="Public-Website.dc.html?page=security" style="color:rgba(247,241,232,0.86); text-decoration:none;">Security &amp; Trust</a>
+            <a href="Public-Website.dc.html?page=contact" style="color:rgba(247,241,232,0.86); text-decoration:none;">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div style="border-top:1px solid rgba(247,241,232,0.15); padding-top:20px; font-size:13px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; color:rgba(247,241,232,0.65);">
+        <span>© 2026 Cooked in Kitchen — a Food Industry Operating System.</span>
+        <span>Fort St. John, BC · Launching · Preview build, no live payments yet.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DOT_COLORS = {
+  active: "#22A85C", launching: "#A96343", waitlist: "#3B7DC9", pilot_interest: "#3B7DC9",
+  partner_onboarding: "#B8792E", internal_only: "#6F7352",
+  requires_approval: "#B8792E", requires_integration: "#6F7352",
+  coming_soon: "#847A68", disabled: "#C24B45",
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const FORM_DEFS = {
+  restaurantApply: { type: "restaurant_partner_application", required: ["restaurantName", "contactName", "email"] },
+  familyAccess: { type: "family_early_access", required: ["name", "email"] },
+  workplaceInquiry: { type: "workplace_inquiry", required: ["companyName", "contactName", "email"] },
+  corporateInquiry: { type: "corporate_office_inquiry", required: ["companyName", "contactName", "email"] },
+  truckInquiry: { type: "truck_driver_os_inquiry", required: ["name", "email"] },
+  institutionInquiry: { type: "institution_inquiry", required: ["institutionName", "contactName", "email"] },
+  hotelInquiry: { type: "hotel_inquiry", required: ["hotelName", "contactName", "email"] },
+  driverApply: { type: "driver_application", required: ["name", "email", "phone"] },
+  cityOperatorInquiry: { type: "city_operator_inquiry", required: ["city", "contactName", "email"] },
+  supplierInquiry: { type: "supplier_inquiry", required: ["companyName", "contactName", "email"] },
+};
+
+const FIELD_NAMES = {
+  restaurantApply: ["restaurantName", "contactName", "email", "city", "locations"],
+  familyAccess: ["name", "email", "city", "wantsSubscriptions", "wantsOnDemand", "wantsGroceries", "wantsErrands", "wantsSeniorMeals"],
+  workplaceInquiry: ["companyName", "contactName", "email", "teamSize", "city"],
+  corporateInquiry: ["companyName", "contactName", "email", "teamSize", "city"],
+  truckInquiry: ["name", "email", "phone", "route", "city"],
+  institutionInquiry: ["institutionName", "contactName", "email", "institutionType", "city"],
+  hotelInquiry: ["hotelName", "contactName", "email", "rooms", "city"],
+  driverApply: ["name", "email", "phone", "city", "vehicleType"],
+  cityOperatorInquiry: ["city", "contactName", "email", "organization"],
+  supplierInquiry: ["companyName", "contactName", "email", "supplyCategory"],
+};
+
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+class Component extends DCLogic {
+  state = {
+    page: "index",
+    solutionsOpen: false,
+    audiences: [], cities: [], statuses: {},
+    forms: {},
+  };
+
+  componentDidMount() {
+    const params = new URLSearchParams(window.location.search);
+    this.setState({ page: params.get("page") || "index" });
+    this._onPop = () => {
+      const p = new URLSearchParams(window.location.search);
+      this.setState({ page: p.get("page") || "index" });
+    };
+    window.addEventListener("popstate", this._onPop);
+    Promise.all([
+      import("./data/audiences.js"),
+      import("./data/cities.js"),
+      import("./data/statuses.js"),
+    ]).then((mods) => {
+      const audMod = mods[0], cityMod = mods[1], statMod = mods[2];
+      this.setState({ audiences: audMod.AUDIENCES, cities: cityMod.CITIES, statuses: statMod.STATUSES });
+    });
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener("popstate", this._onPop);
+  }
+
+  navigate(page) {
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", page);
+    window.history.pushState({}, "", url);
+    this.setState({ page: page, solutionsOpen: false });
+    window.scrollTo(0, 0);
+  }
+
+  setField(formId, field, value) {
+    this.setState((s) => {
+      const prev = s.forms[formId] || { values: {}, submitted: false, error: "" };
+      const nextValues = Object.assign({}, prev.values, { [field]: value });
+      const nextForm = Object.assign({}, prev, { values: nextValues, error: "" });
+      return { forms: Object.assign({}, s.forms, { [formId]: nextForm }) };
+    });
+  }
+
+  submitForm(formId, type, required) {
+    return (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const prev = this.state.forms[formId] || { values: {}, submitted: false, error: "" };
+      const values = prev.values || {};
+      for (let i = 0; i < required.length; i++) {
+        const key = required[i];
+        if (!values[key] || !String(values[key]).trim()) {
+          const errForm = Object.assign({}, prev, { error: "Please fill in all required fields." });
+          this.setState((s) => ({ forms: Object.assign({}, s.forms, { [formId]: errForm }) }));
+          return;
+        }
+      }
+      if (values.email && !EMAIL_RE.test(values.email)) {
+        const errForm = Object.assign({}, prev, { error: "Please enter a valid email address." });
+        this.setState((s) => ({ forms: Object.assign({}, s.forms, { [formId]: errForm }) }));
+        return;
+      }
+      import("./data/store.js").then((store) => {
+        store.addSubmission(type, values);
+        const doneForm = Object.assign({}, prev, { submitted: true, error: "" });
+        this.setState((s) => ({ forms: Object.assign({}, s.forms, { [formId]: doneForm }) }));
+      });
+    };
+  }
+
+  decorate(item) {
+    if (!item) return item;
+    const st = this.state.statuses[item.status] || {};
+    return Object.assign({}, item, {
+      statusLabel: st.label || "",
+      dotColor: DOT_COLORS[item.status] || DOT_COLORS.coming_soon,
+    });
+  }
+
+  buildFormVals(formId) {
+    const s = this.state;
+    const def = FORM_DEFS[formId];
+    const form = s.forms[formId] || { values: {}, submitted: false, error: "" };
+    const out = {
+      values: form.values || {},
+      submitted: !!form.submitted,
+      notSubmitted: !form.submitted,
+      error: form.error || "",
+      submit: this.submitForm(formId, def.type, def.required),
+    };
+    (FIELD_NAMES[formId] || []).forEach((fieldName) => {
+      out["set" + cap(fieldName)] = (e) => {
+        const v = e && e.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.value) : e;
+        this.setField(formId, fieldName, v);
+      };
+    });
+    return out;
+  }
+
+  renderVals() {
+    const s = this.state;
+    const page = s.page;
+
+    const audiencesDisplay = (s.audiences || []).map((a) => {
+      const d = this.decorate(a);
+      d.onNav = () => this.navigate(a.page);
+      return d;
+    });
+
+    const cityOptions = (s.cities || []).map((c) => ({ id: c.id, name: c.name }));
+
+    return {
+      isIndex: page === "index",
+      isRestaurants: page === "for-restaurants",
+      isFamilies: page === "for-families",
+      isWorkplaces: page === "for-workplaces",
+      isCorporate: page === "for-corporate",
+      isTruckDrivers: page === "for-truck-drivers",
+      isHospitals: page === "for-hospitals",
+      isHotels: page === "for-hotels",
+      isDrivers: page === "for-drivers",
+      isCityOperators: page === "for-city-operators",
+      isSuppliers: page === "for-suppliers",
+
+      navIndex: () => this.navigate("index"),
+
+      openSolutions: () => this.setState({ solutionsOpen: true }),
+      closeSolutions: () => this.setState({ solutionsOpen: false }),
+      solutionsDisplay: s.solutionsOpen ? "block" : "none",
+      overlayDisplay: s.solutionsOpen ? "block" : "none",
+
+      audiencesDisplay: audiencesDisplay,
+      cityOptions: cityOptions,
+
+      restaurantApply: this.buildFormVals("restaurantApply"),
+      familyAccess: this.buildFormVals("familyAccess"),
+      workplaceInquiry: this.buildFormVals("workplaceInquiry"),
+      corporateInquiry: this.buildFormVals("corporateInquiry"),
+      truckInquiry: this.buildFormVals("truckInquiry"),
+      institutionInquiry: this.buildFormVals("institutionInquiry"),
+      hotelInquiry: this.buildFormVals("hotelInquiry"),
+      driverApply: this.buildFormVals("driverApply"),
+      cityOperatorInquiry: this.buildFormVals("cityOperatorInquiry"),
+      supplierInquiry: this.buildFormVals("supplierInquiry"),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

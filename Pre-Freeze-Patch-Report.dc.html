@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.75in" hint-size="100%,1100px">
+
+<h1>CIK Global OS — Pre-Freeze Patch Report</h1>
+<p><em>Product scope, copy, and quality patch · July 2026 · Companion to Handoff-Report.dc.html and Fable-Hardening-Report.dc.html</em></p>
+
+<h2>Files changed</h2>
+<ul>
+<li><code>data/modules.js</code> — new "Grocery &amp; Essentials" category + 3 modules</li>
+<li><code>data/store.js</code> — 3 new submission types</li>
+<li><code>data/driver-store.js</code> — expanded sample task set (storage key bumped to v2 so new defaults load)</li>
+<li><code>Public-Website.dc.html</code> — hero rewrite, support card rewrite, grocery category blurb, home module preview</li>
+<li><code>Consumer-App.dc.html</code> — 3 new request screens, order-tab grocery/errands section, quick actions, Plans card, Senior Meals copy corrections</li>
+<li><code>Founder-Operator-Command-Center.dc.html</code> — new request types in labels/pipeline, expanded stage vocabulary</li>
+<li><code>Driver-App.dc.html</code> — Requires Operator Review status, errand safety caution</li>
+</ul>
+
+<h2>Modules added (shared registry)</h2>
+<ul>
+<li><strong>Scheduled Grocery</strong> — Launching · request-based weekly/biweekly/monthly planning</li>
+<li><strong>On-Demand Grocery</strong> — Launching · request-based, explicitly no live checkout</li>
+<li><strong>Errands / Local Help</strong> — Launching · every request reviewed before acceptance</li>
+</ul>
+<p>All three appear automatically on the public Operating System Modules page, Platform page, Founder CC Module Status Management, and Restaurant CC's read-only module view (registry-driven).</p>
+
+<h2>New request types (shared submission store)</h2>
+<ul>
+<li><code>scheduled_grocery_request</code> — frequency, categories, household size, timing, delivery/pickup, contact</li>
+<li><code>on_demand_grocery_request</code> — items, category (incl. household essentials), urgency, delivery/pickup, contact</li>
+<li><code>errand_request</code> — task type (lawful list only), details, timing, contact</li>
+</ul>
+<p>All three carry <code>source</code>, city, timestamp, and stage like every other record, and flow into the Founder CC Customer Demand pipeline and type-filterable inbox.</p>
+
+<h2>Status/stage changes</h2>
+<ul>
+<li>Founder CC operator stages expanded: New, Reviewing, Needs Follow-up, <strong>Safety Review Required</strong>, <strong>Partner Needed</strong>, <strong>Ready for Manual Coordination</strong>, Needs Approval, Approved, <strong>Blocked</strong>, Escalated, Rejected, Closed/Archived.</li>
+<li>Driver task vocabulary gains <strong>Requires Operator Review</strong>; the errand and Senior Meals sample tasks now sit in that state — never auto-assignable.</li>
+<li>Senior Meals remains <strong>Waitlist</strong> everywhere public; no launch-active representation.</li>
+</ul>
+
+<h2>Public website copy changes</h2>
+<ul>
+<li>Hero headline: "Prepared meals, groceries, household essentials, and local errands — launching first in Fort St. John." Sub and second line per spec; vague OS language removed from the hook. "Food Industry Operating System" remains as the small badge above the headline.</li>
+<li>CTAs: Join Fort St. John early access · Request meals or groceries · Partner with CIK.</li>
+<li>Truthfulness note: "Pilot services are request-based while partner onboarding is completed. No live checkout or instant delivery is active yet."</li>
+<li>Support card: "What people can request first" — Family dinners / Workers &amp; hotels / Grocery &amp; errands / Seniors &amp; caregivers (waitlist first).</li>
+<li>"What's active today" now previews meals + grocery + errands + Senior Meals (waitlist), registry-driven.</li>
+</ul>
+
+<h2>Consumer App changes</h2>
+<ul>
+<li>Home quick actions: Meals · Groceries · Errands &amp; essentials · Senior Meals; hero and footer lines now say request-based / no live checkout.</li>
+<li>Order tab adds a "Groceries &amp; errands" group: Scheduled Grocery, On-Demand Grocery, Household Essentials (routes to on-demand grocery), Errands / Local Help.</li>
+<li>Three new request screens with full validation, shared-store writes, and confirmation states.</li>
+<li>Errand screen carries the required safety language verbatim; restricted-goods flows do not exist.</li>
+<li>Senior Meals: waitlist framing; "Optional kitchen preference" replaces "Dietary notes" with the required no-medical-data helper text.</li>
+<li>Light/Dark/Shield themes untouched and verified intact.</li>
+</ul>
+
+<h2>Driver App changes</h2>
+<ul>
+<li>Sample task categories now cover meal delivery, subscription delivery, grocery delivery, essentials pickup, errand/local help, Senior Meals support, and workplace/institution delivery.</li>
+<li>Errand tasks display an operator-review caution: lawful OTC only, never prescriptions/restricted items, decline-and-report guidance.</li>
+<li>Senior Meals task is operator-review-gated; still shows zero personal/caregiver/medical data.</li>
+<li>No dispatch, payout, proof, or completion is faked; all tasks remain sample/demo.</li>
+</ul>
+
+<h2>Founder CC changes</h2>
+<ul>
+<li>Customer Demand pipeline now includes grocery and errand types alongside family, senior, meal, and subscription demand; inbox type filter picks them up automatically.</li>
+<li>Stage dropdown carries the new coordination/safety stages on every record.</li>
+</ul>
+
+<h2>Restaurant CC changes</h2>
+<ul>
+<li>Deliberately none: grocery/errand types are excluded from kitchen-relevant demand, keeping restaurant scope clean. Grocery may become merchant/supplier-facing later. Senior Meals production view still shows no caregiver or preference details.</li>
+</ul>
+
+<h2>Safety / compliance guardrails</h2>
+<ul>
+<li>Errand intake limited to a fixed lawful task list; free-text details are reviewed, not auto-accepted.</li>
+<li>Required safety language shown at intake (Consumer App) and at task view (Driver App).</li>
+<li>No prescription, alcohol, nicotine, cannabis, weapons, hazardous-material, gambling, or adult-product flow exists anywhere.</li>
+<li>No "order now / paid / confirmed driver / instant delivery" language anywhere; request-based wording enforced.</li>
+</ul>
+
+<h2>Intentionally left for production migration</h2>
+<ul>
+<li>Grocery partner/merchant onboarding surface (supplier-facing) — not needed for request capture.</li>
+<li>Registry-driven wordmark treatment ("COOKED IN KITCHEN" lockup exists in the ops wordmark; the marketing wordmark component stays title-case per the design system — no bad casing exists anywhere).</li>
+<li>Operator auto-routing of errand requests into Safety Review Required (today the operator sets it manually; server-side rule later).</li>
+<li>Everything previously listed in the Fable Hardening Report's open items.</li>
+</ul>
+
+<h2>Addendum — Scope-Repair 001 (July 10)</h2>
+<p><strong>New lanes made explicit:</strong> Corporate Offices / Office Teams (distinct from Workplaces / Industrial Workers) and Truck Driver OS (truck drivers as customers — kept fully separate from the CIK courier Driver App).</p>
+<ul>
+<li><strong>Registry:</strong> new "Pilot Interest" status; Truck Driver OS module (Pilot Interest); Corporate Meals renamed Corporate Offices / Office Teams (Pilot Interest); new Workplaces / Industrial Workers module (Pilot Interest).</li>
+<li><strong>Public site:</strong> two new audience pages with required copy and forms (types <code>corporate_office_inquiry</code>, <code>truck_driver_os_inquiry</code>); Workplaces page reframed industrial; audiences grid/footer/solutions auto-include both; contact "I am a…" expanded to all lanes (senior/caregiver, grocery, errands, corporate, industrial, truck driver, courier); family early-access form gains grocery + errands interest options.</li>
+<li><strong>Consumer App:</strong> Truck Driver OS screen (text/voice/numeric ordering, route/service-road support, receipts, expense support, essentials; "no guaranteed live drop until approved"); organization access gains a Corporate persona (4-way toggle) with corporate-billing-requires-approval note; Plans lists both lanes.</li>
+<li><strong>Founder CC:</strong> both new inquiry types labeled, filterable, and routed (corporate → Corporate/Workplace/Institution pipeline; Truck OS → Customer Demand); driver_application relabeled "Driver / courier application".</li>
+<li><strong>Restaurant CC:</strong> corporate office inquiries added to kitchen-relevant institutional demand; Truck OS intentionally excluded from kitchen scope for now.</li>
+<li><strong>Driver App:</strong> explicit courier-vs-Truck-Driver-OS clarification on the home screen.</li>
+<li><strong>Validation:</strong> string search confirms every required lane term (Truck Driver OS, Corporate Offices, Office lunches, Industrial, Scheduled/On-Demand Grocery, Errands / Local Help, Senior Meals, Caregiver, Hospitals &amp; Institutions, Hotels, Fort St. John, no-live-checkout language) present in source. Git/tsc/bun validation commands are N/A in this prototype environment — flagged for the repo migration. No overclaim language (live payments, Moneris/Square/Clover live, Group J PASS, guaranteed drops, corporate billing active) exists anywhere.</li>
+</ul>
+
+<h2>Addendum 3 — Codex response, homepage direct-request section, files inspected</h2>
+<p><em>Continuation from the completed Fable-hardened + Codex-reviewed build. This pass inspected the live project folder directly (not just prior chat context) before patching.</em></p>
+
+<h3>Files inspected</h3>
+<p>Public-Website.dc.html, Public-Website-Audiences.dc.html, Consumer-App.dc.html, Founder-Operator-Command-Center.dc.html, Restaurant-Partner-Command-Center.dc.html, Driver-App.dc.html, Handoff-Report.dc.html, Fable-Hardening-Report.dc.html, and every file under data/ (statuses, modules, cities, audiences, store, ops-store, partner-store, driver-store, theme). Confirmed all runtime files (data/*.js, support.js, _ds bundle) are present in the project — the "missing files" note in the Codex findings refers to a reviewer's copy of the folder, not a gap in this project.</p>
+<p>A supporting reference, <code>CIK_Driver_App_Competitor_Reference_No_Profile_Photo.pdf</code>, was attached for Driver App quality benchmarking. It is an 81-page image-only scan (no extractable text) and could not be rendered in this pass; per the request, it's a quality benchmark only, not a branding source. Its filename's "No Profile Photo" note is already satisfied — this build has never collected or displayed a driver profile photo, consistent with the no-unnecessary-personal-data principle applied throughout.</p>
+
+<h3>Codex "Patch Required" findings — response</h3>
+<p>The Codex review correctly classifies this build as <strong>a migration specification and UI/UX reference, not deployable production code</strong>. That has been this project's explicit framing since the first Handoff Report. Response to each finding:</p>
+<ul>
+<li><strong>No authentication or tenant isolation (High):</strong> confirmed and unchanged by design — this prototype has no login anywhere. Not patched in this pass because doing so meaningfully means standing up real auth, which is repo-migration work, not a copy/UI patch. Documented as the top production priority in both hardening reports.</li>
+<li><strong>Restaurant CC globally scoped, could mutate state without validation (High):</strong> accurate description of the local-only prototype's single demo-partner model. No production authorization exists to bypass because no production backend exists yet. Flagged explicitly: any real implementation must gate every mutation behind restaurant/city/assignment-scoped RLS and RPCs, never a client-trusted partner id.</li>
+<li><strong>Local store is UI reference only (High):</strong> agreed and now stated even more explicitly in this report's production-direction section below.</li>
+<li><strong>Submission payload untyped/client-controlled (Medium):</strong> accurate. <code>data/store.js</code>'s payload is a free-form object by design, matching each form's fields. Production direction: a typed, server-validated schema per submission type, rejecting unknown fields.</li>
+<li><strong>Senior Meals local storage privacy (Medium):</strong> agreed. LocalStorage is inherently not privacy-safe for anything real; this pass keeps the field minimal (kitchen preference only) but the storage mechanism itself must not migrate as-is — see production direction.</li>
+<li><strong>"Dietary notes" → "Optional kitchen preference" (Medium):</strong> already applied in the prior pre-freeze pass; reconfirmed present in Consumer-App.dc.html with the exact required helper text.</li>
+</ul>
+
+<h3>Homepage direct request section (new this pass)</h3>
+<p>Added directly below the hero in Public-Website.dc.html: a two-step "Check launch availability and start a request" module.</p>
+<ul>
+<li><strong>City/location selector:</strong> every registry city as both a map pin and a pill button — clicking either selects it. Fort St. John renders larger/emphasized; others render smaller, all colored by their real registry status.</li>
+<li><strong>Map-style panel:</strong> an abstract dot-grid backdrop with scattered city pins — explicitly captioned "Illustrative map — not actual geographic positions or live tracking" so it reads as a stylized service-area visual, never a real geolocation feature.</li>
+<li><strong>Service selector:</strong> appears only when the selected city is Launching/Active. Seven cards — Prepared meals, Scheduled grocery, On-demand grocery, Household essentials, Errands / local help, Senior Meals, and Workplace/hospital/hotel — each a real request entry point (the first six route to the Families page's request form; the institutional card routes to Contact's "I am a…" picker).</li>
+<li><strong>Non-active city state:</strong> selecting any Waitlist/Coming Soon city swaps the service grid for an honest status message and a "Check launch availability" link to Global Expansion — never a service list that implies availability.</li>
+<li><strong>Approved language only:</strong> "Start a request", "Check launch availability" — no "Order now", "Delivered now", "Paid", "Accepted by restaurant", or similar live-claim language anywhere in the new section.</li>
+</ul>
+
+<h3>Production direction (expanded)</h3>
+<p>Everything below is required before any of this UI reference can carry real traffic — none of it is optional polish:</p>
+<ul>
+<li>Authenticated routes for every role (operator, restaurant partner, driver, family/consumer), replacing today's no-login model.</li>
+<li>Supabase-backed typed tables replacing every <code>data/*.js</code> localStorage store, with RLS rooted in <code>auth.uid()</code> and membership tables — never a client-supplied restaurant/driver/tenant id.</li>
+<li>RPCs (not direct table writes) for every sensitive state transition: submission stage changes, module/city status publishing, POS/print connection changes, restaurant/driver activation, and any refund/settlement/payout action.</li>
+<li>A public, read-only published projection of city/module statuses — replacing the client-side override merge this prototype uses to keep surfaces in sync.</li>
+<li>Restaurant-scoped and driver-scoped assignment tables enforcing that a partner or driver can only ever see their own records.</li>
+<li>A typed, server-validated submission schema per request type, rejecting unrecognized fields instead of accepting a free-form payload.</li>
+<li>Senior Meals schema guardrails: dedicated, access-restricted storage (not general localStorage-equivalent tables) with no medical/health fields ever addable without a compliance review.</li>
+<li>Human-approval gates — already modeled in the UI as Requires Approval / Requires Operator Review — must be backed by real workflow state machines before any payment, refund, settlement, payout, restaurant activation, driver activation, city/module publish, POS change, print-routing change, or Senior Meals/institutional escalation can execute.</li>
+</ul>
+
+<h3>Recommendation</h3>
+<p>Ready for one targeted Codex re-review focused on: (1) confirming the new homepage section introduces no overclaim language, (2) confirming the addendum's characterization of each prior finding is accurate, and (3) sign-off that the production-direction list above is complete before any backend migration begins. This build should continue to be presented as a migration specification and UI reference — not as production-ready code — until that backend work lands.</p>
+
+<h2>Definition-of-done check</h2>
+<ul>
+<li>Homepage reads as a real, practical service — yes.</li>
+<li>Grocery, essentials, errands are first-class launch modules — yes, registry-driven.</li>
+<li>Senior Meals visible publicly, waitlist-only, medical-data-safe — yes.</li>
+<li>Branding casing consistent — verified by search.</li>
+<li>All new flows request-based; nothing unavailable presented as live — yes.</li>
+<li>Ready for one targeted Codex review before freeze — yes.</li>
+</ul>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>

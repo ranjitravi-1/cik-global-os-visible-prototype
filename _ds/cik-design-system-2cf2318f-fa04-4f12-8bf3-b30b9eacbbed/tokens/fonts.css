@@ -1,0 +1,4 @@
+/* CIK — webfonts.
+   No font binaries in the provided sources; DM Sans + DM Mono are the
+   declared/nearest Google Fonts matches (repo font stack lists "DM Sans"). */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap");

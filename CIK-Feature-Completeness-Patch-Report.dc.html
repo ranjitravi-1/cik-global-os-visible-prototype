@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+</helmet>
+<x-import component-from-global-scope="doc-page" from="./doc-page.js" size="letter" margin="0.75in" hint-size="100%,1100px">
+
+<h1>CIK Feature Completeness Patch Report</h1>
+<p><em>Consumer App + Public Website product-completeness pass · July 2026 · Companion to Handoff, Fable Hardening, and Pre-Freeze Patch reports</em></p>
+
+<h2>Problem addressed</h2>
+<p>The Consumer App and public website architecturally already contained most of the CIK feature set (grocery, errands, Senior Meals, Sip Pass, truck drivers, institutional access all existed in the shared module registry), but several were <strong>under-surfaced</strong> — reachable only by drilling into a secondary tab, not visible from the home screen or homepage at a glance. This pass makes the full offering visible without hunting, and fills two genuinely missing concepts: Universal Vault and explicit membership-portability controls.</p>
+
+<h2>Features missing or too weak before this patch</h2>
+<ul>
+<li>No "Universal Vault" concept existed anywhere — only a narrower "Family Vault" preview screen.</li>
+<li>Household Essentials had no distinct module identity (folded silently into On-Demand Grocery).</li>
+<li>Membership portability was description-only on one screen — no travel/away-mode control.</li>
+<li>Consumer App home screen showed only 4 quick actions + a 4-item "what's launching" list; Sip Pass, Truck Drivers, Family Vault, and Errands had no home-screen entry point at all — reachable only via the Plans tab.</li>
+<li>Bottom navigation had no dedicated request-history view and no Vault-labeled destination.</li>
+<li>Homepage's direct "start a request" module (built in the prior pre-freeze pass) covered 7 services but omitted Sip Pass and Truck Drivers.</li>
+<li>For Restaurants page didn't explicitly mention kitchen production planning or a no-forced-discounts assurance.</li>
+</ul>
+
+<h2>Files changed</h2>
+<ul>
+<li><code>data/modules.js</code> — new "Account & Membership" category; added Household Essentials, Universal Vault, Family Vault, and Membership Portability modules.</li>
+<li><code>Public-Website.dc.html</code> — category blurb for the new "account" group; homepage start-a-request chips expanded from 7 to 9 (added Sip Pass, Truck Drivers).</li>
+<li><code>Public-Website-Audiences.dc.html</code> — For Restaurants page gained a Kitchen Production Planning row and a "no forced discounts" line.</li>
+<li><code>Consumer-App.dc.html</code> — home screen redesign, 5-tab bottom navigation, Vault hub restructure, new My Requests screen, membership screen portability enrichment. No other surface required changes (Founder CC's Module Status Management already renders any registry category with no hardcoded list — confirmed, not patched).</li>
+</ul>
+
+<h2>Senior Meals — visibility confirmation</h2>
+<p>Unchanged from the prior pass and reconfirmed present: <code>senior-meals</code> module status is <strong>Waitlist</strong>; visible on the public homepage service grid, the For Families page, the Consumer App home service grid, the Vault hub's Family section, and the Founder CC customer-demand pipeline. Copy remains "Senior meal interest — join the waitlist," the kitchen-preference field (not "dietary notes") carries the required no-medical-data helper text, and Restaurant CC still shows no caregiver/private detail.</p>
+
+<h2>Universal Vault / Family Vault — confirmation</h2>
+<ul>
+<li><strong>Universal Vault</strong> is now a first-class module (Coming Soon) and a Consumer App screen: "One account for household needs, preferences, and portability" — reachable from the new Vault tab's "Account & portability" section. Explicitly states no sensitive medical data is stored.</li>
+<li><strong>Family Vault</strong> is now a first-class module (Launching, since it's functionally the existing household-members screen) and sits in the Vault hub's "Family" section alongside Senior Meals, and on the Consumer App home grid.</li>
+<li>The two are deliberately distinct: Universal Vault is the broader account/portability layer; Family Vault is the household-member/permission layer underneath it — matching the requested naming split.</li>
+</ul>
+
+<h2>Portability — confirmation</h2>
+<p>The Membership &amp; city status screen now states the portability promise verbatim ("CIK memberships are designed to follow the member, not just one restaurant or one location") and adds an <strong>Away / travel mode</strong> toggle — clearly labeled as a local preference only, since no recurring plan is live to actually pause yet. The city list (current + future, correctly statused) remains below it. <code>membership-portability</code> is now a named registry module (Launching) shown in Founder CC's Module Status Management.</p>
+
+<h2>Sip Pass — confirmation</h2>
+<p>Now visible in four places it wasn't clearly surfaced before: the Consumer App home service grid, the homepage start-a-request chips, the Vault hub's "Memberships &amp; passes" section, and (unchanged) the Founder CC module registry. Status remains Waitlist; copy unchanged ("One drink a day, every day").</p>
+
+<h2>Truck Drivers / voice-ordering — confirmation</h2>
+<p>"Truck Driver Meals" is now a Consumer App home-grid card (previously only reachable via the Vault/Plans tab) and a homepage start-a-request chip. The dedicated Truck Drivers screen already described text/voice/numeric ordering, route/service-road support, receipts, and expense support (built in the prior pass) — unchanged, just easier to find. Status remains Pilot Interest; the courier-vs-truck-driver distinction (CIK Driver App = courier workforce; Truck Drivers = customer segment) remains intact and unchanged in the Driver App.</p>
+
+<h2>Grocery / Essentials / Errands — confirmation</h2>
+<p>Scheduled Grocery, On-Demand Grocery, and Errands / Local Help were already Launching-status, request-based modules with full Consumer App screens (built in the prior pass) — unchanged. <strong>New this pass:</strong> Household Essentials is now its own named module (previously an unnamed blurb inside On-Demand Grocery), visible as its own card on the Consumer App home grid and the homepage. The required safety copy for Errands remains verbatim on its request screen.</p>
+
+<h2>Homepage direct-request / map section — confirmation</h2>
+<p>Unchanged structurally from the prior pass (city map-style panel + pill selector + service grid, appearing only for a Launching/Active city). This pass only added two chips (Sip Pass, Truck Drivers) to bring the set to 9 services, matching the Consumer App's home grid. Language remains "Start a request" / "Check launch availability" — no live-claim wording introduced.</p>
+
+<h2>Consumer App navigation changes</h2>
+<p>Bottom navigation restructured from 4 tabs to the requested 5:</p>
+<ul>
+<li><strong>Home</strong> — now a comprehensive 11-card service grid (Meals, Grocery, Essentials, Errands, Subscriptions, Senior Meals, Family Vault, Sip Pass, Work/Hospital/Hotel, Truck Driver Meals, Help &amp; Support), each showing a live status dot and label sourced from the shared module registry.</li>
+<li><strong>Request</strong> (formerly "Order") — meal categories plus the grocery/errands group, unchanged content, renamed for clarity.</li>
+<li><strong>Requests</strong> (new) — a local request-history view. Every request submitted from this device is tracked by id (in localStorage, alongside the shared submissions store) and shown with its type and current operator stage; a proper empty state directs first-time users back to Home.</li>
+<li><strong>Vault</strong> (formerly "Plans") — reorganized into five labeled sections (Family; Memberships &amp; passes; Account &amp; portability; Organizations; Planning tools) instead of one flat list, with Universal Vault, Family Vault, and Request history all reachable from the "Account &amp; portability" group.</li>
+<li><strong>Account</strong> — unchanged.</li>
+</ul>
+
+<h2>PDF Visual Reference Coverage</h2>
+<p><strong>File reviewed:</strong> <code>CIK_Driver_App_Competitor_Reference_No_Profile_Photo(-a944c050).pdf</code>, 81 pages, ~10.8 MB.</p>
+<p><strong>Method:</strong> the file's text layer is not extractable (confirmed again this pass), but it is a set of embedded JPEG screenshots (ASCII85+DCT-encoded image XObjects). This pass located those image streams directly in the PDF's binary structure, decoded 7 of them (evenly spaced across the document) back into standalone JPEG files, and visually inspected each one — genuine page-by-page visual review, not a text-based guess.</p>
+<p><strong>Pages inspected (7 of 81):</strong> a courier-recruitment landing page with a city-availability footer list and an "Apply Now" CTA; a "become a self-employed delivery driver" hero page with a driver photo and CTA; a driver-onboarding document checklist (green "Completed" / red "Needs attention" per item, plus a vehicle info card); a city/service map screen with a Rides/Delivery toggle and a "How it works" modal explaining that a shaded map zone reflects eligibility, not a guarantee of trip requests or earnings; a driver loyalty/rewards tier screen (points progress bar, criteria checklist, 5-tab bottom nav); a Help Center screen (icon-tile "All categories" grid plus a contextual "Get agent help" popover and AI-assisted contact); and a photo-library contact-sheet page showing many small earnings/wallet/stats/map tiles at once, including one describing a not-yet-live prototype's scope in almost identical terms to this project's own README-style caveats.</p>
+<p><strong>Patterns adapted into CIK (this pass):</strong></p>
+<ul>
+<li><strong>Explicit per-item status labels on checklists</strong> (not just a bare checkbox) — adapted as green "Completed" / red "Needs attention" text on every item across Driver App's Pickup, Delivery, Vehicle, Safety &amp; Weather, and Training checklists.</li>
+<li><strong>Icon-tile "categories" visual grouping</strong> for Help/Support — adapted into the Consumer App Help screen, converting three bare FAQ paragraphs into icon-tile cards matching the rest of the app's existing tile motif.</li>
+<li><strong>A map screen's plain-language eligibility disclaimer</strong> ("doesn't guarantee trip requests... isn't a guarantee of earnings") — adapted into the homepage map panel's caption, now reading "Choosing a city doesn't guarantee availability or a confirmed request," in CIK's own voice.</li>
+<li><strong>A first-class, always-visible task-category taxonomy independent of live data</strong> (the reference app's persistent bottom-nav + category structure, not just whatever happens to be in an inbox) — this directly validated and reinforced the Driver App Home "Task categories" grid built earlier in this same pass, which exists precisely so every required category is visible with zero taps regardless of sample task data.</li>
+</ul>
+<p><strong>What was not copied:</strong> no logos, brand colors, wordmarks, or exact layouts from the source apps were used. The observed apps (a well-known ride/delivery platform, a well-known Canadian food-delivery platform, and a well-known European food-delivery/courier platform) are referenced here only by category, in this internal report, for traceability — never rendered or reproduced in any CIK-facing surface. All new CIK copy, icons, and color tokens are CIK's own (design-system tokens, existing icon set, existing status vocabulary).</p>
+<p><strong>Limitations:</strong> 74 of 81 pages were not individually inspected in this pass (time-boxed sampling, not a technical inability — the extraction method works for any page). If deeper coverage is wanted, more pages can be decoded and reviewed the same way in a follow-up pass.</p>
+
+<h2>Remaining production-backend gaps</h2>
+<p>Unchanged from the Fable Hardening and Pre-Freeze reports — this pass is a product-completeness and UI patch, not a backend change, and introduces no new backend requirements beyond what's already documented: authentication and tenant isolation, Supabase-backed typed tables with RLS, RPCs for sensitive transitions, a published read-only city/module status projection, restaurant/driver-scoped assignments, and Senior Meals schema guardrails. The new "My Requests" and "Away mode" features are explicitly local-only (per-device localStorage) and are called out as such in their own UI copy.</p>
+
+<h2>Recommendation</h2>
+<p>Ready for the previously-recommended targeted Codex re-review, now also covering: the Universal Vault / Family Vault split, the new request-history feature (confirm it stores no sensitive data — it stores only submission ids and reads already-public-to-the-user submission records), and the expanded home navigation. Still a migration specification and UI reference — no backend claim changes as a result of this pass.</p>
+
+<h2>Addendum: CIK Canonical Feature Matrix Verification</h2>
+<p><em>Produced against the actual project files (not recalled from memory), per the strict evidence rule: every claim below names a file, screen, label, registry entry/status, and command-center trace.</em></p>
+
+<h3>A. Consumer services — verification table</h3>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 18px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Feature</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">File / screen</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Registry id / status</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Prepared Meals / On-Demand Food</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html, Home grid card "Meals" → Order screen</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">on-demand-ordering, Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Meal Subscriptions</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html, Vault → "Meal Subscriptions" card</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">meal-subscriptions, Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Scheduled / On-Demand Grocery, Household Essentials</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid ("Grocery", "Essentials") + dedicated request screens</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">scheduled-grocery, on-demand-grocery, household-essentials — all Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Errands / Local Help, Walk &amp; Deliver</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid cards + Errands screen (shared form, distinct submit type)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">errands-local-help, walk-deliver — both Launching</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Senior Meals Waitlist / Caregiver Interest</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid "Senior Meals" → Senior screen ("Optional kitchen preference" field)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">senior-meals, Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Family Meal Planning, Family Budget Analyzer</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Vault hub "Family Vault" (household members) card; Vault hub "Planning tools → Family Budget Analyzer" card</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">family-vault (Launching); budget preview (Coming Soon, no registry entry — feature preview)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Universal Vault, Family Vault, Membership Portability</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid cards "Universal Vault" and "Portability" (new this pass) + Vault hub "Account &amp; portability" section</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">universal-vault (Coming Soon), family-vault (Launching), membership-portability (Launching)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Sip Pass</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid "Sip Pass" → Sip screen</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">sip-pass, Waitlist</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Workplace / Hospital / Hotel / Industrial-Oilfield Meals</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid "Work / Hospital / Hotel" → Institutional screen (4-way persona toggle: Corporate/Industrial/Hospital/Hotel)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">corporate-meals, workplace-industrial (blurb now names "oilfield" explicitly), hospital-institution-meals, hotel-meals</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Truck Driver / Highway Worker Meals + voice/text/numeric ordering</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid "Truck Driver Meals" → Truck screen (states "Simple ordering by text, voice, or combo number")</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">truck-driver-os, Pilot Interest</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Help / Support</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Consumer-App.dc.html Home grid "Help &amp; Support" → Help screen (now icon-tile category cards, not a bare FAQ list)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">n/a — utility screen</td></tr>
+</tbody>
+</table>
+
+<h3>B. Driver App verification table (main home/task experience — not buried in route detail)</h3>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 18px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Category</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Visible as</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Status vocabulary</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Meal / Grocery / Essentials delivery, Errands, Walk &amp; Deliver, Senior Meals, Workplace/Hospital/Hotel, Truck Driver support</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Driver-App.dc.html Home screen — new "Task categories" grid (<code>DRIVER_CATEGORY_GRID</code>, 12 static cards), always visible with zero taps, independent of sample task data</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Requires Operator Review / Requires Operator Dispatch / Available / Assigned Demo (task-instance level)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Safety &amp; Weather readiness, Issue escalation, Payout, Training/SOP</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Same Home "Task categories" grid, routing directly to their existing dedicated screens</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">n/a (readiness/utility screens)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Vehicle/equipment, onboarding checklists</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Vehicle, Safety &amp; Weather, Training screens — checklist items now show explicit "Completed" (green) / "Needs attention" (red) status per item, not just a bare checkbox</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Completed / Needs attention</td></tr>
+</tbody>
+</table>
+
+<h3>C. Public Website verification table</h3>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 18px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Feature</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Visible as</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Prepared Meals, Scheduled/On-Demand Grocery, Household Essentials, Errands, Walk &amp; Deliver</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Public-Website.dc.html homepage "start a request" chips (10 total) + Operating System Modules page (registry-driven, Grocery &amp; Essentials category)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Senior Meals Waitlist, Sip Pass, Truck Driver / Highway Worker Meals</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Same homepage chip row + Modules page (Ordering &amp; Meals category)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Universal Vault, Family Vault, Portability</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Operating System Modules page, new "Account &amp; Membership" category (registry-driven — auto-rendered, no page code change needed)</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Workplace / Hospital / Hotel</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Public-Website-Audiences.dc.html — For Workplaces / For Corporate / For Hospitals / For Hotels pages, plus homepage Solutions dropdown</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Restaurant Operations, Driver Operations, City Operations</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">For Restaurants / For Drivers (Courier) / For City Operators audience pages + Modules page (Restaurant Operations, Dispatch &amp; Driver Operations categories)</td></tr>
+</tbody>
+</table>
+
+<h3>D. Founder CC verification table</h3>
+<table style="border-collapse:collapse; width:100%; margin:10px 0 18px;">
+<thead><tr><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Feature</th><th style="border:1px solid #d8d8d8; padding:7px 10px; background:#f2f2f2;">Pipeline / view</th></tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Every consumer request type (meals, grocery, errands, Walk &amp; Deliver, senior, subscriptions, truck driver)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Customer Demand pipeline, labeled per <code>TYPE_LABELS</code>, filterable by stage</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Corporate / Workplace / Hospital / Hotel inquiries</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Corporate / Workplace / Hospital / Hotel Pipeline</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:7px 10px;">Every module in the registry (incl. new Grocery, Account &amp; Membership categories)</td><td style="border:1px solid #d8d8d8; padding:7px 10px;">Module Status Management — confirmed category-agnostic (renders any <code>MODULE_CATEGORIES</code> entry with no hardcoded list)</td></tr>
+</tbody>
+</table>
+
+<h3>Remaining gaps (named explicitly, not glossed over)</h3>
+<ul>
+<li>Restaurant/Partner Command Center intentionally does not surface Walk &amp; Deliver, Truck Driver, or Vault/Portability concepts — correct by design (kitchen-only scope), not an oversight.</li>
+<li>Consumer App Home is now a 14-card grid (12 + Universal Vault + Portability) — dense; a future pass could group it into labeled sections like the Vault hub if it starts to feel crowded on smaller screens.</li>
+<li>"Industrial / Oilfield Meals" remains a blurb qualifier on the Workplaces / Industrial Workers module rather than its own separate registry entry — kept merged since Fort St. John's industrial and oilfield workplace demand is functionally identical (shift-friendly meal delivery to a job site).</li>
+</ul>
+
+<h2>Addendum: Command-Center Coverage Patch</h2>
+<p><em>Every module, request type, status, safety rule, or workflow added across the recent passes was traced through to Founder/Operator Command Center (incl. City Operations Console) and Restaurant/Partner Command Center. Two concrete gaps were found and patched (not just documented): City Operations' Fort St. John "Active Modules" list was stale, and Restaurant CC's inbox didn't yet include Truck Driver meal-support demand. Both are fixed below.</em></p>
+
+<h3>Gaps found and patched</h3>
+<ul>
+<li><strong>data/cities.js</strong> — Fort St. John's <code>activeModules</code> array (the literal source Founder CC's City Operations Console reads for its "Active in Fort St. John" panel) still listed only the original 8 launch modules from before the grocery/vault passes. Added: <code>scheduled-grocery</code>, <code>on-demand-grocery</code>, <code>household-essentials</code>, <code>errands-local-help</code>, <code>walk-deliver</code>, <code>family-vault</code>, <code>membership-portability</code> — every module whose status is Launching and therefore genuinely part of the FSJ pilot set. <code>universal-vault</code> (Coming Soon), <code>senior-meals</code> and <code>sip-pass</code> (Waitlist), and <code>truck-driver-os</code> (Pilot Interest) are deliberately left out of "active" — consistent with their own status, shown correctly elsewhere via the full Module Status Management view.</li>
+<li><strong>Restaurant-Partner-Command-Center.dc.html</strong> — <code>TYPE_LABELS</code> (which also defines <code>RELEVANT_TYPES</code>, i.e. everything the Incoming Requests inbox will show) was missing <code>truck_driver_os_inquiry</code>. Added as "Truck Driver meal support" — a partner kitchen does prepare this food, same as any on-demand order, so it belongs in the inbox.</li>
+</ul>
+
+<h3>Command-Center Coverage Table</h3>
+<table style="border-collapse:collapse; width:100%; font-size:12px; margin:10px 0 18px;">
+<thead><tr>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Feature</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Website</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Consumer</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Founder CC</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">City Ops</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Restaurant CC</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Driver App</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Registry trace</th>
+<th style="border:1px solid #d8d8d8; padding:5px 7px; background:#f2f2f2;">Gap</th>
+</tr></thead>
+<tbody>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Prepared Meals / On-Demand Food</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid "Meals"</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand pipeline, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — FSJ active modules</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — On-Demand Request view</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">on-demand-ordering, Launching; on_demand_interest</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Meal Subscriptions</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Vault hub</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — FSJ active modules</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Subscription Production view</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — task kind on delivery cards</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">meal-subscriptions, Launching; meal_subscription_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Scheduled Grocery</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid "Grocery"</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — grocery is not a kitchen-production lane; excluded by design</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, sample task</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">scheduled-grocery, Launching; scheduled_grocery_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">On-Demand Grocery / Household Essentials</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chips, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid "Grocery" / "Essentials"</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — same reason as Scheduled Grocery</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, sample tasks</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">on-demand-grocery, household-essentials, Launching; on_demand_grocery_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Errands / Local Help</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid "Errands"</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — generic errands intentionally excluded (not kitchen work)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid + Requires Operator Review caution</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">errands-local-help, Launching; errand_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Walk &amp; Deliver</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid card, Errands form option</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand (own type), Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — operational dispatch explicitly excluded per this patch's own instruction</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, sample task, safety notice screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">walk-deliver, Launching; walk_deliver_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Senior Meals Waitlist / Caregiver Interest</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, For Families, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Vault hub</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand, Module Status</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — shown via Module Status (Waitlist; correctly not in "active")</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Senior Meals production view, no caregiver/medical detail</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, caution screen, operator-review-only</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">senior-meals, Waitlist; senior_meal_request</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Universal Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Modules page (Account &amp; Membership)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Vault hub screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Module Status Management</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — visible via Module Status (Coming Soon; correctly not "active")</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — account/portability layer has no kitchen relevance</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — consumer-account concept, not a field-ops task</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">universal-vault, Coming Soon</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Family Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Vault hub, household-members screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Module Status Management</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — same reason as Universal Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — same reason as Universal Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">family-vault, Launching</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Membership Portability</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid "Portability", Membership screen (away/travel toggle)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Module Status Management</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — added to FSJ active modules this pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — same reason as Universal Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — same reason as Universal Vault</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">membership-portability, Launching</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Sip Pass</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Vault hub</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Module Status Management</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — visible via Module Status (Waitlist; correctly not "active")</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — no partner kitchen prepares it yet (beverage line, not yet sourced)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — no fulfillment workflow exists yet</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">sip-pass, Waitlist</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Workplace / Hospital / Hotel meals</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — 4 audience pages, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Institutional screen (4-way persona)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Corporate/Workplace/Hospital/Hotel Pipeline</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Not modeled per-institution — City Ops tracks aggregate <code>institutionPipeline</code> inquiry count only</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Workplace/Hospital/Hotel Program view</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, delivery notes screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">corporate-meals, workplace-industrial, hospital-institution-meals, hotel-meals</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">City Ops shows only an aggregate count, not per-module breakdown — acceptable for a console whose job is city-level readiness, not per-account tracking</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Industrial / Oilfield meals</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — For Workplaces page, blurb now names "oilfield" explicitly</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — same Institutional screen, Industrial persona</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — same Corporate/Workplace pipeline</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Same as Workplace/Hospital/Hotel row</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — same Workplace/Hospital/Hotel Program view</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — same delivery-notes screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">workplace-industrial, Pilot Interest</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Merged into Workplace/Industrial rather than its own registry id — noted in the prior addendum as an intentional simplification</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Truck Driver / Highway Worker meals + voice/text/numeric ordering</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — For Truck Drivers page (states the ordering concept), homepage chip, Modules page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Home grid, Truck screen (states the ordering concept)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Customer Demand pipeline</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — visible via Module Status (Pilot Interest; correctly not "active")</td><td style="border:1px solid #d8d8d8; padding:5px 7px;"><strong>Patched this pass</strong> — added to inbox <code>TYPE_LABELS</code>/<code>RELEVANT_TYPES</code> as "Truck Driver meal support"</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Task Categories grid, sample task, support-notes screen</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">truck-driver-os, Pilot Interest; truck_driver_os_inquiry</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None remaining</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Driver field operations (general)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — For Drivers (Courier) page</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — this is the workforce app, not a consumer concept</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Driver Applicant Pipeline, Module Status (Driver Operations)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — <code>driverPipeline</code> counts, added modules reflected in active-modules list</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — driver assignment is intentionally not a restaurant-partner control</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — this is the whole app</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">driver-operations, Partner Onboarding; driver_application</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Issues / escalations</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — internal workflow, not public-facing</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — consumers use Help/Support, not an issue queue</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Issue / Escalation Queue, reads issues tagged from any source</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — city console is a readiness view, not the queue itself</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Issue/Escalation Center, writes with source tag</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Issue reporting screen, writes with source tag</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">ops-store.js issues array, source-tagged</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+<tr><td style="border:1px solid #d8d8d8; padding:5px 7px;">Safety Review Required / Operator Review Required workflow</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — required safety copy shown at every relevant request form</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — Errands/Walk &amp; Deliver forms carry the verbatim safety copy</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — "Safety Review Required" is a first-class stage on every submission row</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — a per-submission workflow stage, not a city-level readiness field</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">N/A — restaurant partners don't adjudicate safety review; that's operator-only</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Yes — "Requires Operator Review" task status + caution screens (Errand, Walk &amp; Deliver, Senior Meals)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">Stage vocabulary in Founder CC; task-status vocabulary in Driver App (intentionally separate, documented in the original Hardening Report)</td><td style="border:1px solid #d8d8d8; padding:5px 7px;">None</td></tr>
+</tbody>
+</table>
+
+<h2>Addendum: Driver App Home Density Patch</h2>
+<p><strong>Driver-App.dc.html file changed:</strong> Yes.</p>
+<p><strong>Sections added</strong> (below the existing courier-vs-Truck-Drivers clarification line, above the bottom nav, all compact rows/chips — no new large cards):</p>
+<ul>
+<li><strong>Today's coverage</strong> — 10 compact pill chips: Meals, Subscriptions, Grocery, Essentials, Errands, Walk &amp; Deliver, Senior Meals, Office / Workplace, Hotel / Hospital, Truck Driver meal support.</li>
+<li><strong>Before accepting work</strong> — 5 tight informational rows: wait for operator dispatch, check weather/road conditions, confirm vehicle/bag readiness, check pickup notes, report issues before starting.</li>
+<li><strong>Preview boundaries</strong> — 4 tight rows: no live dispatch connected, no live payout connected, demo tasks only, operator review required for errands/Walk &amp; Deliver/Senior Meals support.</li>
+<li><strong>Support shortcuts</strong> — 2×2 compact button grid: Report issue → Issue/Escalation screen, Contact operator → Support screen, Safety checklist → Safety &amp; Weather screen, Payout placeholder → Payout screen.</li>
+</ul>
+<p><strong>Screenshot/preview note:</strong> visually verified by scrolling the rendered Home screen (not code-audit only) — confirmed the new sections fill the previously-blank space below the Task Categories grid with tight, chip/row density (no oversized cards), and the layout now reaches the bottom tab bar with no dead space. Bottom nav remains visible and functional.</p>
+<p><strong>Safety scan result:</strong> reviewed all new copy against the forbidden-term list — no "live dispatch," "live payout," "live wallet," "guaranteed assignment," "emergency response," "prescription pickup," or medical/clinical/senior-care claim appears anywhere in the new sections. Public label check: "Truck Driver meal support" used throughout (no "Truck Driver OS" in this or any public/consumer-facing surface); no caregiver-support wording introduced.</p>
+<p><strong>Ready for independent review:</strong> Yes.</p>
+
+<h2>Addendum: Driver App and Walk &amp; Deliver Correction</h2>
+<p><em>Correction pass — the prior version of this report incorrectly stated the Driver App required no changes. It did: Walk &amp; Deliver was entirely missing, and several required lanes (grocery, essentials, Senior Meals, workplace/hospital/hotel, truck driver) existed in data but weren't fully wired into Driver App's caution/notes screens. This addendum corrects that.</em></p>
+
+<h3>Inspection performed before patching</h3>
+<ul>
+<li>Read <code>Driver-App.dc.html</code> in full (task rendering, route-detail, page-flag map, nav methods) and <code>data/driver-store.js</code> (sample task list) directly — not from memory.</li>
+<li>Read the shared module registry (<code>data/modules.js</code>) and submission-type registry (<code>data/store.js</code>).</li>
+<li>Read Consumer App's service categories and Founder CC's <code>TYPE_LABELS</code> / pipeline-group arrays to confirm exactly which lanes already existed versus needed adding.</li>
+<li>Confirmed every Consumer service with field-operations impact (meal, grocery, essentials, errands, Walk &amp; Deliver, Senior Meals, workplace/hospital/hotel, Truck Driver) now has a corresponding Driver App task kind and, where the task carries risk or context a driver needs before acting, a dedicated caution/notes screen.</li>
+</ul>
+
+<h3>Walk &amp; Deliver — added as a first-class module</h3>
+<p><code>data/modules.js</code>: new module <code>walk-deliver</code>, category Grocery &amp; Essentials, status <strong>Launching</strong>, blurb "Short-distance local pickup/drop-off and nearby help, reviewed before acceptance." <code>data/store.js</code>: new submission type <code>walk_deliver_request</code>, tracked separately from <code>errand_request</code> even though both are captured through the same safety-copy-carrying form (Consumer App's Errands screen now offers "Walk &amp; Deliver" as a selectable task type; choosing it submits the distinct type).</p>
+
+<h3>Files changed (this addendum)</h3>
+<ul>
+<li><code>data/modules.js</code> — added <code>walk-deliver</code> module.</li>
+<li><code>data/store.js</code> — added <code>WALK_DELIVER_REQUEST</code> submission type.</li>
+<li><code>data/driver-store.js</code> — sample task list gained a Walk &amp; Deliver task and a Truck Driver / highway-worker support task (storage key bumped so new defaults load); both seeded at <strong>Requires Operator Review</strong>.</li>
+<li><code>Driver-App.dc.html</code> — <strong>yes, actually edited.</strong> Added: two new caution/notes screens (Walk &amp; Deliver safety notice; Truck Driver support notes); route-detail now links out to whichever caution screen applies to the selected task (Senior, Institutional, Walk &amp; Deliver, or Truck Support), plus a generic "Assignment required before action — this is a local-only prototype task, not live dispatch" caption on any task marked Requires Operator Review; the Errand caution copy was updated to the exact required safety sentence (adds legality/weather/distance/safety-rules language).</li>
+<li><code>Founder-Operator-Command-Center.dc.html</code> — added <code>walk_deliver_request</code> to <code>TYPE_LABELS</code> and to the Customer Demand pipeline group.</li>
+<li><code>Consumer-App.dc.html</code> — Walk &amp; Deliver added as its own card on the home service grid (12th card); the Errands screen's task-type selector gained a "Walk &amp; Deliver" option with its own submit routing (<code>submitErrand</code> method chooses <code>walk_deliver_request</code> vs. <code>errand_request</code> based on the selected type).</li>
+<li><code>Public-Website.dc.html</code> — Walk &amp; Deliver added as a 10th homepage start-a-request chip; it also now renders automatically on the Operating System Modules page via the registry.</li>
+</ul>
+
+<h3>Driver App sections added or corrected (exact anchors)</h3>
+<ul>
+<li><code>data-screen-label="Driver App — Walk and Deliver Safety Notice"</code> (page id <code>walk-deliver-notice</code>) — new.</li>
+<li><code>data-screen-label="Driver App — Truck Driver Highway Worker Support Notes"</code> (page id <code>truck-support-notes</code>) — new.</li>
+<li>Route Detail screen (<code>route-detail</code>) — extended with two new conditional caution links (Walk &amp; Deliver, Truck Support) and the new generic "assignment required" caption; existing Senior Meals and Institutional caution links unchanged.</li>
+<li>Available Tasks screen — unchanged template (already generic/data-driven), now shows 9 sample tasks instead of 7, including Walk &amp; Deliver and Truck Driver support.</li>
+</ul>
+
+<h3>Explicit verification evidence</h3>
+<ul>
+<li>Driver-App.dc.html file changed: <strong>Yes.</strong></li>
+<li>Walk &amp; Deliver visible in Driver App: <strong>Yes</strong> — sample task on the Tasks screen, dedicated safety-notice screen linked from Route Detail.</li>
+<li>Walk &amp; Deliver visible in shared module/status registry: <strong>Yes</strong> — <code>data/modules.js</code>, status Launching.</li>
+<li>Walk &amp; Deliver visible in Consumer App / service flow: <strong>Yes</strong> — home grid card + Errands screen task-type option, both request-based.</li>
+<li>Walk &amp; Deliver visible in Founder CC pipeline/filter/module status: <strong>Yes</strong> — labeled request type in the Customer Demand pipeline; module status visible in Module Status Management (registry-driven, no code change needed there).</li>
+<li>Restricted-item safety copy present (Consumer App form + Driver App notice, verbatim): <strong>Yes.</strong></li>
+<li>No fake dispatch/payout/completion language introduced: <strong>Yes</strong> — new copy uses only "Requires Operator Review," "Not live dispatch," "local-only prototype task," "no guaranteed drop/live drop until confirmed." The pre-existing "Completed (Demo)" / "Assigned Demo" vocabulary is unchanged from the original spec, which explicitly mandated those exact qualified-demo labels; nothing new claims a bare, unqualified completion or payout.</li>
+</ul>
+
+<h3>Remaining limitations</h3>
+<ul>
+<li>Walk &amp; Deliver and Errands / Local Help intentionally share one Consumer App request form (distinguished by the task-type selection) rather than two fully separate screens — kept this way to avoid duplicating the safety copy and validation logic; both are fully traceable as distinct submission types on the backend side of the shared store.</li>
+<li>Restaurant/Partner Command Center was deliberately <strong>not</strong> changed — Walk &amp; Deliver and Truck Driver support are field-operations/customer lanes, not kitchen-production lanes, so forcing them into Restaurant CC would violate its kitchen-focused scope, consistent with this correction's own instruction.</li>
+<li>All Walk & Deliver / Truck Driver sample tasks remain local-only prototype data; no real dispatch, assignment, or payout exists.</li>
+</ul>
+
+</x-import>
+
+</x-dc>
+</body>
+</html>
