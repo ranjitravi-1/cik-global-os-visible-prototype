@@ -19,3 +19,55 @@ h1, h2, h3, h4 {
   margin: 0;
   font-weight: var(--weight-bold);
 }
+
+/* ── Keyboard focus (shared across every surface) ──
+   All surfaces are inline-styled with text-decoration:none, so keyboard
+   users had no visible focus. One accessible ring here, themed via --accent
+   so it adapts to Light/Dark/Shield. Mouse users are unaffected (:focus-visible). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible,
+[role="button"]:focus-visible,
+[role="tab"]:focus-visible,
+[role="link"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Media never overflows its column. */
+img, svg, video { max-width: 100%; }
+
+/* ── Reduced motion ──
+   Honour the OS "reduce motion" setting: near-instant transitions, no
+   auto-scroll, no looping animations (live "pulse" dots included). */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Skip-to-content link — visually hidden until focused. Surfaces opt in with
+   <a class="cik-skip" href="#main">Skip to content</a> + id="main" on their
+   primary content region. */
+.cik-skip {
+  position: absolute;
+  left: 12px;
+  top: -56px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--r-md, 10px);
+  background: var(--accent);
+  color: var(--surface-shell);
+  font-weight: var(--weight-semibold);
+  transition: top 0.15s var(--ease, ease);
+}
+.cik-skip:focus { top: 12px; }
