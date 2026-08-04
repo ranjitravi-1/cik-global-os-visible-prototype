@@ -19,6 +19,7 @@
   <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
 </helmet>
 <div class="cik-marketing" style="background:#F7F1E8; min-height:100vh; font-family:var(--font-sans); color:rgba(37,35,33,0.72); line-height:1.55;">
+  <a class="cik-skip" href="#main">Skip to content</a>
 
   <div style="background:#6F7352; color:#F7F1E8; text-align:center; padding:9px 16px; font-size:13px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;">
     <span style="width:7px; height:7px; border-radius:50%; background:#FFB25C; display:inline-block;"></span>
@@ -27,12 +28,12 @@
   </div>
 
   <header style="position:sticky; top:0; z-index:40; background:rgba(247,241,232,0.9); backdrop-filter:blur(8px); border-bottom:1px solid rgba(59,44,36,0.14);">
-    <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:68px;">
+    <div class="cik-topbar" style="max-width:1120px; margin:0 auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; height:68px;">
       <a onClick="{{ navHome }}" style="cursor:pointer; display:inline-flex;">
         <x-import component-from-global-scope="CIKDesignSystem_2cf231.Wordmark" variant="marketing" hint-size="150px,24px"></x-import>
       </a>
-      <nav style="display:flex; align-items:center; gap:28px;">
-        <div style="display:flex; align-items:center; gap:24px;">
+      <nav class="cik-topnav" style="display:flex; align-items:center; gap:28px; min-width:0;">
+        <div class="cik-navrail" style="display:flex; align-items:center; gap:24px;">
           <a onClick="{{ navPlatform }}" style="font-size:14.5px; font-weight:500; cursor:pointer; color:{{ platformColor }};">Platform</a>
           <a onClick="{{ navModules }}" style="font-size:14.5px; font-weight:500; cursor:pointer; color:{{ modulesColor }};">Modules</a>
           <div style="position:relative;" onMouseEnter="{{ openSolutions }}" onMouseLeave="{{ closeSolutions }}">
@@ -53,25 +54,25 @@
           <a onClick="{{ navFsj }}" style="font-size:14.5px; font-weight:500; cursor:pointer; color:{{ fsjColor }};">Fort St. John</a>
           <a onClick="{{ navContact }}" style="font-size:14.5px; font-weight:500; cursor:pointer; color:{{ contactColor }};">Contact</a>
         </div>
-        <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ navContact }}" hint-size="160px,44px">Join early access</x-import>
+        <span class="cik-hide-sm" style="display:inline-flex;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" onClick="{{ navContact }}" hint-size="160px,44px">Join early access</x-import></span>
       </nav>
     </div>
   </header>
   <div onClick="{{ closeSolutions }}" style="position:fixed; inset:0; z-index:35; display:{{ overlayDisplay }};"></div>
 
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Home">
-    <section style="padding:72px 0 64px;">
-      <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;">
+  <main id="main" data-screen-label="Public site — Home">
+    <section class="cik-r-pad" style="padding:72px 0 64px;">
+      <div class="cik-r-split" style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.05fr 0.95fr; gap:48px; align-items:center;">
         <div>
           <x-import component-from-global-scope="CIKDesignSystem_2cf231.Pill" olive="{{ true }}" dot="{{ true }}" hint-size="auto,30px">Food Industry Operating System</x-import>
           <h1 style="margin-top:18px; font-size:clamp(32px,4.6vw,52px); letter-spacing:-0.02em; color:#3B2C24; line-height:1.08; font-weight:700;">Prepared meals, groceries, household essentials, and local errands — launching first in Fort St. John.</h1>
           <p style="font-size:17px; max-width:52ch; color:rgba(37,35,33,0.72); margin-top:16px;">Cooked in Kitchen helps families, workers, seniors, restaurants, hotels, hospitals, and drivers request everyday food and essentials in one place: restaurant meals, scheduled grocery planning, on-demand grocery requests, lawful local errands, and partner-powered delivery.</p>
           <p style="font-size:14.5px; color:rgba(37,35,33,0.66); margin-top:10px;">Fort St. John launches first. Other cities can join the waitlist as we expand.</p>
-          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;">
-            <a href="Public-Website-Audiences.dc.html?page=for-families" style="text-decoration:none;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" hint-size="230px,46px">Join Fort St. John early access</x-import></a>
-            <x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="olive" onClick="{{ navContact }}" hint-size="210px,46px">Request meals or groceries</x-import>
-            <a href="Public-Website-Audiences.dc.html?page=for-restaurants" style="text-decoration:none;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="ghost" hint-size="160px,46px">Partner with CIK</x-import></a>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:26px;">
+            <a href="#start-request" style="text-decoration:none;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="primary" hint-size="200px,46px">Start a request</x-import></a>
+            <a href="Public-Website-Audiences.dc.html?page=for-families" style="text-decoration:none;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.MkButton" variant="olive" hint-size="230px,46px">Join Fort St. John early access</x-import></a>
+            <a href="Public-Website-Audiences.dc.html?page=for-restaurants" style="text-decoration:none; font-size:14.5px; font-weight:700; color:#A96343;">Partner with CIK →</a>
           </div>
           <p style="margin-top:20px; font-size:13px; color:rgba(37,35,33,0.6);">Pilot services are request-based while partner onboarding is completed. No live checkout or instant delivery is active yet.</p>
         </div>
@@ -107,14 +108,14 @@
       </div>
     </section>
 
-    <section style="padding:64px 0; background:#FFFFFF; border-top:1px solid rgba(59,44,36,0.1); border-bottom:1px solid rgba(59,44,36,0.1);">
+    <section id="start-request" class="cik-r-pad" style="padding:64px 0; background:#FFFFFF; border-top:1px solid rgba(59,44,36,0.1); border-bottom:1px solid rgba(59,44,36,0.1); scroll-margin-top:80px;">
       <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
         <div style="max-width:60ch; margin-bottom:30px;">
           <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Start here</p>
           <h2 style="font-size:clamp(24px,3.2vw,34px); color:#3B2C24; margin:0 0 12px; font-weight:700; line-height:1.15;">Check launch availability and start a request.</h2>
           <p style="color:rgba(37,35,33,0.72); margin:0; font-size:15px;">Pick your city, then choose what you need. Every request is reviewed before acceptance — nothing here is live checkout or instant delivery.</p>
         </div>
-        <div style="display:grid; grid-template-columns:0.9fr 1.15fr; gap:24px; align-items:stretch;">
+        <div class="cik-r-split" style="display:grid; grid-template-columns:0.9fr 1.15fr; gap:24px; align-items:stretch;">
 
           <div style="position:relative; border-radius:16px; border:1px solid rgba(59,44,36,0.14); background-color:#F7F1E8; background-image:radial-gradient(rgba(59,44,36,0.12) 1px, transparent 1px); background-size:18px 18px; min-height:360px; overflow:hidden;">
             <sc-for list="{{ startCitiesDisplay }}" as="c" hint-placeholder-count="7">
@@ -137,9 +138,11 @@
             </div>
 
             <sc-if value="{{ startCityIsLaunching }}" hint-placeholder-val="{{ true }}">
-              <p style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(37,35,33,0.5); margin:0 0 10px;">2. What do you need?</p>
+              <p style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:rgba(37,35,33,0.5); margin:0 0 6px;">2. What do you need?</p>
+              <sc-for list="{{ serviceGroupsDisplay }}" as="grp" hint-placeholder-count="4">
+              <p style="font-size:10.5px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; color:#A96343; margin:14px 0 8px;">{{ grp.label }}</p>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <sc-for list="{{ serviceChipsDisplay }}" as="sv" hint-placeholder-count="7">
+                <sc-for list="{{ grp.items }}" as="sv" hint-placeholder-count="4">
                   <sc-if value="{{ sv.isExternal }}" hint-placeholder-val="{{ true }}">
                     <a href="Public-Website-Audiences.dc.html?page={{ sv.page }}" style="display:flex; flex-direction:column; gap:6px; background:#FFFFFF; border:1px solid rgba(59,44,36,0.14); border-radius:12px; padding:14px; text-decoration:none;">
                       <span style="display:flex; align-items:center; gap:9px;">
@@ -162,6 +165,7 @@
                   </sc-if>
                 </sc-for>
               </div>
+              </sc-for>
             </sc-if>
 
             <sc-if value="{{ startCityIsNotLaunching }}" hint-placeholder-val="{{ false }}">
@@ -183,7 +187,7 @@
           <h2 style="font-size:clamp(26px,3.4vw,38px); color:#3B2C24; margin:0 0 16px; font-weight:700; line-height:1.15;">Every part of the food chain, one system.</h2>
           <p style="color:rgba(37,35,33,0.72); margin:0;">CIK is built as modules, not a single app. Restaurants, families, workplaces, institutions, drivers, and city operators each get a surface built for how they actually work.</p>
         </div>
-        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
+        <div class="cik-r-grid" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:20px;">
           <sc-for list="{{ audiencesDisplay }}" as="aud" hint-placeholder-count="8">
             <a href="Public-Website-Audiences.dc.html?page={{ aud.page }}" style="background:#F7F1E8; border:1px solid rgba(59,44,36,0.14); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:12px; text-decoration:none;">
               <span style="width:42px; height:42px; display:grid; place-items:center; border-radius:11px; background:rgba(169,99,67,0.1); color:#A96343;">
@@ -226,7 +230,7 @@
     </section>
 
     <section style="padding:64px 0; background:#6F7352; color:#F7F1E8;">
-      <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;">
+      <div class="cik-r-split" style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;">
         <div>
           <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#E7DCC6; margin:0 0 12px;">Fort St. John, BC</p>
           <h2 style="font-size:clamp(24px,3vw,32px); color:#F7F1E8; margin:0 0 14px; font-weight:700;">Our first activated market.</h2>
@@ -243,7 +247,7 @@
     </section>
 
     <section style="padding:76px 0;">
-      <div style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
+      <div class="cik-r-split" style="max-width:1120px; margin:0 auto; padding:0 24px; display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center;">
         <div>
           <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Global expansion</p>
           <h2 style="font-size:clamp(26px,3.4vw,38px); color:#3B2C24; margin:0 0 16px; font-weight:700;">Built for one city. Designed for every city.</h2>
@@ -281,7 +285,7 @@
   </sc-if>
 
   <sc-if value="{{ isPlatform }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Platform">
+  <main id="main" data-screen-label="Public site — Platform">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Platform</p>
@@ -336,7 +340,7 @@
   </sc-if>
 
   <sc-if value="{{ isModules }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Operating System Modules">
+  <main id="main" data-screen-label="Public site — Operating System Modules">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Operating System Modules</p>
@@ -386,7 +390,7 @@
   </sc-if>
 
   <sc-if value="{{ isFsj }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Fort St. John Launch">
+  <main id="main" data-screen-label="Public site — Fort St. John Launch">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Fort St. John Launch</p>
@@ -441,7 +445,7 @@
   </sc-if>
 
   <sc-if value="{{ isGlobal }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Global Expansion">
+  <main id="main" data-screen-label="Public site — Global Expansion">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Global Expansion</p>
@@ -493,7 +497,7 @@
   </sc-if>
 
   <sc-if value="{{ isSafety }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Safety and Food Quality">
+  <main id="main" data-screen-label="Public site — Safety and Food Quality">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Safety &amp; Food Quality</p>
@@ -538,7 +542,7 @@
   </sc-if>
 
   <sc-if value="{{ isSecurity }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Security and Trust">
+  <main id="main" data-screen-label="Public site — Security and Trust">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Security &amp; Trust</p>
@@ -582,7 +586,7 @@
   </sc-if>
 
   <sc-if value="{{ isContact }}" hint-placeholder-val="{{ true }}">
-  <main data-screen-label="Public site — Contact">
+  <main id="main" data-screen-label="Public site — Contact">
     <section style="padding:72px 0 20px;">
       <div style="max-width:900px; margin:0 auto; padding:0 24px;">
         <p style="font-size:12px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A96343; margin:0 0 12px;">Contact</p>
@@ -647,7 +651,7 @@
 
   <footer style="background:#3B2C24; color:rgba(247,241,232,0.86); padding:52px 0 32px; --brown:#F7F1E8;">
     <div style="max-width:1120px; margin:0 auto; padding:0 24px;">
-      <div style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:32px; margin-bottom:36px;">
+      <div class="cik-r-grid" style="display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:32px; margin-bottom:36px;">
         <div>
           <span style="display:inline-flex; align-items:baseline; gap:2px; font-weight:700; font-size:19px; letter-spacing:-0.01em;">
             <span style="color:#C98B5E;">Cooked</span><span style="color:#F7F1E8;">&nbsp;in&nbsp;Kitchen</span>
@@ -740,6 +744,16 @@ const SERVICE_CHIPS = [
   { id: "sip-pass", icon: "cup", label: "Sip Pass", blurb: "One drink a day — join the waitlist.", page: "for-families" },
   { id: "institutional", icon: "briefcase", label: "Workplace, hospital, or hotel", blurb: "Corporate, industrial, hospital, and hotel programs.", internal: "contact" },
   { id: "truck-drivers", icon: "truck", label: "Truck Drivers", blurb: "Meals, essentials, and receipts on the road.", page: "for-truck-drivers" },
+];
+
+// Group the service selector so a visitor scans by department instead of a
+// flat 10-tile wall (Instacart principle). Order + membership only — the tile
+// data and single "Start a request" CTA per tile are unchanged.
+const SERVICE_GROUPS = [
+  { label: "Food", ids: ["meals"] },
+  { label: "Grocery & essentials", ids: ["scheduled-grocery", "on-demand-grocery", "essentials"] },
+  { label: "Help & errands", ids: ["errands", "walk-deliver"] },
+  { label: "Programs & memberships", ids: ["senior-meals", "sip-pass", "institutional", "truck-drivers"] },
 ];
 
 class Component extends DCLogic {
@@ -900,6 +914,11 @@ class Component extends DCLogic {
       actionLabel: "Start a request",
       onNav: sv.internal ? () => this.navigate(sv.internal) : undefined,
     }));
+    const chipById = {};
+    serviceChipsDisplay.forEach((c) => { chipById[c.id] = c; });
+    const serviceGroupsDisplay = SERVICE_GROUPS
+      .map((g) => ({ label: g.label, items: g.ids.map((id) => chipById[id]).filter(Boolean) }))
+      .filter((g) => g.items.length);
 
     const field = (formId, key) => (e) => {
       const v = e && e.target ? (e.target.type === "checkbox" ? e.target.checked : e.target.value) : e;
@@ -954,6 +973,7 @@ class Component extends DCLogic {
       startCityIsLaunching: startCityIsLaunching,
       startCityIsNotLaunching: !startCityIsLaunching,
       serviceChipsDisplay: serviceChipsDisplay,
+      serviceGroupsDisplay: serviceGroupsDisplay,
 
       contactValues: formVals("contact"),
       contactSubmitted: formSubmitted("contact"),

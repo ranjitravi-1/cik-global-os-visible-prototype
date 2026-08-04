@@ -16,6 +16,10 @@
   <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/base.css">
   <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/styles.css">
   <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
+  <style>
+    /* Content clears the fixed bottom tab bar (incl. iOS safe area). */
+    [data-screen-label^="Driver App"] { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  </style>
 </helmet>
 <div style="{{ themeVarsStyle }}">
 <div style="min-height:100vh; background:var(--surface-raised); display:flex; justify-content:center; font-family:var(--font-sans);">
@@ -612,9 +616,11 @@
     </sc-if>
 
     <sc-if value="{{ showTabBar }}" hint-placeholder-val="{{ true }}">
-    <nav style="flex:0 0 auto; display:flex; align-items:center; background:var(--surface-shell); border-top:1px solid var(--line); padding:8px 6px; padding-bottom:calc(8px + env(safe-area-inset-bottom));">
+    <nav style="position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:460px; z-index:50; flex:0 0 auto; display:flex; align-items:center; background:var(--surface-shell); border-top:1px solid var(--line); padding:8px 4px; padding-bottom:calc(8px + env(safe-area-inset-bottom));">
       <a onClick="{{ goHome }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabHomeColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="sunrise" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Home</span></a>
       <a onClick="{{ goTasks }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabTasksColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="truck" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Tasks</span></a>
+      <a onClick="{{ goSafetyWeather }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabSafetyColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="check" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Safety</span></a>
+      <a onClick="{{ goIssues }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabIssuesColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="alert" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Issues</span></a>
       <a onClick="{{ goAccount }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabAccountColor }};"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="users" size="20" hint-size="20px,20px"></x-import><span style="font-size:10.5px; font-weight:700;">Account</span></a>
     </nav>
     </sc-if>
@@ -920,8 +926,10 @@ class Component extends DCLogic {
     const inactiveColor = "var(--text-muted)";
     const TAB_OF_PAGE = {
       home: "home", "fsj-readiness": "home", onboarding: "home",
-      tasks: "tasks", "route-detail": "tasks", pickup: "tasks", delivery: "tasks", proof: "tasks", "senior-delivery": "tasks", "institutional-delivery": "tasks",
-      account: "account", profile: "account", vehicle: "account", "safety-weather": "account", schedule: "account", training: "account", payout: "account", support: "account", issues: "account", handoff: "account",
+      tasks: "tasks", "route-detail": "tasks", pickup: "tasks", delivery: "tasks", proof: "tasks", "senior-delivery": "tasks", "institutional-delivery": "tasks", "walk-deliver-notice": "tasks", "truck-support-notes": "tasks",
+      "safety-weather": "safety", vehicle: "safety",
+      issues: "issues", support: "issues",
+      account: "account", profile: "account", schedule: "account", training: "account", payout: "account", handoff: "account",
     };
     const currentTab = TAB_OF_PAGE[page] || "";
 
@@ -959,6 +967,8 @@ class Component extends DCLogic {
       showTabBar: ["city-selector"].indexOf(page) === -1,
       tabHomeColor: currentTab === "home" ? activeColor : inactiveColor,
       tabTasksColor: currentTab === "tasks" ? activeColor : inactiveColor,
+      tabSafetyColor: currentTab === "safety" ? activeColor : inactiveColor,
+      tabIssuesColor: currentTab === "issues" ? activeColor : inactiveColor,
       tabAccountColor: currentTab === "account" ? activeColor : inactiveColor,
       goHome: () => this.navigate("home"),
       goTasks: () => this.navigate("tasks"),

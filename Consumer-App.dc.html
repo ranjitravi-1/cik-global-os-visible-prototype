@@ -16,6 +16,13 @@
   <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/tokens/base.css">
   <link rel="stylesheet" href="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/styles.css">
   <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
+  <style>
+    /* Content clears the fixed bottom tab bar (incl. iOS safe area). */
+    [data-screen-label^="Consumer App"] { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+    /* Hide the moment/tab scroll rails' scrollbar inside the phone frame. */
+    .cik-momentrail { scrollbar-width: none; }
+    .cik-momentrail::-webkit-scrollbar { display: none; }
+  </style>
 </helmet>
 <div style="{{ themeVarsStyle }}">
 <div style="min-height:100vh; background:var(--surface-raised); display:flex; justify-content:center; font-family:var(--font-sans);">
@@ -66,6 +73,18 @@
       </header>
       <div style="flex:1; padding:18px; display:flex; flex-direction:column; gap:18px;">
 
+        <div>
+          <h1 style="margin:0 0 3px; font-size:21px; font-weight:800; letter-spacing:-0.01em; color:var(--text-heading); line-height:1.2;">{{ greetingText }}</h1>
+          <p style="margin:0 0 12px; font-size:13px; color:var(--text-muted);">{{ momentBlurb }}</p>
+          <div class="cik-momentrail" style="display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; margin:0 -18px; padding-left:18px; padding-right:18px;">
+            <sc-for list="{{ dayMoments }}" as="mo" hint-placeholder-count="7">
+              <a onClick="{{ mo.onNav }}" style="flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:999px; font-size:12.5px; font-weight:700; cursor:pointer; text-decoration:none; background:{{ mo.chipBg }}; color:{{ mo.chipColor }}; border:1px solid {{ mo.chipBorder }};">
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ mo.icon }}" size="14" hint-size="14px,14px"></x-import>{{ mo.label }}
+              </a>
+            </sc-for>
+          </div>
+        </div>
+
         <sc-if value="{{ currentCityIsLaunching }}" hint-placeholder-val="{{ true }}">
         <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:14px; padding:18px;">
           <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="accent" dot="{{ true }}" hint-size="90px,24px">Launching</x-import>
@@ -84,6 +103,26 @@
           <sc-if value="{{ cityNotifyForm.submitted }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:13px; color:var(--ok); font-weight:600;">You're on the list for {{ currentCityName }}.</span>
           </sc-if>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ homeHasRequests }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <span style="font-size:13.5px; font-weight:700; color:var(--text-heading);">Active &amp; recent requests</span>
+            <a onClick="{{ navRequests }}" style="font-size:12px; font-weight:700; color:var(--text-accent); cursor:pointer; text-decoration:none;">View all →</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ homeRequestsPreview }}" as="r" hint-placeholder-count="2">
+              <a onClick="{{ navRequests }}" style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-decoration:none; cursor:pointer;">
+                <span style="min-width:0;">
+                  <span style="display:block; font-size:13px; font-weight:700; color:var(--text-heading); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.typeLabel }}</span>
+                  <span style="display:block; font-size:11.5px; color:var(--text-muted);">{{ r.createdAtLabel }}</span>
+                </span>
+                <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ r.stageTone }}" hint-size="90px,22px">{{ r.stageLabel }}</x-import>
+              </a>
+            </sc-for>
+          </div>
         </div>
         </sc-if>
 
@@ -713,7 +752,7 @@
     </sc-if>
 
     <sc-if value="{{ showTabBar }}" hint-placeholder-val="{{ true }}">
-    <nav style="flex:0 0 auto; display:flex; align-items:center; background:var(--surface-shell); border-top:1px solid var(--line); padding:8px 4px; padding-bottom:calc(8px + env(safe-area-inset-bottom));">
+    <nav style="position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:460px; z-index:50; flex:0 0 auto; display:flex; align-items:center; background:var(--surface-shell); border-top:1px solid var(--line); padding:8px 4px; padding-bottom:calc(8px + env(safe-area-inset-bottom));">
       <a onClick="{{ navHome }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabHomeColor }};">
         <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="sunrise" size="19" hint-size="19px,19px"></x-import>
         <span style="font-size:10px; font-weight:700;">Home</span>
@@ -724,7 +763,7 @@
       </a>
       <a onClick="{{ navRequests }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabRequestsColor }};">
         <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="clock" size="19" hint-size="19px,19px"></x-import>
-        <span style="font-size:10px; font-weight:700;">Requests</span>
+        <span style="font-size:10px; font-weight:700;">Activity</span>
       </a>
       <a onClick="{{ navPlans }}" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 0; cursor:pointer; text-decoration:none; color:{{ tabPlansColor }};">
         <x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="box" size="19" hint-size="19px,19px"></x-import>
@@ -1160,6 +1199,53 @@ class Component extends DCLogic {
     const inactiveColor = "var(--text-muted)";
     const currentTab = TAB_OF_PAGE[page] || "";
 
+    // Daily-moment framing — a context-first home (super-app principle). The
+    // local hour drives the greeting and which daypart is highlighted; the
+    // chips reorder the everyday lanes around the current moment. Time-of-day
+    // only — no location, no tracking.
+    const hour = new Date().getHours();
+    const firstName = (s.profile && s.profile.name) ? String(s.profile.name).trim().split(/\s+/)[0] : "";
+    let dp, greetWord, momentBlurb;
+    if (hour < 11) { dp = "morning"; greetWord = "Good morning"; momentBlurb = "Breakfast, coffee, and the day ahead."; }
+    else if (hour < 14) { dp = "lunch"; greetWord = "Good afternoon"; momentBlurb = "Lunch near you, ready to request."; }
+    else if (hour < 17) { dp = "afternoon"; greetWord = "Good afternoon"; momentBlurb = "Groceries, essentials, and errands."; }
+    else if (hour < 22) { dp = "dinner"; greetWord = "Good evening"; momentBlurb = "Dinner plans near you."; }
+    else { dp = "latenight"; greetWord = "Good evening"; momentBlurb = "Late-night meals and essentials."; }
+    const MOMENTS = [
+      { key: "morning", label: "Morning", icon: "sunrise", nav: "subscription" },
+      { key: "lunch", label: "Lunch", icon: "bowl", nav: "order" },
+      { key: "dinner", label: "Dinner", icon: "moon", nav: "order" },
+      { key: "latenight", label: "Late night", icon: "moon", nav: "order" },
+      { key: "family", label: "Family", icon: "users", nav: "family" },
+      { key: "work", label: "Work", icon: "briefcase", nav: "institutional" },
+      { key: "travel", label: "Travel", icon: "truck", nav: "truck" },
+    ];
+    const dayMoments = MOMENTS.map((m) => Object.assign({}, m, {
+      chipBg: m.key === dp ? "var(--accent)" : "var(--surface-card)",
+      chipColor: m.key === dp ? "var(--on-accent, #ffffff)" : "var(--text-heading)",
+      chipBorder: m.key === dp ? "var(--accent)" : "var(--line)",
+      onNav: () => this.navigate(m.nav),
+    }));
+
+    // Active / recent requests, reused on Home (snapshot) and My Requests (full).
+    const myRequestsDisplay = (() => {
+      const all = this._store ? this._store.getSubmissions() : [];
+      const byId = {};
+      all.forEach((r) => { byId[r.id] = r; });
+      return (s.myRequestIds || []).map((id) => byId[id]).filter(Boolean).map((r) => {
+        const stage = r.status || "new";
+        return {
+          id: r.id,
+          typeLabel: TYPE_LABEL_MAP[r.type] || r.type,
+          createdAtLabel: formatRelative(r.createdAt),
+          city: (r.payload && r.payload.city) || "",
+          stageLabel: STAGE_LABELS[stage] || "New",
+          stageTone: STAGE_TONES[stage] || "info",
+        };
+      });
+    })();
+    const homeRequestsPreview = myRequestsDisplay.slice(0, 3);
+
     return {
       themeVarsStyle: this._theme ? this._theme.themeVarsStyle(s.theme, this._theme.CONSUMER_THEMES) : "",
       themeOptions: this._theme ? this._theme.THEME_OPTIONS : [],
@@ -1196,7 +1282,8 @@ class Component extends DCLogic {
       showTabBar: page !== "city-selector" && page !== "confirmation",
       tabHomeColor: currentTab === "home" ? activeColor : inactiveColor,
       tabOrderColor: currentTab === "order" ? activeColor : inactiveColor,
-      tabPlansColor: currentTab === "plans" ? activeColor : inactiveColor,
+      tabRequestsColor: currentTab === "requests" ? activeColor : inactiveColor,
+      tabPlansColor: currentTab === "vault" ? activeColor : inactiveColor,
       tabAccountColor: currentTab === "account" ? activeColor : inactiveColor,
       navHome: () => this.navigate("home"),
       navOrder: () => this.navigate("order"),
@@ -1248,23 +1335,15 @@ class Component extends DCLogic {
       tabRequestsColor: currentTab === "requests" ? activeColor : inactiveColor,
       navRequests: () => this.navigate("my-requests"),
       backToVault: () => this.navigate("plans"),
-      myRequestsDisplay: (() => {
-        const all = this._store ? this._store.getSubmissions() : [];
-        const byId = {};
-        all.forEach((r) => { byId[r.id] = r; });
-        return (s.myRequestIds || []).map((id) => byId[id]).filter(Boolean).map((r) => {
-          const stage = r.status || "new";
-          return {
-            id: r.id,
-            typeLabel: TYPE_LABEL_MAP[r.type] || r.type,
-            createdAtLabel: formatRelative(r.createdAt),
-            city: (r.payload && r.payload.city) || "",
-            stageLabel: STAGE_LABELS[stage] || "New",
-            stageTone: STAGE_TONES[stage] || "info",
-          };
-        });
-      })(),
+      myRequestsDisplay: myRequestsDisplay,
       myRequestsEmpty: (s.myRequestIds || []).length === 0,
+
+      greetingText: firstName ? (greetWord + ", " + firstName) : greetWord,
+      momentBlurb: momentBlurb,
+      dayMoments: dayMoments,
+      homeRequestsPreview: homeRequestsPreview,
+      homeHasRequests: homeRequestsPreview.length > 0,
+      homeNoRequests: homeRequestsPreview.length === 0,
 
       awayMode: s.awayMode,
       toggleAwayMode: () => this.toggleAwayMode(),

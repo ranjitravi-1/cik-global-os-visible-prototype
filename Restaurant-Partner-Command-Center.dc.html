@@ -18,7 +18,7 @@
   <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
 </helmet>
 <div style="{{ themeVarsStyle }}">
-<div style="display:flex; height:100vh; min-height:0; min-width:1280px; background:var(--surface-page); font-family:var(--font-sans); color:var(--text-body); font-variant-numeric:tabular-nums;">
+<div style="display:flex; height:100vh; min-height:0; min-width:1024px; background:var(--surface-page); font-family:var(--font-sans); color:var(--text-body); font-variant-numeric:tabular-nums;">
 
   <aside style="width:252px; flex:0 0 auto; background:var(--surface-shell); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:0 10px 14px; overflow-y:auto;">
     <div style="padding:16px 14px 12px;">
@@ -71,12 +71,27 @@
           <h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">Partner Dashboard</h1>
           <p style="margin:0; font-size:13px; color:var(--text-muted);">Fort St. John is your active launch market. Everything here is sample/demo until backend integrations are connected.</p>
         </div>
+
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="What needs attention" hint-size="100%,120px">
+          <sc-if value="{{ restaurantAttentionEmpty }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:12.5px; color:var(--text-muted); padding:12px 0 4px; margin:0;">You're all caught up. New requests, follow-ups, and setup steps will appear here as they come in.</p>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+            <sc-for list="{{ restaurantAttention }}" as="a" hint-placeholder-count="5">
+              <a onClick="{{ a.onNav }}" style="display:inline-flex; align-items:center; gap:10px; padding:10px 13px; border-radius:10px; background:var(--surface-raised); border:1px solid var(--line); text-decoration:none; cursor:pointer; min-width:190px;">
+                <span style="width:30px; height:30px; border-radius:8px; background:var(--warn-soft); color:var(--warn); display:grid; place-items:center; flex:0 0 auto;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ a.icon }}" size="15" hint-size="15px,15px"></x-import></span>
+                <span><span style="display:block; font-size:12.5px; font-weight:700; color:var(--text-heading);">{{ a.label }} →</span><span style="display:block; font-size:11px; color:var(--text-muted); margin-top:1px;">{{ a.hint }}</span></span>
+              </a>
+            </sc-for>
+          </div>
+        </x-import>
+
         <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px;">
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Incoming Requests" value="{{ kpiTotalRequests }}" sub="Relevant to your city" icon="bell" tone="accent" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Needs Follow-up" value="{{ kpiNeedsFollowUp }}" sub="Across all requests" icon="alert" tone="warn" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Ready for Production" value="{{ kpiReady }}" sub="Confirmed and queued" icon="check" tone="ok" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Onboarding" value="{{ onboardingChecklist.pct }}%" sub="{{ onboardingChecklist.doneCount }} of {{ onboardingChecklist.total }} steps" icon="flame" tone="accent" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Open Issues" value="{{ kpiOpenIssues }}" sub="Escalation center" icon="alert" tone="danger" hint-size="100%,90px"></x-import>
+          <a onClick="{{ goInbox }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Incoming Requests" value="{{ kpiTotalRequests }}" sub="Relevant to your city →" icon="bell" tone="accent" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goInbox }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Needs Follow-up" value="{{ kpiNeedsFollowUp }}" sub="Open in requests →" icon="alert" tone="warn" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goInbox }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Ready for Production" value="{{ kpiReady }}" sub="Confirmed and queued →" icon="check" tone="ok" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goOnboarding }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Onboarding" value="{{ onboardingChecklist.pct }}%" sub="{{ onboardingChecklist.doneCount }} of {{ onboardingChecklist.total }} steps →" icon="flame" tone="accent" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goIssues }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Open Issues" value="{{ kpiOpenIssues }}" sub="Escalation center →" icon="alert" tone="danger" hint-size="100%,90px"></x-import></a>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start;">
           <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Recent incoming requests" action="View inbox" onAction="{{ goInbox }}" hint-size="100%,300px">
@@ -834,6 +849,16 @@ class Component extends DCLogic {
     const posChecklist = this.buildChecklist("integration-pos");
     const printChecklist = this.buildChecklist("integration-print");
 
+    // What needs attention — a partner's first question is "what's next for me?"
+    // Onboarding leads while incomplete (a brand-new partner's real first task).
+    const rAttention = [];
+    if ((onboardingChecklist.pct || 0) < 100) rAttention.push({ label: "Finish onboarding", hint: onboardingChecklist.doneCount + " of " + onboardingChecklist.total + " steps", icon: "check", nav: "onboarding" });
+    if (kpiNeedsFollowUp > 0) rAttention.push({ label: "Requests need follow-up", hint: kpiNeedsFollowUp + " waiting", icon: "alert", nav: "inbox" });
+    if (openIssues > 0) rAttention.push({ label: "Open issues", hint: openIssues + " open", icon: "alert", nav: "issues" });
+    if (posState !== "connected_demo") rAttention.push({ label: "Connect your POS", hint: "Not connected", icon: "sync", nav: "pos" });
+    if (printState !== "connected_demo") rAttention.push({ label: "Set up print routing", hint: "Not connected", icon: "gear", nav: "print" });
+    const restaurantAttention = rAttention.map((a) => Object.assign({}, a, { onNav: () => this.navigate(a.nav) }));
+
     const locationsDisplay = (s.profile.locations || []).map((l) => Object.assign({}, l, {
       setLabel: (e) => this.setLocationField(l.id, "label", e.target.value),
       setAddress: (e) => this.setLocationField(l.id, "address", e.target.value),
@@ -922,6 +947,10 @@ class Component extends DCLogic {
       recentEmpty: recentRequests.length === 0,
       goInbox: () => this.navigate("inbox"),
       goIntegration: () => this.navigate("integration"),
+      goOnboarding: () => this.navigate("onboarding"),
+      goIssues: () => this.navigate("issues"),
+      restaurantAttention: restaurantAttention,
+      restaurantAttentionEmpty: restaurantAttention.length === 0,
 
       posTone: INTEGRATION_TONES[posState] || "neutral",
       posLabel: INTEGRATION_LABELS[posState] || posState,

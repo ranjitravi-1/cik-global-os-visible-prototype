@@ -18,7 +18,7 @@
   <script src="_ds/cik-design-system-2cf2318f-fa04-4f12-8bf3-b30b9eacbbed/_ds_bundle.js"></script>
 </helmet>
 <div style="{{ themeVarsStyle }}">
-<div style="display:flex; height:100vh; min-height:0; min-width:1280px; background:var(--surface-page); font-family:var(--font-sans); color:var(--text-body); font-variant-numeric:tabular-nums;">
+<div style="display:flex; height:100vh; min-height:0; min-width:1024px; background:var(--surface-page); font-family:var(--font-sans); color:var(--text-body); font-variant-numeric:tabular-nums;">
 
   <aside style="width:252px; flex:0 0 auto; background:var(--surface-shell); border-right:1px solid var(--line); display:flex; flex-direction:column; padding:0 10px 14px; overflow-y:auto;">
     <div style="padding:16px 14px 12px;">
@@ -78,20 +78,37 @@
           <p style="margin:0; font-size:13px; color:var(--text-muted);">Fort St. John is the first active market. Every number below comes from real local submissions unless marked sample.</p>
         </div>
         <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px;">
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Total Submissions" value="{{ kpiTotal }}" sub="All-time, all surfaces" icon="bell" tone="accent" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="New This Week" value="{{ kpiNewWeek }}" sub="Across every pipeline" icon="trend" tone="ok" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Cities" value="{{ kpiCitiesValue }}" sub="{{ kpiCitiesSub }}" icon="grid" tone="info" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Modules Launching" value="{{ kpiModulesLaunching }}" sub="Of the full registry" icon="flame" tone="accent" hint-size="100%,90px"></x-import>
-          <x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Open Issues" value="{{ kpiOpenIssues }}" sub="Escalation queue" icon="alert" tone="warn" hint-size="100%,90px"></x-import>
+          <a onClick="{{ goInbox }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Total Submissions" value="{{ kpiTotal }}" sub="All-time · open inbox →" icon="bell" tone="accent" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goInbox }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="New This Week" value="{{ kpiNewWeek }}" sub="Across every pipeline →" icon="trend" tone="ok" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goCities }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Cities" value="{{ kpiCitiesValue }}" sub="{{ kpiCitiesSub }}" icon="grid" tone="info" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goModules }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Modules Launching" value="{{ kpiModulesLaunching }}" sub="Manage status →" icon="flame" tone="accent" hint-size="100%,90px"></x-import></a>
+          <a onClick="{{ goIssues }}" style="display:block; text-decoration:none; cursor:pointer;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.StatCard" label="Open Issues" value="{{ kpiOpenIssues }}" sub="Escalation queue →" icon="alert" tone="warn" hint-size="100%,90px"></x-import></a>
         </div>
+
+        <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="What needs attention" hint-size="100%,120px">
+          <sc-if value="{{ attentionEmpty }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:12.5px; color:var(--text-muted); padding:12px 0 4px; margin:0;">Nothing is waiting on you right now. New applicants, approvals, and escalations will surface here the moment they arrive.</p>
+          </sc-if>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; padding-top:4px;">
+            <sc-for list="{{ attentionItems }}" as="a" hint-placeholder-count="4">
+              <a onClick="{{ a.onNav }}" style="display:inline-flex; align-items:center; gap:9px; padding:10px 13px; border-radius:10px; background:var(--surface-raised); border:1px solid var(--line); text-decoration:none; cursor:pointer;">
+                <span style="width:28px; height:28px; border-radius:8px; background:var(--warn-soft); color:var(--warn); display:grid; place-items:center; flex:0 0 auto;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="{{ a.icon }}" size="15" hint-size="15px,15px"></x-import></span>
+                <span><span style="display:block; font-size:16px; font-weight:700; color:var(--text-heading); line-height:1;">{{ a.count }}</span><span style="display:block; font-size:11.5px; color:var(--text-muted); margin-top:2px;">{{ a.label }} →</span></span>
+              </a>
+            </sc-for>
+          </div>
+        </x-import>
         <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:14px; align-items:start;">
           <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Submissions by type" hint-size="100%,300px">
-            <sc-for list="{{ typeCounts }}" as="t" hint-placeholder-count="10">
+            <sc-for list="{{ typeCountsNonZero }}" as="t" hint-placeholder-count="6">
               <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line);">
                 <span style="font-size:13px; color:var(--text-body);">{{ t.label }}</span>
                 <span style="font-size:13px; font-weight:700; color:var(--text-heading);">{{ t.count }}</span>
               </div>
             </sc-for>
+            <sc-if value="{{ typeCountsEmpty }}" hint-placeholder-val="{{ true }}">
+              <p style="font-size:12.5px; color:var(--text-muted); padding:16px 0 4px; margin:0;">No submissions by type yet. As requests arrive from the public site and apps, each type's running count appears here — highest-volume first.</p>
+            </sc-if>
           </x-import>
           <x-import component-from-global-scope="CIKDesignSystem_2cf231.Panel" title="Recent submissions" action="View inbox" onAction="{{ goInbox }}" hint-size="100%,300px">
             <sc-for list="{{ recentSubmissions }}" as="r" hint-placeholder-count="6">
@@ -158,30 +175,89 @@
           <h1 style="margin:0 0 4px; font-size:22px; font-weight:700; color:var(--text-heading); letter-spacing:-0.02em;">City Operations Console</h1>
           <p style="margin:0; font-size:13px; color:var(--text-muted);">Every market is a configuration, not a code change. Fort St. John is the seeded default — everything else is added the same way.</p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <sc-for list="{{ citiesDisplay }}" as="c" hint-placeholder-count="7">
-            <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:12px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
-                <div>
-                  <span style="font-size:14.5px; font-weight:700; color:var(--text-heading);">{{ c.name }}</span>
-                  <span style="font-size:12px; color:var(--text-muted); margin-left:8px;">{{ c.region }}, {{ c.country }}</span>
+        <!-- Active market — dominant hero -->
+        <div style="background:var(--surface-card); border:1px solid var(--accent); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:15px;">
+          <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+            <div>
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:10px; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;"><span style="width:6px; height:6px; border-radius:50%; background:var(--accent);"></span>Active market</span>
+              <div style="font-size:21px; font-weight:800; color:var(--text-heading); letter-spacing:-0.01em;">{{ activeCityConsole.name }}</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">{{ activeCityConsole.region }}, {{ activeCityConsole.country }} · {{ activeCityConsole.operatingHoursDisplay }}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ activeCityConsole.tone }}" hint-size="120px,24px">{{ activeCityConsole.statusLabel }}</x-import>
+              <select value="{{ activeCityConsole.effectiveStatus }}" onChange="{{ activeCityConsole.setStatus }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading);">
+                <sc-for list="{{ statusOptionsList }}" as="opt" hint-placeholder-count="9"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
+              </select>
+            </div>
+          </div>
+
+          <div class="cik-r-grid" style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:12px;">
+            <div><span style="color:var(--text-muted);">Time zone</span><br><span style="color:var(--text-heading); font-weight:600;">{{ activeCityConsole.timezone }}</span></div>
+            <div><span style="color:var(--text-muted);">Currency</span><br><span style="color:var(--text-heading); font-weight:600;">{{ activeCityConsole.currency }}</span></div>
+            <div><span style="color:var(--text-muted);">Service readiness</span><br><span style="color:var(--text-heading); font-weight:600;">{{ activeCityConsole.activeModuleCount }} modules configured</span></div>
+            <div><span style="color:var(--text-muted);">Launch readiness</span><br><span style="color:var(--text-heading); font-weight:600;">Partner activation pending</span></div>
+          </div>
+
+          <div style="font-size:11px; color:var(--text-muted); background:var(--surface-raised); border:1px solid var(--line); border-radius:8px; padding:8px 11px;">Pipeline figures below are <strong style="color:var(--text-body);">registry sample data</strong> for the pilot — not live device telemetry or a live dispatch feed.</div>
+
+          <div class="cik-r-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+            <div style="border:1px solid var(--line); border-radius:10px; padding:13px 14px;">
+              <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:9px;">Restaurant pipeline</div>
+              <div style="display:flex; gap:16px;">
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.restaurantApplied }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Applied</div></div>
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.restaurantOnboarding }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Onboarding</div></div>
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.restaurantLive }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Live</div></div>
+              </div>
+            </div>
+            <div style="border:1px solid var(--line); border-radius:10px; padding:13px 14px;">
+              <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:9px;">Driver pipeline</div>
+              <div style="display:flex; gap:16px;">
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.driverApplied }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Applied</div></div>
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.driverApproved }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Approved</div></div>
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.driverActive }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Active</div></div>
+              </div>
+            </div>
+            <div style="border:1px solid var(--line); border-radius:10px; padding:13px 14px;">
+              <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:9px;">Institutions</div>
+              <div style="display:flex; gap:16px;">
+                <div><div style="font-size:19px; font-weight:800; color:var(--text-heading); line-height:1;">{{ activeCityConsole.institutionInquiries }}</div><div style="font-size:11px; color:var(--text-muted); margin-top:3px;">Inquiries</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cik-r-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+            <div><span style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);">Local rules</span><p style="margin:5px 0 0; font-size:12.5px; color:var(--text-body); line-height:1.5;">{{ activeCityConsole.localRulesDisplay }}</p></div>
+            <div><span style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);">Weather &amp; resilience</span><p style="margin:5px 0 0; font-size:12.5px; color:var(--text-body); line-height:1.5;">{{ activeCityConsole.weatherDisplay }}</p></div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px; background:var(--accent-soft); border-radius:10px; padding:11px 14px;">
+            <span style="color:var(--accent); flex:0 0 auto; display:grid; place-items:center;"><x-import component-from-global-scope="CIKDesignSystem_2cf231.Icon" name="flame" size="16" hint-size="16px,16px"></x-import></span>
+            <span style="font-size:12.5px; color:var(--text-body);"><strong style="color:var(--text-heading);">Next milestone</strong> — {{ cityNextMilestone }}</span>
+          </div>
+
+          <input type="text" placeholder="Operator note (local only)" value="{{ activeCityConsole.note }}" onChange="{{ activeCityConsole.setNote }}" style="font-family:var(--font-sans); font-size:12.5px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
+        </div>
+
+        <!-- Future markets — compact rows -->
+        <div>
+          <div style="font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-muted); margin:6px 0 9px;">Future markets — waitlist &amp; coming soon</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <sc-for list="{{ futureCitiesConsole }}" as="c" hint-placeholder-count="6">
+              <div style="background:var(--surface-card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                <div style="min-width:200px; flex:1;">
+                  <span style="font-size:13.5px; font-weight:700; color:var(--text-heading);">{{ c.name }}</span>
+                  <span style="font-size:11.5px; color:var(--text-muted); margin-left:8px;">{{ c.region }}, {{ c.country }}</span>
+                  <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">{{ c.marketNotesDisplay }}</div>
                 </div>
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ c.tone }}" hint-size="120px,24px">{{ c.statusLabel }}</x-import>
+                <div style="display:flex; align-items:center; gap:8px; flex:0 0 auto;">
+                  <x-import component-from-global-scope="CIKDesignSystem_2cf231.Badge" tone="{{ c.tone }}" hint-size="110px,22px">{{ c.statusLabel }}</x-import>
                   <select value="{{ c.effectiveStatus }}" onChange="{{ c.setStatus }}" style="font-family:var(--font-sans); font-size:12px; padding:6px 8px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-input); color:var(--text-heading);">
                     <sc-for list="{{ statusOptionsList }}" as="opt" hint-placeholder-count="9"><option value="{{ opt.value }}">{{ opt.label }}</option></sc-for>
                   </select>
                 </div>
               </div>
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; font-size:12px;">
-                <div><span style="color:var(--text-muted);">Time zone</span><br><span style="color:var(--text-heading); font-weight:600;">{{ c.timezone }}</span></div>
-                <div><span style="color:var(--text-muted);">Currency</span><br><span style="color:var(--text-heading); font-weight:600;">{{ c.currency }}</span></div>
-                <div><span style="color:var(--text-muted);">Operating hours</span><br><span style="color:var(--text-heading); font-weight:600;">{{ c.operatingHoursDisplay }}</span></div>
-                <div><span style="color:var(--text-muted);">Market notes</span><br><span style="color:var(--text-heading); font-weight:600;">{{ c.marketNotes }}</span></div>
-              </div>
-              <input type="text" placeholder="Operator note (local only)" value="{{ c.note }}" onChange="{{ c.setNote }}" style="font-family:var(--font-sans); font-size:12.5px; padding:8px 10px; border-radius:8px; border:1px solid var(--line); background:var(--surface-input); color:var(--text-heading); box-sizing:border-box;">
-            </div>
-          </sc-for>
+            </sc-for>
+          </div>
         </div>
       </div>
       </sc-if>
@@ -900,6 +976,9 @@ class Component extends DCLogic {
     const typeCounts = Object.keys(TYPE_LABELS).map((t) => ({
       type: t, label: TYPE_LABELS[t], count: allNormalized.filter((r) => r.type === t).length,
     })).sort((a, b) => b.count - a.count);
+    // Collapse the by-type breakdown to what actually has volume — a wall of
+    // ~15 zeros orients no one on first run (Stripe/Linear empty-state rule).
+    const typeCountsNonZero = typeCounts.filter((t) => t.count > 0);
 
     const recentSubmissions = allNormalized.slice(0, 6);
 
@@ -913,16 +992,32 @@ class Component extends DCLogic {
       const ov = s.cityOverrides[c.id] || {};
       const effective = ov.status || c.status;
       const st = s.statuses[effective] || {};
+      const rp = c.restaurantPipeline || {};
+      const dp = c.driverPipeline || {};
+      const ip = c.institutionPipeline || {};
       return Object.assign({}, c, {
         effectiveStatus: effective,
         statusLabel: st.label || effective,
         tone: STATUS_TONE[effective] || "neutral",
         note: ov.note || "",
         operatingHoursDisplay: c.operatingHours || "—",
+        marketNotesDisplay: c.marketNotes || "—",
+        localRulesDisplay: c.localRulesNote || "Local food-safety and delivery rules are captured per market before launch.",
+        weatherDisplay: c.weatherNote || "Weather and resilience planning is documented before a market activates.",
+        restaurantApplied: rp.applied || 0, restaurantOnboarding: rp.onboarding || 0, restaurantLive: rp.live || 0,
+        driverApplied: dp.applied || 0, driverApproved: dp.approved || 0, driverActive: dp.active || 0,
+        institutionInquiries: ip.inquiries || 0,
+        activeModuleCount: (c.activeModules || []).length,
         setStatus: (e) => this.setCityStatus(c.id, e.target.value),
         setNote: (e) => this.setCityNote(c.id, e.target.value),
       });
     });
+    // Active-city dominance — the launching market is a rich hero; every other
+    // market is a compact future row. Split here so the console reads as an
+    // operations view, not a flat table.
+    const activeCityConsole = citiesDisplay.find((c) => c.effectiveStatus === "launching" || c.effectiveStatus === "active")
+      || citiesDisplay.find((c) => c.id === "fort-st-john") || citiesDisplay[0] || {};
+    const futureCitiesConsole = citiesDisplay.filter((c) => c.id !== (activeCityConsole && activeCityConsole.id));
 
     const fsjRaw = (s.cities || []).find((c) => c.id === "fort-st-john") || {};
     const fsjOverride = s.cityOverrides["fort-st-john"] || {};
@@ -1026,9 +1121,24 @@ class Component extends DCLogic {
       kpiOpenIssues: openIssues,
 
       typeCounts: typeCounts,
+      typeCountsNonZero: typeCountsNonZero,
+      typeCountsEmpty: typeCountsNonZero.length === 0,
       recentSubmissions: recentSubmissions,
       recentEmpty: recentSubmissions.length === 0,
       goInbox: () => this.navigate("inbox"),
+      goCities: () => this.navigate("city-console"),
+      goModules: () => this.navigate("modules"),
+      goIssues: () => this.navigate("issues"),
+      goApprovals: () => this.navigate("approvals"),
+
+      // Attention routing — the operator's first question is "what needs me?"
+      attentionItems: [
+        { key: "approvals", label: "Approvals waiting", count: approvalRows.length, icon: "check", nav: "approvals" },
+        { key: "issues", label: "Open issues", count: openIssues, icon: "alert", nav: "issues" },
+        { key: "restaurant", label: "Restaurant applicants", count: restaurantG.rows.length, icon: "bowl", nav: "restaurant" },
+        { key: "driver", label: "Driver applicants", count: driverG.rows.length, icon: "truck", nav: "driver" },
+      ].filter((a) => a.count > 0).map((a) => Object.assign({}, a, { onNav: () => this.navigate(a.nav) })),
+      attentionEmpty: (approvalRows.length + openIssues + restaurantG.rows.length + driverG.rows.length) === 0,
 
       stageOptions: STAGE_OPTIONS,
 
@@ -1108,6 +1218,9 @@ class Component extends DCLogic {
       statusOptionsList: statusOptionsList,
 
       citiesDisplay: citiesDisplay,
+      activeCityConsole: activeCityConsole,
+      futureCitiesConsole: futureCitiesConsole,
+      cityNextMilestone: "Activate the first restaurant partners and drivers to move " + (activeCityConsole.name || "the pilot city") + " from Launching to fully Active.",
 
       fsjCity: Object.assign({}, fsjRaw, { effectiveStatus: fsjEffectiveStatus, statusLabel: (s.statuses[fsjEffectiveStatus] || {}).label || fsjEffectiveStatus }),
       fsjActiveModules: fsjActiveModules,
